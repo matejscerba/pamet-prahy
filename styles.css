@@ -1530,3 +1530,14 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .topbar.detail-menu-closing .topbar-nav { position:absolute; top:8px; right:14px; }
   .topbar.detail-menu-closing .city-view-switch { top:68px; bottom:auto; }
 }
+
+/* Match the spacing below the timeline to the spacing above it. */
+.prague-page .explore-layout { margin-top:12px; }
+@media(min-width:801px) {
+  .place-detail .detail-page { padding-top:12px; }
+  .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { top:96px; }
+}
+@media(max-width:800px) {
+  .prague-page .explore-layout { margin-top:10px; }
+  .place-detail .detail-page { padding-top:10px; }
+}
