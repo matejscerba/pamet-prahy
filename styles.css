@@ -1468,3 +1468,12 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .place-detail .detail-page { padding-top:5px; }
   .building-record-layout { grid-template-rows:calc(var(--building-photo-size) + 40px) minmax(0,1fr); gap:0; }
 }
+
+/* Let the desktop photograph use the full height beneath the timeline. */
+@media(min-width:801px) {
+  .app-shell:has(.place-detail:not([hidden])) { position:relative; }
+  .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { position:absolute; top:89px; left:var(--timeline-gutter); min-height:32px; padding:0; z-index:21; }
+  .place-detail .detail-page { padding-top:5px; }
+  .building-record-layout .archive-stage { padding-top:0; }
+  .building-record-layout .single-photo-viewer { --single-size:min(100cqw,max(1px,calc(100cqh - 40px))); justify-content:flex-start; padding:0; gap:10px; }
+}
