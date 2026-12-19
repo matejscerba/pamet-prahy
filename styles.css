@@ -1175,3 +1175,18 @@ body:has(.place-detail:not([hidden])) {
   .building-record-layout .single-photo-viewer { --single-size:min(82vw,max(1px,calc(100cqh - 64px)),520px); padding:4px 0 12px; gap:12px; }
   .building-record-layout .single-photo-controls { font-size:11px; gap:12px; }
 }
+
+.building-read-more { display:block; min-height:44px; margin:16px 0 0; padding:8px 0; border:0; border-bottom:1px solid #777; background:transparent; color:#ddd; cursor:pointer; font:11px/1.5 var(--mono); text-align:left; }
+.building-read-more:hover { color:#fff; border-color:#bbb; }
+.building-read-more + .building-note-draft { margin-top:18px; }
+.building-description-dialog { width:min(800px,calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 40px); margin:auto; padding:0; border:1px solid #555; background:#242424; color:#d5d5d5; overflow:hidden; }
+.building-description-dialog[open] { display:flex; flex-direction:column; animation:popup-rise .45s cubic-bezier(.16,1,.3,1) both; }
+.building-description-dialog::backdrop { background:rgba(0,0,0,.7); }
+.building-description-header { flex:none; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 24px 12px; color:#999; font:11px/1.6 var(--mono); }
+.building-description-close { flex:none; display:grid; place-items:center; width:44px; height:44px; padding:10px; border:0; background:transparent; color:#ddd; cursor:pointer; }
+.building-description-close svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.building-description-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:16px clamp(24px,5vw,64px) 48px; }
+.building-description-body h2 { margin:0 0 32px; color:#eee; font:400 20px/1.6 var(--mono); }
+.building-description-body p { margin:0 0 24px; font:14px/1.9 Arial,sans-serif; }
+@media (max-width:800px) { .building-description-header { padding:8px 12px; font-size:10px; } .building-description-body { padding:12px 24px 32px; } .building-description-body h2 { font-size:17px; margin-bottom:24px; } .building-description-body p { font-size:13px; } .building-read-more { margin-top:10px; font-size:10px; } }
+@media (prefers-reduced-motion:reduce) { .building-description-dialog[open] { animation:none; } }

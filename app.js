@@ -511,8 +511,31 @@ function buildingYearNoteMarkup(place, event) {
   const text = note ? note[english ? 3 : 1] : (english
     ? 'This annual record follows the site, its surroundings and the traces of everyday use. Returning to the same viewpoints helps future generations see how the place changes over time.'
     : 'Roční záznam sleduje místo, jeho okolí a stopy každodenního používání. Návrat ke stejným pohledům umožňuje budoucím generacím sledovat, jak se prostor postupně proměňuje.');
-  return `<span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p><span class="building-note-draft">${english ? 'Sample description · editorial draft' : 'Ukázkový popis · pracovní text'}</span>`;
+  return `<span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Read full description' : 'Přečíst celý popis'}</button>` : ''}<span class="building-note-draft">${english ? 'Sample description · editorial draft' : 'Ukázkový popis · pracovní text'}</span>`;
 }
+function openBuildingDescription() {
+  const place = detailPlace();
+  if (!place) return;
+  const english = articleLanguage === 'en';
+  const year = String(eventsForMonth(place,state.month)?.year || state.month.slice(0,4));
+  const note = window.pragueProjectNotes?.[place.id]?.[year];
+  if (!note) return;
+  let dialog = $('#building-description-dialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'building-description-dialog';
+    dialog.className = 'building-description-dialog';
+    dialog.setAttribute('aria-labelledby','building-description-title');
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    document.body.append(dialog);
+  }
+  dialog.lang = articleLanguage;
+  const paragraphs = note[english ? 5 : 4] || [note[english ? 3 : 1]];
+  dialog.innerHTML = `<header class="building-description-header"><span>${archiveEscape(place.name)} · ${archiveEscape(year)}</span><button class="building-description-close" type="button" aria-label="${english ? 'Close description' : 'Zavřít popis'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><article class="building-description-body"><h2 id="building-description-title">${archiveEscape(note[english ? 2 : 0])}</h2>${paragraphs.map(text=>`<p>${archiveEscape(text)}</p>`).join('')}<span class="building-note-draft">${english ? 'Sample description · editorial draft' : 'Ukázkový popis · pracovní text'}</span></article>`;
+  dialog.querySelector('.building-description-close').addEventListener('click',()=>dialog.close());
+  dialog.showModal();
+}
+
 function renderBuildingYearNote(place) {
   const note = $('#building-year-note');
   if (!note || !place) return;
@@ -744,12 +767,14 @@ $(".topbar-brand").addEventListener("click", (event) => { event.preventDefault()
 $("#month-back").addEventListener("click", () => nudgeMonth(-1)); $("#month-forward").addEventListener("click", () => nudgeMonth(1));
 $("#map-home").addEventListener("click", () => { state.placeId = null; renderPlaces(); updateMarkerStyles(); state.map.flyTo(archiveCenter, 12, { duration: .65 }); });
 window.addEventListener("resize", () => { renderMonthTrack(false); state.map?.invalidateSize(); });
+$("#place-detail").addEventListener("click", event => { if (event.target.closest("[data-read-building]")) openBuildingDescription(); });
 $("#place-detail").addEventListener("click", (event) => { const button = event.target.closest("[data-fullscreen-photo]"); if (button) openPhoto(button); });
 $("#photo-lightbox-close").innerHTML = icon("close"); $("#photo-lightbox-close").addEventListener("click", closePhoto);
 $("#photo-lightbox-prev").addEventListener("click", () => moveLightboxPhoto(-1));
 $("#photo-lightbox-next").addEventListener("click", () => moveLightboxPhoto(1));
 $("#photo-lightbox").addEventListener("click", (event) => { if (event.target === $("#photo-lightbox")) closePhoto(); });
 document.addEventListener("keydown", (event) => {
+  if ($('#building-description-dialog')?.open) return;
   if (event.key === 'Escape' && $('#news-article-dialog').open) { closeNewsArticle(); return; }
   if (!$("#photo-lightbox").hidden && (event.key === "ArrowLeft" || event.key === "ArrowRight")) { event.preventDefault(); moveLightboxPhoto(event.key === "ArrowLeft" ? -1 : 1); return; }
   if (event.key === "Escape" && !$("#photo-lightbox").hidden) closePhoto();
