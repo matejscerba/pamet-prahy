@@ -10,7 +10,7 @@
     const destination = new URL('./praha.html', location.href);
     destination.search = location.search;
     for (const parameter of ['intro', 'enter', 'from']) destination.searchParams.delete(parameter);
-    destination.hash = ['#archive', '#journal', '#news', '#about', '#projects', '#archiv'].includes(location.hash) || location.hash.startsWith('#place/') ? location.hash : '#journal';
+    destination.hash = ['#archive', '#journal', '#news', '#about', '#projects', '#archiv'].includes(location.hash) || location.hash.startsWith('#place/') || location.hash === '#project/philharmonic' ? location.hash : '#journal';
     location.replace(destination.href);
   </script>
   <noscript><meta http-equiv="refresh" content="0;url=./praha.html#journal" /></noscript>
