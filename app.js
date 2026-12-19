@@ -810,13 +810,10 @@ function renderPragueProjects() {
     const matches=photographed.filter(place=>!query || normalizeText(`${place.name} ${place.subtitle || ''} ${place.category || ''}`).includes(query));
     list.replaceChildren();
     for(const place of matches){
-      const records=place.history.filter(event=>event.kind!=='planned' && event.photos?.length);
-      const record=records.filter(event=>event.month<=state.month).at(-1)||records[0];
-      const photo=record.photos[0];
       const card=document.createElement('article');card.className='place-card';
       const link=document.createElement('a');link.href=`#place/${encodeURIComponent(place.id)}`;link.className='place-card-main project-card';link.setAttribute('aria-label',`${english?'Open':'Otevřít'} ${place.name}`);
-      const imageWrap=document.createElement('div');imageWrap.className='place-image-wrap';
-      const image=document.createElement('img');image.src=photo.src;image.alt=photo.alt||place.name;image.width=400;image.height=400;image.loading='lazy';imageWrap.append(image);
+      const imageWrap=document.createElement('div');imageWrap.className='place-image-wrap project-drawing-wrap';
+      const image=document.createElement('img');image.src=`./public/images/projects/${place.id}.svg`;image.alt=`${place.name} — ${english?'line drawing':'linková kresba'}`;image.width=240;image.height=240;image.loading='lazy';imageWrap.append(image);
       const side=document.createElement('div');side.className='place-card-side';
       const name=document.createElement('div');name.className='place-card-title';name.textContent=place.name;
       const open=document.createElement('span');open.className='open-history';open.textContent='Open';side.append(name,open);

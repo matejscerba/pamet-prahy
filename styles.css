@@ -1146,3 +1146,8 @@ body:has(.place-detail:not([hidden])) {
 .city-view-external:hover .menu-kamera-logo { opacity:.8; }
 @media (max-width:800px) { .city-view-external .menu-kamera-logo { width:49px; } }
 @media (max-width:360px) { .city-view-external .menu-kamera-logo { width:44px; } }
+
+/* Small architectural line drawings echo the Prague intro. */
+.projects-cards .project-drawing-wrap { display:grid; place-items:center; }
+.projects-cards .project-drawing-wrap img { object-fit:contain; object-position:center; padding:6px; filter:none; }
+.projects-cards .project-drawing-wrap::after { display:none; }
