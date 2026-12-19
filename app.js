@@ -431,7 +431,7 @@ function setupPhotoViewer(layer) {
   if (!viewer || !event?.photos.length) return;
   const frame = viewer.querySelector('.single-photo-frame');
   const photoButton = viewer.querySelector('.single-photo');
-  const image = photoButton.querySelector('img');
+  let image = photoButton.querySelector('img');
   const next = viewer.querySelector('.load-next-photo');
   const counter = viewer.querySelector('.photo-counter');
   const loading = viewer.querySelector('.photo-inline-loading');
@@ -464,12 +464,22 @@ function setupPhotoViewer(layer) {
       frame.setAttribute('aria-busy', 'false');
       return;
     }
+    const incoming = new Image();
+    incoming.decoding = 'async';
+    incoming.src = photo.src;
+    incoming.alt = photo.alt;
+    try { await incoming.decode(); } catch {
+      status.textContent = 'Unable to load this photograph. Please try again.';
+      busy = false; next.disabled = false;
+      frame.setAttribute('aria-busy','false');
+      return;
+    }
+    if (!viewer.isConnected || detailPlace()?.id !== place.id || state.month !== event.month) return;
     index = nextIndex;
-    image.src = photo.src;
-    image.alt = photo.alt;
-    image.dataset.preparedSrc = new URL(photo.src, location.href).href;
-    image.classList.remove('photo-pending');
-    image.classList.add('photo-ready');
+    incoming.dataset.preparedSrc = new URL(photo.src, location.href).href;
+    incoming.classList.add('photo-ready');
+    image.replaceWith(incoming);
+    image = incoming;
     photoButton.setAttribute('aria-label', `Open photograph ${index + 1} of ${event.photos.length}`);
     counter.textContent = `${index + 1}/${event.photos.length}`;
     loading.hidden = true;
