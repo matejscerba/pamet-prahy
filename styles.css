@@ -1142,3 +1142,7 @@ body:has(.place-detail:not([hidden])) {
 .city-view-switch .city-view-external:focus-visible { outline:1px solid #626262; outline-offset:2px; }
 @media (max-width:800px) { .prague-page .city-view-switch { gap:13px; } .city-view-switch .city-view-external { font-size:11px; } }
 @media (max-width:360px) { .prague-page .city-view-switch { gap:9px; } .city-view-switch .city-view-external { font-size:10px; } }
+.city-view-external .menu-kamera-logo { display:block; width:53px; height:auto; opacity:.42; }
+.city-view-external:hover .menu-kamera-logo { opacity:.8; }
+@media (max-width:800px) { .city-view-external .menu-kamera-logo { width:49px; } }
+@media (max-width:360px) { .city-view-external .menu-kamera-logo { width:44px; } }
