@@ -1074,7 +1074,7 @@ function applyArticleLanguage() {
   renderAnalogArchive();
   document.querySelectorAll('[data-open-place]').forEach(button=>{button.textContent=articleLanguage==='cs'?'Otevřít':'Open';});
   $('#news-article-dialog').lang = articleLanguage;
-  document.querySelector('[data-city-view="news"]').textContent = 'JOURNAL';
+  document.querySelector('[data-city-view="news"]').textContent = articleLanguage === 'cs' ? 'MAGAZÍN' : 'JOURNAL';
   document.querySelector('[data-city-view="archive"]').textContent = articleLanguage==='cs'?'MAPA':'MAP';
   const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'MISSION',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'MISE',analog:'ARCHIV'};
   for(const [view,label] of Object.entries(pragueLabels)){const button=document.querySelector(`[data-city-view="${view}"]`);if(button)button.textContent=label;}
