@@ -908,14 +908,19 @@ function renderProjectIntroduction() {
   const paragraphs=firstNote?.[en?5:4] || [];
   const overview=paragraphs[1] || place.description;
   const context=paragraphs[2] || (en?'We return to the same viewpoints to follow change over time.':'Vracíme se ke stejným pohledům a sledujeme proměnu v čase.');
-  root.classList.add('project-introduction');root.lang=articleLanguage;
+  root.classList.add('project-introduction');root.classList.remove('project-content-ready');root.lang=articleLanguage;
   const stages=en?['Baseline documentation','Following the transformation','Architecture and public life']:['Výchozí dokumentace','Sledování proměny','Architektura a veřejný život'];
   root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=1" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">${archiveEscape(place.subtitle)}</p><h1>${archiveEscape(place.name)}</h1><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
   root.querySelector('.project-intro-back').addEventListener('click',()=>{history.replaceState(null,'','#projects');renderPragueProjects();});
   root.querySelectorAll('[data-project-year]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.projectYear;openDetail(place.id,{direct:true});}));
-  const loader=document.createElement('div');loader.className='project-intro-loader';loader.setAttribute('role','status');loader.innerHTML=`<span>${en?'loading':'načítání'}</span><span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>`;root.prepend(loader);
-  const progress=startInlinePhotoLoading(loader,1100);
-  window.setTimeout(()=>{progress?.cancel();loader.remove();},1200);
+const drawing=root.querySelector('.project-intro-heading > img');
+const reveal=()=>{
+  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2400;
+  window.setTimeout(()=>{if(drawing.isConnected && root.querySelector('.project-intro-heading > img')===drawing)root.classList.add('project-content-ready');},delay);
+};
+if(drawing.complete && drawing.naturalWidth)reveal();
+else drawing.addEventListener('load',reveal,{once:true});
+drawing.addEventListener('error',()=>root.classList.add('project-content-ready'),{once:true});
   prepareImages(root);root.scrollTop=0;
 }
 function returnToProject() {

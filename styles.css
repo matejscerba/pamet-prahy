@@ -1246,3 +1246,11 @@ body:has(.place-detail:not([hidden])) {
 @keyframes project-loader-away { to { opacity:0; } }
 @media(prefers-reduced-motion:reduce) { .project-introduction-content > .project-intro-back,.project-intro-heading > img,.project-intro-heading > div,.project-intro-stages { animation:none; } .project-intro-loader { display:none; } }
 body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden])), .place-detail:not([hidden]), .place-detail .single-photo-frame, .place-detail .photo-inline-loading, .place-detail .archive-stage .single-photo { background:#000; }
+
+/* The drawing completes before the project copy is revealed. */
+.project-introduction-content > .project-intro-back, .project-intro-heading > div, .project-intro-stages { opacity:0; animation:none; }
+.project-intro-heading > img { animation:none; }
+.project-content-ready .project-introduction-content > .project-intro-back { animation:project-intro-arrive .6s both; }
+.project-content-ready .project-intro-heading > div { animation:project-intro-arrive .8s .08s both; }
+.project-content-ready .project-intro-stages { animation:project-intro-arrive .8s .2s both; }
+@media(prefers-reduced-motion:reduce) { .project-content-ready .project-introduction-content > .project-intro-back,.project-content-ready .project-intro-heading > div,.project-content-ready .project-intro-stages { animation:none; opacity:1; } }
