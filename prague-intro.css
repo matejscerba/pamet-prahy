@@ -19,3 +19,8 @@ html.prague-intro-pending .topbar, html.prague-intro-pending .app-shell, html.pr
 @media (max-width:600px) { .prague-intro-skyline { top:calc(50% - 45px); } }
 
 .prague-intro-logo-date { position:absolute; top:calc(50% - 85px); left:0; right:0; margin:0; text-align:center; font:10px/1.5 var(--mono,monospace); letter-spacing:.12em; color:#999; opacity:0; }
+
+/* The indicator changes its form; progress always uses the same duration. */
+.prague-intro[data-loading-style="segments"] .prague-intro-progress { height:2px; mask-image:repeating-linear-gradient(to right,#000 0 6px,transparent 6px 10px); }
+.prague-intro[data-loading-style="dots"] .prague-intro-progress { height:3px; mask-image:radial-gradient(circle at 1.5px 1.5px,#000 1.5px,transparent 1.7px); mask-size:8px 3px; mask-repeat:repeat-x; }
+.prague-intro[data-loading-style="rails"] .prague-intro-progress { height:4px; mask-image:linear-gradient(to bottom,#000 0 1px,transparent 1px 3px,#000 3px 4px); }

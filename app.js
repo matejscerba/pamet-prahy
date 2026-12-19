@@ -783,6 +783,16 @@ function renderCityNews() {
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
   prepareJournalEntrance();
 }
+function animateArchiveEntrance() {
+  const archive=$('#archive-view'), intro=document.querySelector('#prague-intro');
+  if(archive.hidden || document.documentElement.classList.contains('prague-intro-pending') || (intro && !intro.hidden && intro.dataset.phase!=='reveal')) return;
+  archive.classList.remove('is-entering');
+  void archive.offsetWidth;
+  archive.classList.add('is-entering');
+}
+document.addEventListener('prague-intro-revealing',animateArchiveEntrance);
+document.addEventListener('prague-intro-finished',animateArchiveEntrance);
+window.addEventListener('pageshow',()=>animateArchiveEntrance());
 function renderPragueAbout() {
   const root = $('#about-view');
   if (!root) return;
@@ -830,7 +840,7 @@ async function setCitySection(section, updateUrl = true) {
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;
-  } else if (!$('#news-view').hidden) {
+  } else if (!$('#news-view').hidden || ($('#about-view') && !$('#about-view').hidden)) {
     document.documentElement.classList.add('city-entering', 'archive-entering');
     $('.topbar').inert = true;
     $('#news-view').inert = true;
@@ -860,6 +870,7 @@ async function setCitySection(section, updateUrl = true) {
   } else {
     renderMonthTrack(false); state.map?.invalidateSize();
     if (!state.detailPlaceId) { renderPlaces(true); updateMarkerStyles(true); }
+    animateArchiveEntrance();
   }
   if (updateUrl) history.replaceState(null, '', news ? '#journal' : about ? '#about' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
 }

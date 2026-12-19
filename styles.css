@@ -1049,3 +1049,9 @@ body:has(.place-detail:not([hidden])) {
 .city-entering .prague-page .city-loading, .prague-page .archive-loading.is-loading { background-image:none; background-color:#e9e9e7; }
 .prague-page .city-loading > span, .prague-page .archive-loading > p, .prague-page .archive-loading > .city-loading-progress { display:none; }
 .prague-page .city-loading img, .prague-page .archive-loading img { width:160px; height:auto; }
+
+@keyframes archive-arrive { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+#archive-view.is-entering .timeline { animation:archive-arrive .6s cubic-bezier(.16,1,.3,1) both; }
+#archive-view.is-entering .places-panel { animation:archive-arrive .7s .08s cubic-bezier(.16,1,.3,1) both; }
+#archive-view.is-entering .map-panel, #archive-view.is-entering #place-detail:not([hidden]) { animation:archive-arrive .8s .16s cubic-bezier(.16,1,.3,1) both; }
+@media (prefers-reduced-motion:reduce) { #archive-view.is-entering .timeline, #archive-view.is-entering .places-panel, #archive-view.is-entering .map-panel, #archive-view.is-entering #place-detail:not([hidden]) { animation:none; } }

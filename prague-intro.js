@@ -4,6 +4,12 @@
   if(!root.classList.contains('prague-intro-pending')){intro.hidden=true;return;}
   const skyline=intro.querySelector('.prague-intro-skyline'), logo=intro.querySelector('.prague-intro-logo'), date=intro.querySelector('.prague-intro-date'), headline=intro.querySelector('.prague-intro-headline');
   const logoDate=intro.querySelector('.prague-intro-logo-date');
+const loadingStyles=['line','segments','dots','rails'];
+let previousLoadingStyle;
+try { previousLoadingStyle=localStorage.getItem('prague-intro-loading-style'); } catch {}
+const availableLoadingStyles=loadingStyles.filter(style=>style!==previousLoadingStyle);
+intro.dataset.loadingStyle=availableLoadingStyles[Math.floor(Math.random()*availableLoadingStyles.length)];
+try { localStorage.setItem('prague-intro-loading-style',intro.dataset.loadingStyle); } catch {}
   const loading=intro.querySelector('.prague-intro-loading'), progress=intro.querySelector('.prague-intro-progress-fill');
   const parts=[document.querySelector('.topbar'),document.querySelector('#archive-view'),document.querySelector('#news-view'),document.querySelector('#about-view')].filter(Boolean);
   const animations=new Set();let playing=true;
