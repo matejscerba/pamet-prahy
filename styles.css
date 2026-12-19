@@ -1350,3 +1350,5 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 @media(min-width:801px) { .prague-page .places-panel { padding-top:28px; } .prague-page .places-scroll { mask-image:linear-gradient(to bottom,transparent,#000 14px,#000 calc(100% - 14px),transparent); } }
 .project-capture-range { display:block; margin-top:10px; color:#888; font:10px/1.5 var(--mono); }
 .project-intro-heading .project-intro-years { margin-top:-12px; margin-bottom:28px; color:#888; font:12px/1.6 var(--mono); }
+#map .map-pin { position:relative; width:var(--map-photo-size,96px); height:var(--map-photo-size,96px); left:calc((68px - var(--map-photo-size,96px))/2); top:calc((68px - var(--map-photo-size,96px))/2); transition:width .25s ease,height .25s ease,left .25s ease,top .25s ease; }
+@media(prefers-reduced-motion:reduce) { #map .map-pin { transition:none; } }

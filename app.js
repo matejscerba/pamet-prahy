@@ -821,6 +821,8 @@ async function setupMap() {
   state.map = L.map("map", { zoomControl: false, scrollWheelZoom: true, preferCanvas: true }).setView(archiveCenter, 12);
   state.map.attributionControl.setPosition("bottomleft").setPrefix(false);
   state.map.on("moveend", reorderPlacesForMap);
+  const resizeMapPhotographs=()=>{const size=Math.max(80,Math.min(168,96+(state.map.getZoom()-12)*12));document.getElementById('map').style.setProperty('--map-photo-size',`${size}px`);};
+  state.map.on('zoomend',resizeMapPhotographs);resizeMapPhotographs();
   const initialAerialLayer = updateAerialMap();
 if(window.archiveCity) {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,zIndex:0,attribution:'© OpenStreetMap contributors'}).addTo(state.map);
