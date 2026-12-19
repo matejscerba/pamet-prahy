@@ -1272,3 +1272,41 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #places-list .place-card-title { white-space:normal; font-size:10px; line-height:1.5; }
   #places-list .open-history { font-size:9px; height:30px; }
 }
+
+/* Floating date control: a compact ruler above the map. */
+#archive-view .timeline { position:fixed; z-index:900; left:50%; bottom:max(20px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(680px,calc(100vw - 32px)); height:112px; margin:0; padding:14px 64px; border:1px solid #494949; border-radius:64px; background:rgba(48,48,48,.96); box-shadow:0 10px 32px rgba(0,0,0,.24); display:block; }
+#archive-view.is-entering .timeline { animation:none; }
+#archive-view .timeline-controls { display:flow-root; height:82px; width:100%; }
+#archive-view .timeline .month-viewport { height:46px; min-height:46px; margin-top:30px; mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent); }
+#archive-view .timeline .month-track { height:44px; align-items:center; }
+#archive-view .timeline .month-tick { height:44px; }
+#archive-view .timeline .tick-mark { height:40px !important; transform:none !important; }
+#archive-view .timeline .active-month { top:0; color:#b74f55; font-size:14px; line-height:20px; }
+#archive-view .timeline .timeline-pointer { top:27px; left:50%; width:1px; height:49px; border:0; background:#b74f55; }
+#archive-view .timeline-controls::before { display:none; }
+#archive-view .timeline .timeline-controls #month-back, #archive-view .timeline .timeline-controls #month-forward { top:29px; width:44px; height:44px; min-height:44px; justify-content:center; padding:0; }
+#archive-view .timeline .timeline-controls #month-back { left:-54px; right:auto; }
+#archive-view .timeline .timeline-controls #month-forward { right:-54px; left:auto; }
+#archive-view .timeline .timeline-arrow { font-size:26px; }
+#archive-view .timeline .timeline-arrow-label { display:none; }
+#archive-view .timeline .timeline-controls #month-back::before, #archive-view .timeline .timeline-controls #month-forward::before { inset:-4px !important; }
+.detail-view-navigation { display:none; flex:none; align-items:center; justify-content:space-between; gap:24px; min-height:52px; padding-top:8px; }
+.detail-view-navigation:has(.timeline-place-title:not([hidden])) { display:flex; }
+.detail-view-navigation .detail-back { position:static; margin:0; transform:none; }
+.detail-view-navigation .timeline-place-title { position:static; margin:0; max-width:60%; text-align:right; font-size:11px; transform:none; }
+.app-shell:has(.place-detail:not([hidden])) { padding-bottom:140px; }
+.prague-page .explore-layout { margin-top:20px; }
+@media(max-width:800px) {
+  #archive-view .timeline { width:calc(100vw - 24px); height:100px; padding:10px 48px; bottom:max(12px,env(safe-area-inset-bottom)); }
+  #archive-view .timeline .month-viewport { margin-top:26px; }
+  #archive-view .timeline .active-month { font-size:13px; }
+  #archive-view .timeline .timeline-pointer { top:23px; height:49px; }
+  #archive-view .timeline .timeline-controls #month-back { left:-46px; top:25px; }
+  #archive-view .timeline .timeline-controls #month-forward { right:-46px; top:25px; }
+  #archive-view .timeline .timeline-arrow { font-size:23px; }
+  .detail-view-navigation { min-height:46px; gap:12px; }
+  .detail-view-navigation .timeline-place-title { font-size:10px; max-width:65%; }
+  .app-shell:has(.place-detail:not([hidden])) { padding-bottom:124px; }
+  .prague-page .explore-layout { margin-top:16px; }
+}
+@media(max-width:800px) { .prague-page .explore-layout { grid-template-rows:116px minmax(0,1fr); min-height:0; } .prague-page .map-panel { height:100%; min-height:0; } }

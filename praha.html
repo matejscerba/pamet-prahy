@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://gs-pub.praha.eu" />
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="./styles.css?v=106" />
+    <link rel="stylesheet" href="./styles.css?v=107" />
   <link rel="preload" as="image" href="./public/images/mission/analog-archive.png" fetchpriority="low" />
 </head>
 <body class="prague-page">
@@ -78,8 +78,11 @@
       </nav>
     </header>
     <main class="app-shell" id="archive-view">
-      <section class="timeline" aria-label="Procházet časovou osu">
+      <div class="detail-view-navigation">
         <button class="detail-back" id="detail-back" type="button" hidden aria-label="Back to the map"><span class="detail-back-label">Back to the map</span><span class="detail-back-short" aria-hidden="true">Back</span></button>
+        <h1 class="timeline-place-title" id="detail-title" hidden></h1>
+      </div>
+      <section class="timeline" aria-label="Procházet časovou osu">
         <div class="timeline-controls">
           <button class="round-button" id="month-back" aria-label="Previous year"></button>
           <div class="month-viewport" id="month-viewport"><div class="month-track" id="month-track" role="list"></div></div>
@@ -87,7 +90,6 @@
           <div class="active-month" id="active-month" aria-live="polite">2029</div>
           <span class="timeline-pointer" aria-hidden="true"></span>
         </div>
-        <h1 class="timeline-place-title" id="detail-title" hidden></h1>
       </section>
       <section class="explore-layout" id="explore-layout" aria-label="Prozkoumat místa na mapě">
         <aside class="places-panel"><div class="places-scroll" id="places-list"></div></aside>
