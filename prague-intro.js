@@ -4,13 +4,7 @@
   if(!root.classList.contains('prague-intro-pending')){intro.hidden=true;return;}
   const skyline=intro.querySelector('.prague-intro-skyline'), logo=intro.querySelector('.prague-intro-logo'), date=intro.querySelector('.prague-intro-date'), headline=intro.querySelector('.prague-intro-headline');
   const logoDate=intro.querySelector('.prague-intro-logo-date');
-const loadingStyles=['line','segments','dots','rails'];
-let previousLoadingStyle;
-try { previousLoadingStyle=localStorage.getItem('prague-intro-loading-style'); } catch {}
-const availableLoadingStyles=loadingStyles.filter(style=>style!==previousLoadingStyle);
-intro.dataset.loadingStyle=availableLoadingStyles[Math.floor(Math.random()*availableLoadingStyles.length)];
-try { localStorage.setItem('prague-intro-loading-style',intro.dataset.loadingStyle); } catch {}
-  const loading=intro.querySelector('.prague-intro-loading'), progress=intro.querySelector('.prague-intro-progress-fill');
+  const loading=intro.querySelector('.prague-intro-loading');
   const parts=[document.querySelector('.topbar'),document.querySelector('#archive-view'),document.querySelector('#news-view'),document.querySelector('#about-view')].filter(Boolean);
   const animations=new Set();let playing=true;
   const oldOverflow=document.body.style.overflow;
@@ -39,8 +33,8 @@ try { localStorage.setItem('prague-intro-loading-style',intro.dataset.loadingSty
     if(!playing)return;
     intro.dataset.phase='skyline';
     animate(loading,[{opacity:0},{opacity:1}],700);
-    const loadingAnimation=progress.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:reduced?900:6300,fill:'forwards',easing:'linear'});
-    animations.add(loadingAnimation);
+    const loadingAnimation=startInlinePhotoLoading(intro,6300);
+    if(loadingAnimation)animations.add(loadingAnimation);
     await Promise.all([animate(skyline,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)'}],1400),animate(date,[{opacity:0},{opacity:1}],1000),animate(headline,[{opacity:0},{opacity:1}],1200)]);
     await pause(reduced?150:800);if(!playing)return;
     intro.dataset.phase='logo';
