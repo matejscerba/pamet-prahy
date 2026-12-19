@@ -500,29 +500,15 @@ function showArchiveLoading() {
     overlay.className = 'archive-loading';
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-live', 'polite');
-    overlay.innerHTML = '<img src="./city-logo.svg" width="112" height="112" alt=""/><p>sourcing images from analog archive</p><span class="city-loading-progress" aria-hidden="true"><span class="archive-progress-fill"></span></span>'.replace('./city-logo.svg', archiveLogo);
+    overlay.innerHTML = '<img src="./city-logo.svg" width="112" height="112" alt=""/><p>sourcing images from analog archive</p><span class="city-loading-progress inline-loading-progress" aria-hidden="true"><span class="archive-progress-fill inline-progress-fill"></span></span>'.replace('./city-logo.svg', archiveLogo);
     document.body.append(overlay);
   }
 overlay.classList.add('is-loading');
-const fill = overlay.querySelector('.archive-progress-fill');
+const fill = overlay.querySelector('.inline-progress-fill');
 archiveLoadingProgress?.cancel();
 fill.style.transform = 'scaleX(0)';
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  fill.style.transform = 'scaleX(.5)';
-} else {
-  const frames = [{ offset: 0, transform: 'scaleX(0)' }];
-  let progress = 0;
-  for (let step = 1; step <= 6; step++) {
-    const offset = step / 7 + (Math.random() - .5) * .055;
-    progress += .065 + Math.random() * .07;
-    const transform = `scaleX(${progress})`;
-    frames.push({ offset, transform, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    frames.push({ offset: offset + .025 + Math.random() * .045, transform });
-  }
-  // Hold short of completion if image retrieval takes longer than the minimum.
-  frames.push({ offset: 1, transform: 'scaleX(.92)' });
-  archiveLoadingProgress = fill.animate(frames, { duration: 2800, fill: 'forwards' });
-}
+archiveLoadingProgress = startInlinePhotoLoading(overlay, 2800);
+if (!archiveLoadingProgress) fill.style.transform = 'scaleX(.5)';
 
   $('.app-shell').inert = true;
   $('.topbar').inert = true;

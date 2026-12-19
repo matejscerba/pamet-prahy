@@ -1,8 +1,8 @@
-html.prague-intro-pending, html.prague-intro-pending body { background:#050505; }
+html.prague-intro-pending, html.prague-intro-pending body { background:#242424; }
 html.prague-intro-pending .topbar, html.prague-intro-pending .app-shell, html.prague-intro-pending .city-news { opacity:0; }
 .prague-intro { position:fixed; inset:0; z-index:20000; isolation:isolate; color:#ddd; }
 .prague-intro[hidden] { display:none; }
-.prague-intro-veil { position:absolute; inset:0; background:#050505; }
+.prague-intro-veil { position:absolute; inset:0; background:#242424; }
 .prague-intro-skyline { position:absolute; left:50%; top:calc(50% - 45px); width:min(480px,84vw); height:auto; transform:translate(-50%,-50%); filter:invert(1); opacity:0; }
 .prague-intro-logo { position:absolute; left:50%; top:calc(50% - 25px); width:min(260px,70vw); height:auto; transform:translate(-50%,-50%); filter:invert(1); opacity:0; }
 .prague-intro-date { position:absolute; top:calc(50% + 65px); left:0; right:0; margin:0; text-align:center; font:10px/1.5 var(--mono,monospace); letter-spacing:.12em; color:#999; opacity:0; }
