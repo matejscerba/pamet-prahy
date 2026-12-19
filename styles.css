@@ -1511,3 +1511,13 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .prague-page .topbar { transition:none; }
   .topbar.detail-header-arriving > *, .topbar.detail-header-arriving .mobile-detail-toolbar { animation:none !important; }
 }
+
+/* Expanded building navigation keeps its back/hide row at the bottom. */
+@media(max-width:800px) {
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-open { padding:8px 14px 74px; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-open .mobile-detail-toolbar { top:auto; bottom:0; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-open .city-view-switch { bottom:38px; }
+}
+@media(max-width:800px) {
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .mobile-detail-toolbar { background:#ededeb; border-top:1px solid #dededb; }
+}

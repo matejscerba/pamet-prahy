@@ -649,6 +649,7 @@ function openDetail(placeId, { updateUrl = true, showLoading = true, direct = fa
   const place = places.find((item) => item.id === placeId); if (!place) return;
   document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving');
   document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
+  if(document.querySelector('#detail-menu-toggle'))document.querySelector('#detail-menu-toggle').textContent='Menu';
   state.detailReturnTo = direct ? 'project' : 'map';
   state.detailPlaceId = placeId; state.placeId = placeId;
   const nearest = [...place.history].sort((a, b) => Math.abs(monthIndex(a.month) - monthIndex(state.month)) - Math.abs(monthIndex(b.month) - monthIndex(state.month)))[0];
@@ -695,6 +696,7 @@ $('#explore-layout').hidden = true;
 function closeDetail({ updateUrl = true } = {}) {
   document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving');
   document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
+  if(document.querySelector('#detail-menu-toggle'))document.querySelector('#detail-menu-toggle').textContent='Menu';
   hideArchiveLoading();
   state.detailOpenToken = (state.detailOpenToken || 0) + 1;
   state.archiveRenderToken = (state.archiveRenderToken || 0) + 1;
@@ -859,6 +861,7 @@ $('#mobile-detail-back').addEventListener('click',returnToProject);
 $('#detail-menu-toggle').addEventListener('click',()=>{
   const expanded=header.classList.toggle('detail-menu-open');
   $('#detail-menu-toggle').setAttribute('aria-expanded',String(expanded));
+  $('#detail-menu-toggle').textContent=expanded?(articleLanguage==='en'?'Hide':'Skrýt'):'Menu';
   if(!expanded)setHeaderPanel('');
 });
 
@@ -1230,6 +1233,7 @@ $('#news-article-dialog').addEventListener('close',()=>{
   else if (index !== null) $('#news-view').querySelector(`[data-news-article="${index}"]`)?.focus();
 });
 function applyArticleLanguage() {
+  if($('#detail-menu-toggle'))$('#detail-menu-toggle').textContent=$('.topbar').classList.contains('detail-menu-open')?(articleLanguage==='en'?'Hide':'Skrýt'):'Menu';
   if($('#mobile-detail-back'))$('#mobile-detail-back').textContent=articleLanguage==='en'?'Back':'Zpět';
   document.documentElement.lang = articleLanguage;
   $('#news-view').lang = articleLanguage;
