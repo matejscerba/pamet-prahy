@@ -1371,3 +1371,4 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .article-language-switch button[hidden], .article-language-switch > span[hidden] { display:none !important; }
 .topbar-nav .city-view-external { margin-left:8px; }
 @media(max-width:800px) { .topbar .topbar-nav { gap:6px; } }
+#places-list .place-card.is-selected { box-shadow:none; border:0; background:#050505; }
