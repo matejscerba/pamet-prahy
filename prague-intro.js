@@ -3,6 +3,7 @@
   if(!intro)return;
   if(!root.classList.contains('prague-intro-pending')){intro.hidden=true;return;}
   const skyline=intro.querySelector('.prague-intro-skyline'), logo=intro.querySelector('.prague-intro-logo'), date=intro.querySelector('.prague-intro-date'), headline=intro.querySelector('.prague-intro-headline');
+  const logoDate=intro.querySelector('.prague-intro-logo-date');
   const loading=intro.querySelector('.prague-intro-loading'), progress=intro.querySelector('.prague-intro-progress-fill');
   const parts=[document.querySelector('.topbar'),document.querySelector('#archive-view'),document.querySelector('#news-view'),document.querySelector('#about-view')].filter(Boolean);
   const animations=new Set();let playing=true;
@@ -32,18 +33,19 @@
     if(!playing)return;
     intro.dataset.phase='skyline';
     animate(loading,[{opacity:0},{opacity:1}],700);
-    const loadingAnimation=progress.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:reduced?900:4500,fill:'forwards',easing:'linear'});
+    const loadingAnimation=progress.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:reduced?900:6300,fill:'forwards',easing:'linear'});
     animations.add(loadingAnimation);
     await Promise.all([animate(skyline,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)'}],1400),animate(date,[{opacity:0},{opacity:1}],1000),animate(headline,[{opacity:0},{opacity:1}],1200)]);
     await pause(reduced?150:800);if(!playing)return;
     intro.dataset.phase='logo';
-    await Promise.all([animate(skyline,[{opacity:1},{opacity:0}],1000),animate(logo,[{opacity:0},{opacity:1}],1300),animate(date,[{opacity:1},{opacity:0}],900),animate(headline,[{opacity:1},{opacity:0}],900)]);
-    await pause(reduced?0:100);if(!playing)return;
+    await Promise.all([animate(skyline,[{opacity:1},{opacity:0}],1000),animate(logo,[{opacity:0},{opacity:1}],1300),animate(logoDate,[{opacity:0},{opacity:1}],1300),animate(date,[{opacity:1},{opacity:0}],900),animate(headline,[{opacity:1},{opacity:0}],900)]);
+    await pause(reduced?0:1900);if(!playing)return;
     intro.dataset.phase='reveal';
     root.classList.remove('prague-intro-pending');
     document.dispatchEvent(new Event('prague-intro-revealing'));
     await Promise.all([
       animate(logo,[{opacity:1},{opacity:0}],800),
+      animate(logoDate,[{opacity:1},{opacity:0}],800),
       animate(intro.querySelector('.prague-intro-veil'),[{opacity:1},{opacity:0}],900),
       animate(loading,[{opacity:1},{opacity:0}],500),
       ...parts.map(part=>animate(part,[{opacity:0},{opacity:1}],900)),

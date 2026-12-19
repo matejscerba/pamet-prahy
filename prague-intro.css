@@ -17,3 +17,5 @@ html.prague-intro-pending .topbar, html.prague-intro-pending .app-shell, html.pr
 .prague-intro-progress-fill { display:block; width:100%; height:100%; background:#aaa; transform:scaleX(0); transform-origin:left; }
 
 @media (max-width:600px) { .prague-intro-skyline { top:calc(50% - 45px); } }
+
+.prague-intro-logo-date { position:absolute; top:calc(50% - 85px); left:0; right:0; margin:0; text-align:center; font:10px/1.5 var(--mono,monospace); letter-spacing:.12em; color:#999; opacity:0; }
