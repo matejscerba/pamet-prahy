@@ -1541,3 +1541,6 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .prague-page .explore-layout { margin-top:10px; }
   .place-detail .detail-page { padding-top:10px; }
 }
+@media(min-width:801px) {
+  .prague-page .archive-loading { top:61px; height:auto; bottom:0; }
+}
