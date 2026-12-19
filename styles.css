@@ -1462,3 +1462,9 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .detail-view-navigation .detail-back > span { display:none; }
   .detail-view-navigation .detail-back::before { content:'‹'; font:24px/1 Arial,sans-serif; }
 }
+
+/* Tighten the mobile photo and description spacing. */
+@media(max-width:800px) {
+  .place-detail .detail-page { padding-top:5px; }
+  .building-record-layout { grid-template-rows:calc(var(--building-photo-size) + 40px) minmax(0,1fr); gap:0; }
+}
