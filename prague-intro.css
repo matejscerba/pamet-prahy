@@ -12,3 +12,6 @@ html.prague-intro-pending .topbar, html.prague-intro-pending .app-shell, html.pr
 .prague-intro-headline { max-width:620px; margin:0 auto 18px; color:#d5d5d5; font:400 12px/1.8 var(--mono,monospace); letter-spacing:.03em; opacity:0; }
 .prague-intro-caption .prague-intro-date { position:static; }
 @media (max-width:600px) { .prague-intro-headline { max-width:320px; font-size:10px; } }
+.prague-intro-loading { display:grid; justify-items:center; gap:12px; margin-top:26px; color:#888; font:9px/1.5 Arial,sans-serif; opacity:0; }
+.prague-intro-progress { display:block; width:80px; height:1px; background:#333; overflow:hidden; }
+.prague-intro-progress-fill { display:block; width:100%; height:100%; background:#aaa; transform:scaleX(0); transform-origin:left; }
