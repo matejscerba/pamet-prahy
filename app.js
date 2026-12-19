@@ -647,6 +647,8 @@ function openDetail(placeId, { updateUrl = true, showLoading = true, direct = fa
   state.locateOpenToken = (state.locateOpenToken || 0) + 1;
 
   const place = places.find((item) => item.id === placeId); if (!place) return;
+  document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving');
+  document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
   state.detailReturnTo = direct ? 'project' : 'map';
   state.detailPlaceId = placeId; state.placeId = placeId;
   const nearest = [...place.history].sort((a, b) => Math.abs(monthIndex(a.month) - monthIndex(state.month)) - Math.abs(monthIndex(b.month) - monthIndex(state.month)))[0];
@@ -670,7 +672,9 @@ if (direct) {
 }
 $('#explore-layout').hidden = true;
   $('#place-detail').innerHTML = historyMarkup(place);
+  $('.topbar').classList.add('detail-header-arriving');
   $('#place-detail').hidden = false;
+  window.setTimeout(()=>$('.topbar').classList.remove('detail-header-arriving'),380);
   prepareImages($('#place-detail'));
   setupPhotoViewer($('#place-detail'));
   $('#detail-title').textContent = place.name;
@@ -689,6 +693,8 @@ $('#explore-layout').hidden = true;
   if (state.map && !direct) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
 }
 function closeDetail({ updateUrl = true } = {}) {
+  document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving');
+  document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
   hideArchiveLoading();
   state.detailOpenToken = (state.detailOpenToken || 0) + 1;
   state.archiveRenderToken = (state.archiveRenderToken || 0) + 1;
@@ -845,6 +851,16 @@ if (initialPlace) openDetail(initialPlace, { updateUrl: false, showLoading: fals
 const header = $(".topbar");
 const searchToggle = $(".mobile-search-toggle");
 const menuToggle = $(".mobile-menu-toggle");
+const detailToolbar = document.createElement('div');
+detailToolbar.className = 'mobile-detail-toolbar';
+detailToolbar.innerHTML = '<button type="button" id="mobile-detail-back">Zpět</button><button type="button" id="detail-menu-toggle" aria-expanded="false">Menu</button>';
+header.prepend(detailToolbar);
+$('#mobile-detail-back').addEventListener('click',returnToProject);
+$('#detail-menu-toggle').addEventListener('click',()=>{
+  const expanded=header.classList.toggle('detail-menu-open');
+  $('#detail-menu-toggle').setAttribute('aria-expanded',String(expanded));
+  if(!expanded)setHeaderPanel('');
+});
 
 function setHeaderPanel(panel) {
   header.dataset.panel = panel; if (panel !== "search") $("#site-search-results").hidden = true;
@@ -1214,6 +1230,7 @@ $('#news-article-dialog').addEventListener('close',()=>{
   else if (index !== null) $('#news-view').querySelector(`[data-news-article="${index}"]`)?.focus();
 });
 function applyArticleLanguage() {
+  if($('#mobile-detail-back'))$('#mobile-detail-back').textContent=articleLanguage==='en'?'Back':'Zpět';
   document.documentElement.lang = articleLanguage;
   $('#news-view').lang = articleLanguage;
   renderPragueAbout();

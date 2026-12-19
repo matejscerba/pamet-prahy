@@ -1486,3 +1486,28 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #places-list .place-card:not(:first-child) .place-image-wrap { width:68px; height:68px; }
   #places-list .map-project-drawing img { padding:0; }
 }
+
+/* A slim mobile header gives the building photograph more room. */
+.mobile-detail-toolbar { display:none; }
+@media(max-width:800px) {
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar { height:36px; min-height:36px; flex-basis:36px; padding:0; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar:not(.detail-menu-open):not(.detail-header-arriving) > :not(.mobile-detail-toolbar) { display:none !important; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .mobile-detail-toolbar { position:absolute; inset:0 0 auto; height:36px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:#fff; z-index:5; }
+  .mobile-detail-toolbar button { min-height:36px; padding:0; border:0; background:none; color:#626262; font:10px var(--mono); cursor:pointer; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-open { height:140px; min-height:140px; flex-basis:140px; padding:44px 14px 38px; }
+  .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { display:none; }
+  #archive-view:has(.place-detail:not([hidden])) .timeline { width:min(310px,calc(100vw - 48px)); margin:10px auto 0; }
+}
+
+@media(max-width:800px) {
+  .prague-page .archive-loading { top:104px; height:auto; bottom:0; }
+  .prague-page .topbar { transition:height .36s ease,min-height .36s ease,flex-basis .36s ease,padding .36s ease; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-header-arriving > :not(.mobile-detail-toolbar) { animation:detail-header-out .18s both; pointer-events:none; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-header-arriving .mobile-detail-toolbar { animation:detail-header-in .2s .18s both; }
+}
+@keyframes detail-header-out { from { opacity:1; } to { opacity:0; } }
+@keyframes detail-header-in { from { opacity:0; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) {
+  .prague-page .topbar { transition:none; }
+  .topbar.detail-header-arriving > *, .topbar.detail-header-arriving .mobile-detail-toolbar { animation:none !important; }
+}
