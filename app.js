@@ -384,9 +384,9 @@ function updateMarkerStyles(animatePhotos = false) {
     const displayEvent = eventsForMonth(place, state.month) || latestEventForMonth(place, state.month) || place.history[0], image = displayEvent?.photos[0]?.src;
     marker.setOpacity(filteredPlaces().some((entry) => entry.id === place.id) ? 1 : 0);
     const src = image || "./public/images/places/vltavska/2033/01.png";
-    if (!marker.getElement()?.querySelector(".map-pin")) marker.setIcon(L.divIcon({ className: "", html: `<button class="map-pin ${state.placeId === place.id ? "is-active" : ""}" aria-label="Otevřít ${place.name}" type="button"><img src="${src}" alt=""/><span class="pin-label">${place.name}</span></button>`, iconSize: [68, 68], iconAnchor: [34, 34] }));
+    if (!marker.getElement()?.querySelector(".map-pin")) marker.setIcon(L.divIcon({ className: "", html: `<button class="map-pin" aria-label="Otevřít ${place.name}" type="button"><img src="${src}" alt=""/><span class="pin-label">${place.name}</span></button>`, iconSize: [68, 68], iconAnchor: [34, 34] }));
     const pin = marker.getElement()?.querySelector(".map-pin");
-    pin?.classList.toggle("is-active", state.placeId === place.id);
+    pin?.classList.remove("is-active");
     if (pin) updatePhoto(pin, src, "", animatePhotos);
   }
 }
