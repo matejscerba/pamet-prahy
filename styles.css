@@ -1209,3 +1209,6 @@ body:has(.place-detail:not([hidden])) {
 .timeline-controls #month-back::before, .timeline-controls #month-forward::before { inset:-20px -8px -8px !important; }
 @media(max-width:480px) { .timeline-controls #month-back, .timeline-controls #month-forward { font-size:11px; gap:7px; } .timeline-controls .timeline-arrow { font-size:22px; } }
 @media(max-width:480px) { .timeline:has(.timeline-place-title:not([hidden])) .timeline-place-title, .timeline:has(.timeline-place-title:not([hidden])) .detail-back { transform:translateY(-25px); } }
+.timeline-controls #month-back, .timeline-controls #month-forward { font-size:12px; gap:7px; }
+.timeline-controls .timeline-arrow { font-size:18px; }
+@media(max-width:480px) { .timeline-controls #month-back, .timeline-controls #month-forward { font-size:10px; gap:6px; } .timeline-controls .timeline-arrow { font-size:15px; } }
