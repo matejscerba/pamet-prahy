@@ -533,7 +533,10 @@ function openBuildingDescription() {
   const paragraphs = note[english ? 5 : 4] || [note[english ? 3 : 1]];
   dialog.innerHTML = `<header class="building-description-header"><span>${archiveEscape(place.name)} · ${archiveEscape(year)}</span><button class="building-description-close" type="button" aria-label="${english ? 'Close description' : 'Zavřít popis'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><article class="building-description-body"><h2 id="building-description-title">${archiveEscape(note[english ? 2 : 0])}</h2>${paragraphs.map(text=>`<p>${archiveEscape(text)}</p>`).join('')}</article>`;
   dialog.querySelector('.building-description-close').addEventListener('click',()=>dialog.close());
+  dialog.style.paddingBottom = '0px';
   dialog.showModal();
+  const contentHeight = dialog.getBoundingClientRect().height;
+  dialog.style.paddingBottom = `${Math.max(0,(window.innerHeight-contentHeight)/2)}px`;
 }
 
 function renderBuildingYearNote(place) {
