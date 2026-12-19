@@ -1013,12 +1013,12 @@ body:has(.place-detail:not([hidden])) {
 .archive-entering .city-loading-progress::after { animation-duration: 1s; }
 
 /* The Prague wordmark keeps its original wide proportions. */
-.prague-page .city-identity .archive-home img { width: 112px; height: auto; }
+.prague-page .city-identity .archive-home img { width: 95.2px; height: auto; }
 .prague-page .city-identity .topbar-brand { display: none; }
 .prague-page .city-loading img, .prague-page .archive-loading img { width: 220px; height: auto; }
 .prague-page .photo-inline-loading > img { width: min(174px,70%); height: auto; }
 @media (max-width:800px) {
-  .prague-page .city-identity .archive-home img { width: 104px; height: auto; }
+  .prague-page .city-identity .archive-home img { width: 88.4px; height: auto; }
 }
 
 /* Reveal journal entries when they enter the scrollable journal. */
