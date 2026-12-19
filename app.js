@@ -1232,8 +1232,9 @@ function applyArticleLanguage() {
   localButton.textContent = labels[localArticleLanguage];
   localButton.setAttribute('aria-label',names[localArticleLanguage]);
   document.querySelector('[data-article-language="en"]').setAttribute('aria-label','English');
-  localButton.hidden = localArticleLanguage === 'en';
-  document.querySelector('.article-language-switch > span').hidden = localArticleLanguage === 'en';
+  localButton.hidden = localArticleLanguage === 'en' || articleLanguage !== 'en';
+  document.querySelector('[data-article-language="en"]').hidden = localArticleLanguage !== 'en' && articleLanguage === 'en';
+  document.querySelector('.article-language-switch > span').hidden = true;
   document.querySelectorAll('[data-article-language]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.articleLanguage==='en'?'en':localArticleLanguage)===articleLanguage)));
   $('#month-back').setAttribute('aria-label',articleUI('previous'));
   $('#month-forward').setAttribute('aria-label',articleUI('next'));

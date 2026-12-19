@@ -1365,3 +1365,9 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .archive-entering .prague-page .city-loading { top:104px; }
   .prague-page .news-article-dialog { top:104px; height:calc(100dvh - 104px); }
 }
+.topbar .topbar-nav { gap:6px; }
+.article-language-switch { gap:0; }
+.article-language-switch button { min-width:28px; min-height:44px; }
+.article-language-switch button[hidden], .article-language-switch > span[hidden] { display:none !important; }
+.topbar-nav .city-view-external { margin-left:8px; }
+@media(max-width:800px) { .topbar .topbar-nav { gap:6px; } }
