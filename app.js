@@ -296,9 +296,31 @@ function placesByMapDistance(visible) {
     .map(({ place }) => place);
 }
 
+const placeCardMotions = new WeakMap();
+function capturePlacePositions(list) {
+  return new Map([...list.querySelectorAll('[data-place-card]')].map(card=>[card.dataset.placeCard,card.getBoundingClientRect()]));
+}
+function animatePlacePositions(list, before) {
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(const card of list.querySelectorAll('[data-place-card]')){
+    const old=before.get(card.dataset.placeCard);
+    if(!old)continue;
+    placeCardMotions.get(card)?.cancel();
+    const next=card.getBoundingClientRect();
+    const dx=old.left-next.left,dy=old.top-next.top;
+    if(Math.abs(dx)<1 && Math.abs(dy)<1 && Math.abs(old.height-next.height)<1)continue;
+    const animation=card.animate([
+      {transform:`translate(${dx}px,${dy}px) scaleY(${next.height?old.height/next.height:1})`,transformOrigin:'top left'},
+      {transform:'translate(0,0) scaleY(1)',transformOrigin:'top left'}
+    ],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    placeCardMotions.set(card,animation);
+  }
+}
+
 function reorderPlacesForMap() {
   if (state.detailPlaceId || $("#explore-layout").hidden) return;
   const list = $("#places-list");
+  const before=capturePlacePositions(list);
   const cards = new Map([...list.children].map((card) => [card.dataset.placeCard, card]));
   const ordered = placesByMapDistance(filteredPlaces());
   const nearestChanged = ordered[0]?.id !== list.firstElementChild?.dataset.placeCard;
@@ -307,11 +329,13 @@ function reorderPlacesForMap() {
     if (card && card !== list.children[index]) list.insertBefore(card, list.children[index]);
   });
   if (nearestChanged) list.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  animatePlacePositions(list,before);
 }
 
 let placesRenderRequest=0;
 function renderPlaces(animatePhotos = false) {
 const container = $("#places-list"), visible = placesByMapDistance(filteredPlaces());
+const previousPositions=capturePlacePositions(container);
 const request=++placesRenderRequest;
 const previousIds=new Set([...container.querySelectorAll('[data-place-card]')].map(card=>card.dataset.placeCard));
 const visibleIds=new Set(visible.map(place=>place.id));
@@ -344,6 +368,7 @@ if(animatePhotos && departing.length && !matchMedia('(prefers-reduced-motion: re
     updatePhoto(previous || next, photo.src, photo.alt, true);
   }
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)container.querySelectorAll('[data-place-card]').forEach(card=>{if(!previousIds.has(card.dataset.placeCard))card.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});});
+  animatePlacePositions(container,previousPositions);
   prepareImages(container);
   container.querySelectorAll("[data-select-place]").forEach((el) => {
     el.addEventListener("click", () => selectPlace(el.dataset.selectPlace, { pan: true }));
