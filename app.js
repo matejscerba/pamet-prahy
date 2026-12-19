@@ -115,8 +115,8 @@ async function updatePhoto(container, src, alt, showLoading = false) {
       loader = document.createElement('div');
       loader.className = 'tile-photo-loading';
       loader.setAttribute('role', 'status');
-      loader.setAttribute('aria-label', 'Sourcing photograph');
-      loader.innerHTML = '<span class="tile-loading-label" aria-hidden="true">Sourcing photograph</span><span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>';
+      loader.setAttribute('aria-label', photoText('Načítání fotografie', 'Sourcing photograph'));
+      loader.innerHTML = `<span class="tile-loading-label" aria-hidden="true">${photoText("Načítání fotografie", "Sourcing photograph")}</span><span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>`;
       container.append(loader);
     }
     container.classList.add('is-photo-loading');
@@ -423,9 +423,10 @@ function nudgeMonth(offset) {
   while (index >= 0 && index < months.length) { if (hasPhotosForMonth(months[index])) { setMonth(months[index]); return; } index += step; }
 }
 
+function photoText(cs, en) { return articleLanguage === 'en' ? en : cs; }
 function inlinePhotoLoadingMarkup(hidden = false) {
   return `<div class="photo-inline-loading" ${hidden ? 'hidden' : ''} role="status" aria-live="polite">
-    <p>sourcing images from analog archive</p>
+    <p>${photoText("Načítání snímků z analogového archivu", "sourcing images from analog archive")}</p>
     <span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>
   </div>`;
 }
@@ -467,7 +468,7 @@ function setupPhotoViewer(layer) {
     frame.classList.add('is-loading');
     frame.setAttribute('aria-busy', 'true');
     loading.hidden = false;
-    status.textContent = 'sourcing images from analog archive';
+    status.textContent = photoText('Načítání snímků z analogového archivu', 'sourcing images from analog archive');
     const nextIndex = (index + 1) % event.photos.length;
     const photo = event.photos[nextIndex];
     const progressAnimation = startInlinePhotoLoading(viewer);
@@ -478,7 +479,7 @@ function setupPhotoViewer(layer) {
     progressAnimation?.cancel();
     if (!viewer.isConnected || detailPlace()?.id !== place.id || state.month !== event.month) return;
     if (!loaded) {
-      status.textContent = 'Unable to load this photograph. Please try again.';
+      status.textContent = photoText('Fotografii se nepodařilo načíst. Zkuste to prosím znovu.', 'Unable to load this photograph. Please try again.');
       busy = false;
       next.disabled = false;
       frame.setAttribute('aria-busy', 'false');
@@ -489,7 +490,7 @@ function setupPhotoViewer(layer) {
     incoming.src = photo.src;
     incoming.alt = photo.alt;
     try { await incoming.decode(); } catch {
-      status.textContent = 'Unable to load this photograph. Please try again.';
+      status.textContent = photoText('Fotografii se nepodařilo načíst. Zkuste to prosím znovu.', 'Unable to load this photograph. Please try again.');
       busy = false; next.disabled = false;
       frame.setAttribute('aria-busy','false');
       return;
@@ -500,7 +501,7 @@ function setupPhotoViewer(layer) {
     incoming.classList.add('photo-ready');
     image.replaceWith(incoming);
     image = incoming;
-    photoButton.setAttribute('aria-label', `Open photograph ${index + 1} of ${event.photos.length}`);
+    photoButton.setAttribute('aria-label', `${photoText("Otevřít fotografii", "Open photograph")} ${index + 1} ${photoText("z", "of")} ${event.photos.length}`);
     counter.textContent = `${index + 1}/${event.photos.length}`;
     loading.hidden = true;
     frame.classList.remove('is-loading');
@@ -517,15 +518,15 @@ function archiveEscape(value) {
 }
 function archiveEventMarkup(event) {
 if (!event) return '<p class="archive-empty">Pro toto datum nejsou fotografie.</p>';
-if (event.kind === 'planned') return `<div class="planned-record"><span>${event.year}</span><h2>Planned documentation</h2><p>No photograph has been recorded for this year.</p></div>`;
+if (event.kind === 'planned') return `<div class="planned-record"><span>${event.year}</span><h2>${photoText("Plánovaná dokumentace", "Planned documentation")}</h2><p>${photoText("Pro tento rok zatím nebyla pořízena fotografie.", "No photograph has been recorded for this year.")}</p></div>`;
 
 const photo = event.photos[0];
 return `<div class="single-photo-viewer">
   <div class="single-photo-frame" aria-busy="false">
-    <button class="history-photo single-photo" type="button" data-fullscreen-photo aria-label="Open photograph 1 of ${event.photos.length}"><img src="${archiveEscape(photo.src)}" alt="${archiveEscape(photo.alt)}"/></button>
+    <button class="history-photo single-photo" type="button" data-fullscreen-photo aria-label="${photoText("Otevřít fotografii 1 z", "Open photograph 1 of")} ${event.photos.length}"><img src="${archiveEscape(photo.src)}" alt="${archiveEscape(photo.alt)}"/></button>
     ${inlinePhotoLoadingMarkup(true)}
   </div>
-  <div class="single-photo-controls"><button class="load-next-photo" type="button" ${event.photos.length < 2 ? 'disabled' : ''}>Load next photograph</button><span class="photo-counter" aria-live="polite">1/${event.photos.length}</span></div>
+  <div class="single-photo-controls"><button class="load-next-photo" type="button" ${event.photos.length < 2 ? 'disabled' : ''}>${photoText("Načíst další fotografii", "Load next photograph")}</button><span class="photo-counter" aria-live="polite">1/${event.photos.length}</span></div>
 </div>`;
 
 }
@@ -593,7 +594,7 @@ async function renderArchiveEvent(place, animate = false) {
   if (animate) {
     stage.innerHTML = `<div class="archive-content current"><div class="single-photo-viewer">
       <div class="single-photo-frame is-loading" aria-busy="true">${inlinePhotoLoadingMarkup()}</div>
-      <div class="single-photo-controls" style="visibility:hidden" aria-hidden="true"><span>Load next photograph</span><span>1/1</span></div>
+      <div class="single-photo-controls" style="visibility:hidden" aria-hidden="true"><span>${photoText("Načíst další fotografii", "Load next photograph")}</span><span>1/1</span></div>
     </div></div>`;
     const progress = startInlinePhotoLoading(stage);
     await Promise.all([
@@ -619,7 +620,7 @@ function showArchiveLoading() {
     overlay.className = 'archive-loading';
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-live', 'polite');
-    overlay.innerHTML = '<img src="./city-logo.svg" width="112" height="112" alt=""/><p>sourcing images from analog archive</p><span class="city-loading-progress inline-loading-progress" aria-hidden="true"><span class="archive-progress-fill inline-progress-fill"></span></span>'.replace('./city-logo.svg', archiveLogo);
+    overlay.innerHTML = `<img src="./city-logo.svg" width="112" height="112" alt=""/><p>${photoText("Načítání snímků z analogového archivu", "sourcing images from analog archive")}</p><span class="city-loading-progress inline-loading-progress" aria-hidden="true"><span class="archive-progress-fill inline-progress-fill"></span></span>`.replace('./city-logo.svg', archiveLogo);
     document.body.append(overlay);
   }
 overlay.querySelector('.building-loading-drawing')?.remove();
@@ -1211,7 +1212,11 @@ function applyArticleLanguage() {
   renderPragueAbout();
   renderPragueProjects();
   renderAnalogArchive();
-  renderBuildingYearNote(detailPlace());
+renderBuildingYearNote(detailPlace());
+document.querySelectorAll('.load-next-photo').forEach(button=>button.textContent=photoText('Načíst další fotografii','Load next photograph'));
+document.querySelectorAll('.photo-inline-loading p, .archive-loading > p').forEach(label=>label.textContent=photoText('Načítání snímků z analogového archivu','sourcing images from analog archive'));
+document.querySelectorAll('.tile-loading-label').forEach(label=>label.textContent=photoText('Načítání fotografie','Sourcing photograph'));
+document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > span:first-child').forEach(label=>label.textContent=photoText('načítání','loading'));
   updateProjectBackLabel();
   const aerialSourceLabel=document.querySelector('.aerial-fallback-label');
   if(aerialSourceLabel)aerialSourceLabel.textContent=articleLanguage==='en'?'Satellite backup · capture date unknown':'Záložní satelitní podklad · datum neurčeno';
