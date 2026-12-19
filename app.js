@@ -779,6 +779,32 @@ function animateArchiveEntrance() {
 document.addEventListener('prague-intro-revealing',animateArchiveEntrance);
 document.addEventListener('prague-intro-finished',animateArchiveEntrance);
 window.addEventListener('pageshow',()=>animateArchiveEntrance());
+function renderPragueProjects() {
+  const root=$('#projects-view');
+  if(!root)return;
+  root.lang=articleLanguage==='en'?'en':'cs';
+  root.replaceChildren();
+  const content=document.createElement('div');content.className='projects-content';
+  const heading=document.createElement('h1');heading.textContent='Projects';content.append(heading);
+  const list=document.createElement('ul');list.className='projects-list';
+  const photographed=places.filter(place=>place.history.some(event=>event.kind!=='planned' && event.photos?.length));
+  for(const place of photographed){
+    const item=document.createElement('li');
+    const link=document.createElement('a');link.href=`#place/${encodeURIComponent(place.id)}`;link.className='project-link';
+    const text=document.createElement('span');text.className='project-copy';
+    const name=document.createElement('span');name.className='project-name';name.textContent=place.name;
+    const location=document.createElement('span');location.className='project-location';location.textContent=place.subtitle || '';
+    const arrow=document.createElement('span');arrow.className='project-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+    text.append(name,location);link.append(text,arrow);item.append(link);list.append(item);
+    link.addEventListener('click',async event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      await setCitySection('archive');
+      locateThenOpen(place.id);
+    });
+  }
+  content.append(list);root.append(content);
+}
 function renderPragueAbout() {
   const root = $('#about-view');
   if (!root) return;
@@ -822,13 +848,14 @@ async function setCitySection(section, updateUrl = true) {
   const request = ++citySectionRequest;
   const news = section === 'news';
   const about = section === 'about' && Boolean($('#about-view'));
-  const archive = !news && !about;
+  const projects = section === 'projects' && Boolean($('#projects-view'));
+  const archive = !news && !about && !projects;
   if (!archive) {
     cityPageLoadingAnimation?.cancel(); cityPageLoadingAnimation = null;
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;
-  } else if (!$('#news-view').hidden || ($('#about-view') && !$('#about-view').hidden)) {
+  } else if (['#news-view','#about-view','#projects-view'].some(selector=>$(selector) && !$(selector).hidden)) {
     document.documentElement.classList.add('city-entering', 'archive-entering');
     cityPageLoadingAnimation?.cancel();
     cityPageLoadingAnimation = startInlinePhotoLoading($('.city-loading'), 1000);
@@ -848,7 +875,8 @@ async function setCitySection(section, updateUrl = true) {
   $('#archive-view').hidden = !archive;
   $('#news-view').hidden = !news;
   if ($('#about-view')) $('#about-view').hidden = !about;
-  document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : about ? 'about' : 'archive'))));
+  if ($('#projects-view')) $('#projects-view').hidden = !projects;
+  document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : projects ? 'projects' : about ? 'about' : 'archive'))));
   if (news) {
     renderCityNews();
     prepareJournalEntrance();
@@ -856,6 +884,8 @@ async function setCitySection(section, updateUrl = true) {
     journal.classList.remove('is-entering');
     void journal.offsetWidth;
     journal.classList.add('is-entering');
+  } else if (projects) {
+    renderPragueProjects();
   } else if (about) {
     renderPragueAbout();
   } else {
@@ -863,7 +893,7 @@ async function setCitySection(section, updateUrl = true) {
     if (!state.detailPlaceId) { renderPlaces(true); updateMarkerStyles(true); }
     animateArchiveEntrance();
   }
-  if (updateUrl) history.replaceState(null, '', news ? '#journal' : about ? '#about' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
+  if (updateUrl) history.replaceState(null, '', news ? '#journal' : projects ? '#projects' : about ? '#about' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
 }
 document.querySelectorAll('[data-city-view]').forEach(button => button.addEventListener('click', () => {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
@@ -871,7 +901,7 @@ document.querySelectorAll('[data-city-view]').forEach(button => button.addEventL
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);
 $('#news-article-dialog').addEventListener('click',event=>{ if(event.target !== event.currentTarget)return; const box=event.currentTarget.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.currentTarget.close(); });
-function citySectionFromHash() { return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
+function citySectionFromHash() { if (location.hash === '#projects' && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
 window.addEventListener('hashchange',()=>setCitySection(citySectionFromHash(),false));
 if (citySectionFromHash() !== 'archive') setCitySection(citySectionFromHash(),false);
 
@@ -929,6 +959,7 @@ function applyArticleLanguage() {
   document.documentElement.lang = articleLanguage;
   $('#news-view').lang = articleLanguage;
   renderPragueAbout();
+  renderPragueProjects();
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = 'JOURNAL';
   document.querySelector('[data-city-view="archive"]').textContent = 'ARCHIVE';

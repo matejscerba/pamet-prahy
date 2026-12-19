@@ -32,18 +32,18 @@
     window.pragueIntroFailsafe = setTimeout(() => {
       document.documentElement.classList.remove('prague-intro-pending');
       const intro=document.querySelector('#prague-intro'); if(intro)intro.hidden=true;
-      document.querySelectorAll('.topbar,.app-shell,.city-news,.about-page').forEach(part=>{part.inert=false;});
+      document.querySelectorAll('.topbar,.app-shell,.city-news,.about-page,.projects-page').forEach(part=>{part.inert=false;});
       document.body.style.overflow='';
     },13000);
   }
 </script>
-<link rel="stylesheet" href="./prague-intro.css?v=8" />
-<script src="./prague-intro.js?v=10" defer></script>
+<link rel="stylesheet" href="./prague-intro.css?v=9" />
+<script src="./prague-intro.js?v=11" defer></script>
     <title>Paměť Prahy — místa v čase</title>
     <link rel="preconnect" href="https://gs-pub.praha.eu" />
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="./styles.css?v=76" />
+    <link rel="stylesheet" href="./styles.css?v=77" />
   <link rel="preload" as="image" href="./public/images/mission/analog-archive.png" fetchpriority="low" />
 </head>
 <body class="prague-page">
@@ -69,7 +69,7 @@
       </div>
       <div class="topbar-search" id="header-search"><label class="visually-hidden" for="place-search">Search places and articles</label><input id="place-search" type="search" placeholder="Search places and articles" autocomplete="off" aria-controls="site-search-results" /><div id="site-search-results" class="site-search-results" hidden aria-live="polite"></div></div>
 
-      <nav class="city-view-switch" aria-label="City sections"><button type="button" data-city-view="news" aria-pressed="false">JOURNAL</button><button type="button" data-city-view="archive" aria-pressed="true">ARCHIVE</button><button type="button" data-city-view="about" aria-pressed="false">ABOUT</button></nav>
+      <nav class="city-view-switch" aria-label="City sections"><button type="button" data-city-view="news" aria-pressed="false">JOURNAL</button><button type="button" data-city-view="projects" aria-pressed="false">PROJECTS</button><button type="button" data-city-view="archive" aria-pressed="true">ARCHIVE</button><button type="button" data-city-view="about" aria-pressed="false">ABOUT</button></nav>
       <nav class="topbar-nav" id="header-menu" aria-label="Hlavní navigace">
         <div class="article-language-switch" role="group" aria-label="Language"><button type="button" data-article-language="local" aria-pressed="true">CZ</button><span aria-hidden="true">/</span><button type="button" data-article-language="en" aria-pressed="false">EN</button></div>
         <button class="mobile-search-toggle nav-search-toggle" type="button" aria-controls="header-search" aria-expanded="false">Search</button>
@@ -94,6 +94,7 @@
       <section class="place-detail" id="place-detail" hidden aria-live="polite"></section>
     </main>
     <main class="city-news" id="news-view" hidden aria-label="City news"></main>
+    <main class="projects-page" id="projects-view" hidden aria-label="Projects"></main>
     <main class="about-page" id="about-view" hidden aria-label="About Paměť Prahy"></main>
     <dialog class="news-article-dialog" id="news-article-dialog" aria-labelledby="news-article-title"><button class="news-article-close" type="button" aria-label="Close article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><article class="news-article-body"></article></dialog>
     <div class="photo-lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Fotografie přes celou obrazovku"><button class="photo-lightbox-close" id="photo-lightbox-close" type="button" aria-label="Zavřít fotografii"></button><button class="photo-lightbox-nav photo-lightbox-prev" id="photo-lightbox-prev" type="button" aria-label="Předchozí fotografie"></button><img id="photo-lightbox-image" alt="" /><button class="photo-lightbox-nav photo-lightbox-next" id="photo-lightbox-next" type="button" aria-label="Následující fotografie"></button></div>
@@ -101,6 +102,6 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="./journal-data.js?v=1"></script>
     <script src="./article-languages.js?v=1"></script>
-    <script src="./app.js?v=63"></script>
+    <script src="./app.js?v=64"></script>
   </body>
 </html>
