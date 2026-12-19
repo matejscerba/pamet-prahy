@@ -811,7 +811,7 @@ body:has(.place-detail:not([hidden])) {
 }
 
 /* Invisible hit areas include the arrow captions without enlarging the artwork. */
-#month-back::before, #month-forward::before { content: ''; position: absolute; top: -8px; bottom: -8px; }
+#month-back::before, #month-forward::before { content: ''; position: absolute; top: -24px; bottom: -8px; }
 #month-back::before { left: -86px; right: 0; }
 #month-forward::before { left: 0; right: -66px; }
 @media (max-width: 480px) {
