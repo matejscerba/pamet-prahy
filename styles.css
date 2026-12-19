@@ -1310,3 +1310,22 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .prague-page .explore-layout { margin-top:16px; }
 }
 @media(max-width:800px) { .prague-page .explore-layout { grid-template-rows:116px minmax(0,1fr); min-height:0; } .prague-page .map-panel { height:100%; min-height:0; } }
+/* Smaller floating timeline. */
+#archive-view .timeline { width:min(440px,calc(100vw - 48px)); height:72px; padding:7px 46px; border-radius:42px; }
+#archive-view .timeline-controls { height:56px; }
+#archive-view .timeline .month-viewport { margin-top:22px; height:30px; min-height:30px; }
+#archive-view .timeline .month-track, #archive-view .timeline .month-tick { height:28px; }
+#archive-view .timeline .tick-mark { height:26px !important; }
+#archive-view .timeline .active-month { font-size:11px; line-height:16px; }
+#archive-view .timeline .timeline-pointer { top:20px; height:32px; }
+#archive-view .timeline .timeline-controls #month-back { top:13px; left:-44px; }
+#archive-view .timeline .timeline-controls #month-forward { top:13px; right:-44px; }
+#archive-view .timeline .timeline-arrow { font-size:20px; }
+.app-shell:has(.place-detail:not([hidden])) { padding-bottom:100px; }
+@media(max-width:800px) {
+  #archive-view .timeline { width:min(310px,calc(100vw - 48px)); height:68px; padding:5px 38px; bottom:max(14px,env(safe-area-inset-bottom)); }
+  #archive-view .timeline .timeline-controls #month-back { left:-37px; top:12px; }
+  #archive-view .timeline .timeline-controls #month-forward { right:-37px; top:12px; }
+  #archive-view .timeline .timeline-arrow { font-size:18px; }
+  .app-shell:has(.place-detail:not([hidden])) { padding-bottom:92px; }
+}
