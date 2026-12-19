@@ -1353,3 +1353,4 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 #map .map-pin { position:relative; width:var(--map-photo-size,96px); height:var(--map-photo-size,96px); left:calc((68px - var(--map-photo-size,96px))/2); top:calc((68px - var(--map-photo-size,96px))/2); transition:width .25s ease,height .25s ease,left .25s ease,top .25s ease; }
 @media(prefers-reduced-motion:reduce) { #map .map-pin { transition:none; } }
 .prague-page .places-scroll { mask-image:none; }
+#map .map-pin img { width:100%; height:100%; }

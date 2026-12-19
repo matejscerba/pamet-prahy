@@ -310,9 +310,9 @@ function animatePlacePositions(list, before) {
     const dx=old.left-next.left,dy=old.top-next.top;
     if(Math.abs(dx)<1 && Math.abs(dy)<1 && Math.abs(old.height-next.height)<1)continue;
     const animation=card.animate([
-      {transform:`translate(${dx}px,${dy}px) scaleY(${next.height?old.height/next.height:1})`,transformOrigin:'top left'},
-      {transform:'translate(0,0) scaleY(1)',transformOrigin:'top left'}
-    ],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+      {transform:`translate(${Math.max(-8,Math.min(8,dx))}px,${Math.max(-8,Math.min(8,dy))}px)`,opacity:.75},
+      {transform:'translate(0,0)',opacity:1}
+    ],{duration:180,easing:'ease-out'});
     placeCardMotions.set(card,animation);
   }
 }
@@ -341,8 +341,8 @@ const previousIds=new Set([...container.querySelectorAll('[data-place-card]')].m
 const visibleIds=new Set(visible.map(place=>place.id));
 const departing=[...container.querySelectorAll('[data-place-card]')].filter(card=>!visibleIds.has(card.dataset.placeCard));
 if(animatePhotos && departing.length && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  departing.forEach(card=>{card.inert=true;card.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards',easing:'ease-out'});});
-  window.setTimeout(()=>{if(request===placesRenderRequest)renderPlaces(false);},280);
+  departing.forEach(card=>{card.inert=true;card.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards',easing:'ease-out'});});
+  window.setTimeout(()=>{if(request===placesRenderRequest)renderPlaces(false);},180);
   return;
 }
   const previousPhotos = new Map(animatePhotos ? [...container.querySelectorAll("[data-place-card]")]
@@ -367,7 +367,7 @@ if(animatePhotos && departing.length && !matchMedia('(prefers-reduced-motion: re
     if (previous) next.replaceWith(previous);
     updatePhoto(previous || next, photo.src, photo.alt, true);
   }
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)container.querySelectorAll('[data-place-card]').forEach(card=>{if(!previousIds.has(card.dataset.placeCard))card.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)container.querySelectorAll('[data-place-card]').forEach(card=>{if(!previousIds.has(card.dataset.placeCard))card.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});});
   animatePlacePositions(container,previousPositions);
   prepareImages(container);
   container.querySelectorAll("[data-select-place]").forEach((el) => {
@@ -422,7 +422,7 @@ if(!visibleIds.has(place.id)){
   if(state.map.hasLayer(marker)){
     const element=marker.getElement();
     if(animatePhotos && element && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      if(!marker.isFadingOut){marker.isFadingOut=true;marker.visibilityFade=element.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards',easing:'ease-out'});marker.visibilityFade.onfinish=()=>{if(marker.isFadingOut){marker.remove();marker.isFadingOut=false;}};}
+      if(!marker.isFadingOut){marker.isFadingOut=true;marker.visibilityFade=element.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards',easing:'ease-out'});marker.visibilityFade.onfinish=()=>{if(marker.isFadingOut){marker.remove();marker.isFadingOut=false;}};}
     }else{marker.visibilityFade?.cancel();marker.remove();marker.isFadingOut=false;}
   }
   continue;
@@ -437,7 +437,7 @@ if(arriving)marker.addTo(state.map);
     const pin = marker.getElement()?.querySelector(".map-pin");
     pin?.classList.remove("is-active");
     if (pin) updatePhoto(pin, src, "", animatePhotos);
-    if(arriving && animatePhotos && !matchMedia('(prefers-reduced-motion: reduce)').matches)marker.getElement()?.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
+    if(arriving && animatePhotos && !matchMedia('(prefers-reduced-motion: reduce)').matches)marker.getElement()?.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
   }
 }
 function selectPlace(placeId, options = {}) {
