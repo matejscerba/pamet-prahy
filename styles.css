@@ -1212,3 +1212,4 @@ body:has(.place-detail:not([hidden])) {
 .timeline-controls #month-back, .timeline-controls #month-forward { font-size:12px; gap:7px; }
 .timeline-controls .timeline-arrow { font-size:18px; }
 @media(max-width:480px) { .timeline-controls #month-back, .timeline-controls #month-forward { font-size:10px; gap:6px; } .timeline-controls .timeline-arrow { font-size:15px; } }
+#map .leaflet-tile { filter:grayscale(1) invert(1) !important; }
