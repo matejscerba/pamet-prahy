@@ -503,13 +503,33 @@ return `<div class="single-photo-viewer">
 function archiveLayerMarkup(event, type = "current") {
   return `<div class="archive-content ${type}" aria-label="Fotografie roku ${event?.year || ""}">${archiveEventMarkup(event)}</div>`;
 }
+function buildingYearNoteMarkup(place, event) {
+  const english = articleLanguage === 'en';
+  const year = String(event?.year || state.month.slice(0,4));
+  const note = window.pragueProjectNotes?.[place.id]?.[year];
+  const title = note ? note[english ? 2 : 0] : (english ? 'A record of change' : 'Záznam proměny');
+  const text = note ? note[english ? 3 : 1] : (english
+    ? 'This annual record follows the site, its surroundings and the traces of everyday use. Returning to the same viewpoints helps future generations see how the place changes over time.'
+    : 'Roční záznam sleduje místo, jeho okolí a stopy každodenního používání. Návrat ke stejným pohledům umožňuje budoucím generacím sledovat, jak se prostor postupně proměňuje.');
+  return `<span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p><span class="building-note-draft">${english ? 'Sample description · editorial draft' : 'Ukázkový popis · pracovní text'}</span>`;
+}
+function renderBuildingYearNote(place) {
+  const note = $('#building-year-note');
+  if (!note || !place) return;
+  note.lang = articleLanguage;
+  note.setAttribute('aria-label', articleLanguage === 'en' ? 'About this year' : 'O tomto roce');
+  note.innerHTML = buildingYearNoteMarkup(place, eventsForMonth(place,state.month));
+  note.scrollTop = 0;
+}
+
 function historyMarkup(place) {
   const event = eventsForMonth(place, state.month);
   return `<section class="detail-page" aria-labelledby="detail-title">
-    <div class="archive-stage" id="archive-stage" aria-live="polite">${archiveLayerMarkup(event)}</div>
+    <div class="building-record-layout"><aside class="building-year-note" id="building-year-note" lang="${articleLanguage}" aria-label="${articleLanguage === 'en' ? 'About this year' : 'O tomto roce'}">${buildingYearNoteMarkup(place,event)}</aside><div class="archive-stage" id="archive-stage" aria-live="polite">${archiveLayerMarkup(event)}</div></div>
   </section>`;
 }
 async function renderArchiveEvent(place, animate = false) {
+  renderBuildingYearNote(place);
   const stage = $('#archive-stage');
   if (!stage) return;
   const event = eventsForMonth(place, state.month);
@@ -1072,6 +1092,7 @@ function applyArticleLanguage() {
   renderPragueAbout();
   renderPragueProjects();
   renderAnalogArchive();
+  renderBuildingYearNote(detailPlace());
   document.querySelectorAll('[data-open-place]').forEach(button=>{button.textContent=articleLanguage==='cs'?'Otevřít':'Open';});
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = articleLanguage === 'cs' ? 'MAGAZÍN' : 'JOURNAL';

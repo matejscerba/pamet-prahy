@@ -1155,3 +1155,23 @@ body:has(.place-detail:not([hidden])) {
 .month-viewport { touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; min-height:44px; }
 .month-track, .month-tick { touch-action:pan-y pinch-zoom; }
 .month-tick:disabled { pointer-events:none; }
+
+/* The yearly project record: text at left, photograph at right. */
+.building-record-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(24px,4vw,64px); min-height:0; height:100%; }
+.building-year-note { align-self:center; max-height:100%; overflow-y:auto; padding:24px 0 32px; color:#ccc; overscroll-behavior:contain; }
+.building-note-year { display:block; margin-bottom:28px; color:#999; font:12px/1.5 var(--mono); }
+.building-year-note h2 { margin:0 0 24px; color:#e4e4e4; font:400 18px/1.6 var(--mono); }
+.building-year-note p { max-width:32em; margin:0; font:14px/1.9 Arial,sans-serif; }
+.building-note-draft { display:block; margin-top:32px; color:#888; font:10px/1.6 Arial,sans-serif; }
+.building-record-layout .single-photo-viewer { --single-size:min(100cqw, max(1px,calc(100cqh - 84px)),640px); }
+@media (max-width:800px) {
+  .building-record-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,2fr) minmax(0,1fr); gap:10px; }
+  .building-record-layout .archive-stage { grid-row:1; padding-top:0; }
+  .building-year-note { grid-row:2; align-self:stretch; padding:16px 6px 24px; border-top:1px solid #444; }
+  .building-note-year { margin-bottom:12px; font-size:11px; }
+  .building-year-note h2 { font-size:14px; margin-bottom:12px; }
+  .building-year-note p { max-width:none; font-size:12px; line-height:1.75; }
+  .building-note-draft { margin-top:16px; font-size:9px; }
+  .building-record-layout .single-photo-viewer { --single-size:min(82vw,max(1px,calc(100cqh - 64px)),520px); padding:4px 0 12px; gap:12px; }
+  .building-record-layout .single-photo-controls { font-size:11px; gap:12px; }
+}
