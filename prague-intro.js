@@ -39,11 +39,9 @@
     await Promise.all([animate(skyline,[{opacity:1},{opacity:0}],1000),animate(logo,[{opacity:0},{opacity:1}],1300),animate(date,[{opacity:1},{opacity:0}],900),animate(headline,[{opacity:1},{opacity:0}],900)]);
     await pause(reduced?0:360);if(!playing)return;
     intro.dataset.phase='reveal';
-    const destination=document.querySelector('.archive-home img').getBoundingClientRect(),origin=logo.getBoundingClientRect();
-    const dx=destination.left+destination.width/2-origin.left-origin.width/2,dy=destination.top+destination.height/2-origin.top-origin.height/2;
     root.classList.remove('prague-intro-pending');
     await Promise.all([
-      animate(logo,reduced?[{opacity:1},{opacity:0}]:[{transform:'translate(-50%,-50%) scale(1)',filter:'invert(1)'},{transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) scale(${destination.width/origin.width})`,filter:'invert(0)'}],1900),
+      animate(logo,[{opacity:1},{opacity:0}],1600),
       animate(intro.querySelector('.prague-intro-veil'),[{opacity:1},{opacity:0}],1800),
       animate(loading,[{opacity:1},{opacity:0}],800),
       ...parts.map(part=>animate(part,[{opacity:0},{opacity:1}],1900)),
