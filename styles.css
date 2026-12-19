@@ -1436,3 +1436,10 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #places-list .place-card-title { font-size:8px; line-height:1.35; }
   #places-list .open-history { position:static; width:auto; height:22px; min-height:22px; padding:0; background:transparent; font-size:8px; text-align:left; }
 }
+
+/* Mobile back action shares the timeline row. */
+@media(max-width:800px) {
+  .app-shell:has(.place-detail:not([hidden])) { position:relative; }
+  #archive-view:has(.place-detail:not([hidden])) .timeline { width:min(310px,calc(100vw - 84px)); margin:10px 0 0 auto; }
+  .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { position:absolute; top:28px; left:12px; min-height:32px; padding:0; z-index:21; }
+}
