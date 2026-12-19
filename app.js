@@ -511,7 +511,7 @@ function buildingYearNoteMarkup(place, event) {
   const text = note ? note[english ? 3 : 1] : (english
     ? 'This annual record follows the site, its surroundings and the traces of everyday use. Returning to the same viewpoints helps future generations see how the place changes over time.'
     : 'Roční záznam sleduje místo, jeho okolí a stopy každodenního používání. Návrat ke stejným pohledům umožňuje budoucím generacím sledovat, jak se prostor postupně proměňuje.');
-  return `<span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Read full description' : 'Přečíst celý popis'}</button>` : ''}<span class="building-note-draft">${english ? 'Sample text · draft version' : 'Ukázkový text · pracovní verze'}</span>`;
+  return `<span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Read full description' : 'Přečíst celý popis'}</button>` : ''}`;
 }
 function openBuildingDescription() {
   const place = detailPlace();
@@ -531,7 +531,7 @@ function openBuildingDescription() {
   }
   dialog.lang = articleLanguage;
   const paragraphs = note[english ? 5 : 4] || [note[english ? 3 : 1]];
-  dialog.innerHTML = `<header class="building-description-header"><span>${archiveEscape(place.name)} · ${archiveEscape(year)}</span><button class="building-description-close" type="button" aria-label="${english ? 'Close description' : 'Zavřít popis'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><article class="building-description-body"><h2 id="building-description-title">${archiveEscape(note[english ? 2 : 0])}</h2>${paragraphs.map(text=>`<p>${archiveEscape(text)}</p>`).join('')}<span class="building-note-draft">${english ? 'Sample text · draft version' : 'Ukázkový text · pracovní verze'}</span></article>`;
+  dialog.innerHTML = `<header class="building-description-header"><span>${archiveEscape(place.name)} · ${archiveEscape(year)}</span><button class="building-description-close" type="button" aria-label="${english ? 'Close description' : 'Zavřít popis'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><article class="building-description-body"><h2 id="building-description-title">${archiveEscape(note[english ? 2 : 0])}</h2>${paragraphs.map(text=>`<p>${archiveEscape(text)}</p>`).join('')}</article>`;
   dialog.querySelector('.building-description-close').addEventListener('click',()=>dialog.close());
   dialog.showModal();
 }
