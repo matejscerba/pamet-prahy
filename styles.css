@@ -724,7 +724,7 @@ body:has(.place-detail:not([hidden])) {
 .app-shell { --timeline-gutter: clamp(22px, 3vw, 56px); padding-inline: var(--timeline-gutter); }
 .timeline { width: calc(100% + 2 * var(--timeline-gutter)); margin-inline: calc(-1 * var(--timeline-gutter)); }
 .timeline-controls { width: 100%; height: 40px; display: block; margin-inline: 0; }
-.timeline-controls .month-viewport { width: 100%; mask-image: linear-gradient(to right, transparent, #000 84px, #000 calc(100% - 84px), transparent); }
+.timeline-controls .month-viewport { width: 100%; mask-image: linear-gradient(to right, transparent, #000 40%, #000 60%, transparent); }
 .timeline-controls > .round-button { position: absolute; top: 8px; z-index: 7; }
 #month-back { left: 10px; }
 #month-forward { right: 10px; }
