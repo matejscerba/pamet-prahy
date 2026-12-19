@@ -234,7 +234,7 @@ function renderMonthTrack(animate = false) {
   }
 }
 
-// A horizontal finger drag moves the ruler; release selects the nearest record.
+// Each horizontal finger swipe steps to the adjacent year with records.
 let timelineIgnoreClickUntil = 0;
 function setupTimelineSwipe() {
   const viewport = $('#month-viewport');
@@ -242,7 +242,7 @@ function setupTimelineSwipe() {
   viewport.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || !['touch','pen'].includes(event.pointerType)) return;
     if (monthScrollFrame !== null) { cancelAnimationFrame(monthScrollFrame); monthScrollFrame = null; }
-    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,scroll:viewport.scrollLeft,moving:false};
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,moving:false};
   });
   viewport.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
@@ -254,23 +254,23 @@ function setupTimelineSwipe() {
       viewport.setPointerCapture(event.pointerId);
     }
     if (event.cancelable) event.preventDefault();
-    viewport.scrollLeft = drag.scroll - dx;
+    // Keep the ruler centred until release; swipe distance never skips years.
   });
   const finish = event => {
     if (!drag || drag.id !== event.pointerId) return;
-    const moved = drag.moving;
+    const moved = drag.moving, dx = event.clientX - drag.x;
     drag = null;
     if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
     if (!moved) return;
     timelineIgnoreClickUntil = Date.now() + 400;
     if (event.type === 'pointercancel') { renderMonthTrack(true); return; }
-    const bounds = viewport.getBoundingClientRect(), center = bounds.left + bounds.width / 2;
-    const ticks = [...viewport.querySelectorAll('[data-month]:not(:disabled)')];
-    const nearest = ticks.reduce((best,tick) => {
-      const box = tick.getBoundingClientRect(), distance = Math.abs(box.left + box.width / 2 - center);
-      return !best || distance < best.distance ? {month:tick.dataset.month,distance} : best;
-    },null);
-    if (nearest && nearest.month !== state.month) setMonth(nearest.month);
+    if (Math.abs(dx) < 24) { renderMonthTrack(true); return; }
+    const year = state.month.slice(0,4);
+    const activeMonths = months.filter(hasPhotosForMonth);
+    const next = dx < 0
+      ? activeMonths.find(month => month.slice(0,4) > year)
+      : activeMonths.reverse().find(month => month.slice(0,4) < year);
+    if (next) setMonth(next);
     else renderMonthTrack(true);
   };
   viewport.addEventListener('pointerup', finish);
