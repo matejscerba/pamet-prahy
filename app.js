@@ -405,7 +405,6 @@ function nudgeMonth(offset) {
 
 function inlinePhotoLoadingMarkup(hidden = false) {
   return `<div class="photo-inline-loading" ${hidden ? 'hidden' : ''} role="status" aria-live="polite">
-    <img src="${archiveLogo}" width="56" height="56" alt=""/>
     <p>sourcing images from analog archive</p>
     <span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>
   </div>`;
