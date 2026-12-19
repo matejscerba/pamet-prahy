@@ -1089,3 +1089,24 @@ body:has(.place-detail:not([hidden])) {
 @media (max-width:800px) { .projects-page { padding:38px 24px 64px; } .projects-content h1 { font-size:18px; margin-bottom:28px; } .prague-page .city-view-switch { gap:20px; } .project-link { min-height:86px; } .project-name { font-size:12px; } }
 @media (max-width:360px) { .prague-page .city-view-switch { gap:14px; } }
 @media (prefers-reduced-motion:reduce) { .projects-page:not([hidden]) .projects-content { animation:none; } .project-arrow { transition:none; } }
+
+/* Projects use the same dark photographic cards as the map. */
+.projects-page { background:var(--paper); color:#ededed; }
+.projects-content { max-width:1000px; }
+.projects-content h1 { margin-bottom:22px; }
+.projects-search { display:flex; align-items:center; gap:14px; margin:0 0 32px; border-bottom:1px solid #555; }
+.projects-search-icon { flex:none; width:19px; height:19px; color:#999; }
+.projects-search-icon svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; }
+.projects-search input { flex:1; min-width:0; border:0; border-radius:0; padding:16px 0; background:transparent; color:#ededed; font:13px/1.5 Arial,sans-serif; color-scheme:dark; }
+.projects-search input::placeholder { color:#999; opacity:1; }
+.projects-search:focus-within { border-color:#bbb; }
+.projects-search input:focus { outline:none; }
+.projects-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.projects-cards .place-card { flex:none; min-width:0; min-height:0; height:240px; border-radius:0; }
+.projects-cards .place-card-main { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; padding:18px; color:inherit; text-decoration:none; }
+.projects-cards .place-image-wrap { width:100%; max-width:204px; height:auto; aspect-ratio:1; }
+.projects-cards .place-card-title { white-space:normal; font-size:11px; }
+.projects-cards .open-history { display:grid; place-items:center; min-height:36px; font-size:10px; }
+.projects-cards .project-card:focus-visible { outline:1px solid #bbb; outline-offset:-2px; }
+.projects-empty { color:#aaa; font:13px/1.8 Arial,sans-serif; }
+@media (max-width:650px) { .projects-cards { grid-template-columns:1fr; gap:14px; } .projects-cards .place-card { height:210px; } .projects-cards .place-card-main { gap:16px; padding:16px; } .projects-cards .place-card-title { font-size:10px; } }

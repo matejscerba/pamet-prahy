@@ -520,7 +520,7 @@ function hideArchiveLoading() {
   $('.app-shell').inert = false;
   $('.topbar').inert = false;
 }
-function openDetail(placeId, { updateUrl = true, showLoading = true } = {}) {
+function openDetail(placeId, { updateUrl = true, showLoading = true, direct = false } = {}) {
   state.locateOpenToken = (state.locateOpenToken || 0) + 1;
 
   const place = places.find((item) => item.id === placeId); if (!place) return;
@@ -535,7 +535,15 @@ const preload = Promise.all(selectedEvent?.photos.map(photo => preloadPhoto(phot
 const minimumLoading = new Promise(resolve => window.setTimeout(resolve, showLoading ? 3000 : 160));
 Promise.all([preload, minimumLoading]).then(() => {
   if (openToken !== state.detailOpenToken || state.detailPlaceId !== placeId) return;
-  $('#explore-layout').hidden = true;
+if (direct) {
+  citySectionRequest++;
+  $('#news-view').hidden = true;
+  if ($('#projects-view')) $('#projects-view').hidden = true;
+  if ($('#about-view')) $('#about-view').hidden = true;
+  $('#archive-view').hidden = false;
+  document.querySelectorAll('[data-city-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cityView==='archive')));
+}
+$('#explore-layout').hidden = true;
   $('#place-detail').innerHTML = historyMarkup(place);
   $('#place-detail').hidden = false;
   prepareImages($('#place-detail'));
@@ -551,7 +559,7 @@ Promise.all([preload, minimumLoading]).then(() => {
   });
 });
   renderMonthTrack(true); updateMarkerStyles(); if (updateUrl) syncHash();
-  if (state.map) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
+  if (state.map && !direct) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
 }
 function closeDetail({ updateUrl = true } = {}) {
   hideArchiveLoading();
@@ -779,31 +787,52 @@ function animateArchiveEntrance() {
 document.addEventListener('prague-intro-revealing',animateArchiveEntrance);
 document.addEventListener('prague-intro-finished',animateArchiveEntrance);
 window.addEventListener('pageshow',()=>animateArchiveEntrance());
+let projectsSearchQuery = '';
 function renderPragueProjects() {
   const root=$('#projects-view');
   if(!root)return;
-  root.lang=articleLanguage==='en'?'en':'cs';
+  const english=articleLanguage==='en';
+  root.lang=english?'en':'cs';
   root.replaceChildren();
   const content=document.createElement('div');content.className='projects-content';
   const heading=document.createElement('h1');heading.textContent='Projects';content.append(heading);
-  const list=document.createElement('ul');list.className='projects-list';
+  const form=document.createElement('form');form.className='projects-search';form.setAttribute('role','search');
+  const label=document.createElement('label');label.className='visually-hidden';label.htmlFor='projects-search-input';label.textContent=english?'Search projects':'Hledat projekt';
+  const symbol=document.createElement('span');symbol.className='projects-search-icon';symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+  const input=document.createElement('input');input.id='projects-search-input';input.type='search';input.autocomplete='off';input.placeholder=label.textContent;input.value=projectsSearchQuery;input.setAttribute('aria-controls','projects-card-list');
+  const status=document.createElement('p');status.className='visually-hidden';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  form.append(label,symbol,input);content.append(form,status);
+  const list=document.createElement('div');list.className='projects-cards';list.id='projects-card-list';
   const photographed=places.filter(place=>place.history.some(event=>event.kind!=='planned' && event.photos?.length));
-  for(const place of photographed){
-    const item=document.createElement('li');
-    const link=document.createElement('a');link.href=`#place/${encodeURIComponent(place.id)}`;link.className='project-link';
-    const text=document.createElement('span');text.className='project-copy';
-    const name=document.createElement('span');name.className='project-name';name.textContent=place.name;
-    const location=document.createElement('span');location.className='project-location';location.textContent=place.subtitle || '';
-    const arrow=document.createElement('span');arrow.className='project-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
-    text.append(name,location);link.append(text,arrow);item.append(link);list.append(item);
-    link.addEventListener('click',async event=>{
-      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      event.preventDefault();
-      await setCitySection('archive');
-      locateThenOpen(place.id);
-    });
+  function drawProjects(){
+    const query=normalizeText(projectsSearchQuery.trim());
+    const matches=photographed.filter(place=>!query || normalizeText(`${place.name} ${place.subtitle || ''} ${place.category || ''}`).includes(query));
+    list.replaceChildren();
+    for(const place of matches){
+      const records=place.history.filter(event=>event.kind!=='planned' && event.photos?.length);
+      const record=records.filter(event=>event.month<=state.month).at(-1)||records[0];
+      const photo=record.photos[0];
+      const card=document.createElement('article');card.className='place-card';
+      const link=document.createElement('a');link.href=`#place/${encodeURIComponent(place.id)}`;link.className='place-card-main project-card';link.setAttribute('aria-label',`${english?'Open':'Otevřít'} ${place.name}`);
+      const imageWrap=document.createElement('div');imageWrap.className='place-image-wrap';
+      const image=document.createElement('img');image.src=photo.src;image.alt=photo.alt||place.name;image.width=400;image.height=400;image.loading='lazy';imageWrap.append(image);
+      const side=document.createElement('div');side.className='place-card-side';
+      const name=document.createElement('div');name.className='place-card-title';name.textContent=place.name;
+      const open=document.createElement('span');open.className='open-history';open.textContent='Open';side.append(name,open);
+      link.append(imageWrap,side);card.append(link);list.append(card);
+      link.addEventListener('click',event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        openDetail(place.id,{direct:true});
+      });
+    }
+    status.textContent=english?`${matches.length} projects`:`Počet projektů: ${matches.length}`;
+    if(!matches.length){const empty=document.createElement('p');empty.className='projects-empty';empty.textContent=english?'No projects match your search.':'Žádné projekty neodpovídají hledání.';list.append(empty);}
+    prepareImages(list);
   }
-  content.append(list);root.append(content);
+  form.addEventListener('submit',event=>{event.preventDefault();list.querySelector('.project-card')?.click();});
+  input.addEventListener('input',()=>{projectsSearchQuery=input.value;drawProjects();});
+  content.append(list);root.append(content);drawProjects();
 }
 function renderPragueAbout() {
   const root = $('#about-view');
@@ -962,7 +991,7 @@ function applyArticleLanguage() {
   renderPragueProjects();
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = 'JOURNAL';
-  document.querySelector('[data-city-view="archive"]').textContent = 'ARCHIVE';
+  document.querySelector('[data-city-view="archive"]').textContent = 'MAP';
   $('.nav-search-toggle').textContent = articleUI('search');
   $('#place-search').placeholder = articleUI('placeholder');
   document.querySelector('label[for="place-search"]').textContent = articleUI('placeholder');
