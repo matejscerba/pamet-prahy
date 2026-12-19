@@ -1424,3 +1424,15 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .building-year-note > p { display:block; }
   .building-year-note .building-read-more { display:block; margin-top:10px; white-space:normal; }
 }
+
+/* Compact mobile map cards leave the photograph map in focus. */
+@media(max-width:800px) {
+  .prague-page .explore-layout { grid-template-rows:64px minmax(0,1fr); }
+  #places-list .place-card { height:64px; min-height:64px; }
+  #places-list .place-card-main { grid-template-columns:44px minmax(0,1fr); gap:8px; padding:8px 10px; }
+  #places-list .place-image-wrap { width:44px; height:44px; min-height:0; }
+  #places-list .map-project-drawing img { padding:2px; }
+  #places-list .place-card-side { justify-content:center; gap:2px; }
+  #places-list .place-card-title { font-size:8px; line-height:1.35; }
+  #places-list .open-history { position:static; width:auto; height:22px; min-height:22px; padding:0; background:transparent; font-size:8px; text-align:left; }
+}
