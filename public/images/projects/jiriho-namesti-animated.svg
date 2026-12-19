@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none"><title>Náměstí Jiřího z Poděbrad — linková kresba</title><style>.fine{stroke-width:1.2}.construction-line{stroke-dasharray:1;stroke-dashoffset:0;animation:project-build 2.3s ease-out both}@keyframes project-build{0%{stroke-dashoffset:1;opacity:.25}100%{stroke-dashoffset:0;opacity:1}}@media(prefers-reduced-motion:reduce){.construction-line{animation:none}} </style><g stroke="#d7d7d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="construction-line" pathLength="1" d="M26 177h188M46 177v-57h92v57M138 177V67h34v110M138 67l17-10 17 10M155 57V43m-5 6h10M52 120l39-13 47 13M61 140v18m18-18v18m18-18v18m18-18v18M72 177v-12h37v12"/>
+<circle cx="155" cy="90" r="13"/><path d="M155 81v9l6 5"/>
+<path class="fine" d="M30 177v-25m-8 0 8-20 8 20ZM197 177v-25m-8 0 8-20 8 20ZM55 189h125"/>
+</g></svg>
