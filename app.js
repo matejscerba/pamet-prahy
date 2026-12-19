@@ -1105,7 +1105,7 @@ async function setCitySection(section, updateUrl = true) {
 }
 document.querySelectorAll('[data-city-view]').forEach(button => button.addEventListener('click', () => {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
-  if(button.dataset.cityView==='projects' && state.detailPlaceId){returnToProject();return;}
+  if(button.dataset.cityView==='projects'){projectsSearchQuery='';history.replaceState(null,'','#projects');setCitySection('projects',false);return;}
   if (button.getAttribute('aria-pressed') !== 'true') setCitySection(button.dataset.cityView);
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);
