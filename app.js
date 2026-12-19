@@ -540,7 +540,7 @@ function buildingYearNoteMarkup(place, event) {
   const text = note ? note[english ? 3 : 1] : (english
     ? 'This annual record follows the site, its surroundings and the traces of everyday use. Returning to the same viewpoints helps future generations see how the place changes over time.'
     : 'Roční záznam sleduje místo, jeho okolí a stopy každodenního používání. Návrat ke stejným pohledům umožňuje budoucím generacím sledovat, jak se prostor postupně proměňuje.');
-  return `<h1 class="building-project-title" id="building-project-title">${archiveEscape(place.name)}</h1><span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Read full description' : 'Přečíst celý popis'}</button>` : ''}`;
+  return `<h1 class="building-project-title" id="building-project-title">${archiveEscape(place.name)}</h1><span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Open description' : 'Otevřít popis'}</button>` : ''}`;
 }
 function openBuildingDescription() {
   const place = detailPlace();

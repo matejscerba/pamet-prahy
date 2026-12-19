@@ -1391,3 +1391,18 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 /* Keep language and search as a compact pair on every screen. */
 .topbar-nav .article-language-switch { margin-right:0; }
 .topbar .topbar-nav { gap:2px; }
+
+/* Unframed photographs and a compact mobile description entry. */
+.archive-stage .history-photo img, #map .map-pin img { border:0; }
+.building-note-year { display:none; }
+@media(min-width:801px) {
+  .building-record-layout .single-photo-viewer { --single-size:min(100cqw,max(1px,calc(100cqh - 54px)),720px); padding:0; gap:12px; }
+}
+@media(max-width:800px) {
+  .place-detail .detail-page { padding-inline:0; }
+  .building-year-note { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-self:start; align-items:center; overflow:visible; max-height:none; padding:16px 0 0; }
+  .building-year-note .building-project-title { grid-column:1; grid-row:1; margin:0; }
+  .building-year-note h2 { grid-column:1; grid-row:2; margin:0; }
+  .building-year-note > p { display:none; }
+  .building-year-note .building-read-more { grid-column:2; grid-row:1 / span 2; margin:0; padding:8px 0; font-size:9px; white-space:nowrap; }
+}
