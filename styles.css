@@ -1263,3 +1263,12 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .project-intro-heading p { margin-left:auto; margin-right:auto; }
 .project-intro-stages { max-width:900px; margin-left:auto; margin-right:auto; }
 @media(max-width:800px) { .project-intro-heading > img { width:180px; } }
+@media(min-width:801px) {
+  .prague-page .explore-layout { grid-template-columns:clamp(220px,22vw,280px) minmax(0,1fr); gap:24px; margin-top:28px; }
+  #places-list { gap:10px; }
+  #places-list .place-card { flex:0 0 132px; min-height:132px; }
+  #places-list .place-card-main { grid-template-columns:80px minmax(0,1fr); gap:12px; padding:14px; }
+  #places-list .place-image-wrap { width:80px; height:80px; min-height:0; }
+  #places-list .place-card-title { white-space:normal; font-size:10px; line-height:1.5; }
+  #places-list .open-history { font-size:9px; height:30px; }
+}
