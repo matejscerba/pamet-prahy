@@ -783,12 +783,37 @@ function renderCityNews() {
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
   prepareJournalEntrance();
 }
+function renderPragueAbout() {
+  const root = $('#about-view');
+  if (!root) return;
+  const english = articleLanguage === 'en';
+  const paragraphs = english ? [
+    'Paměť Prahy is an architectural and sociological analog archive of Prague’s development. We return to the same places and photograph the city before, during and after change, creating a record that can be read across time.',
+    'By 2100, we may share the same street and live in different worlds. Generated images, smart glasses and personalised realities may reshape what each of us sees. Beneath these layers, there is still a physical city. Its memory deserves a record grounded in real encounters between light, film and place.',
+    'We preserve analog originals together with their dates, locations and context. The map and timeline make these records accessible and allow places to be compared over the years. Our commitment is to create a shared physical memory of Prague for 2100 and beyond.'
+  ] : [
+    'Paměť Prahy je architektonický a sociologický analogový archiv rozvoje Prahy. Vracíme se na stejná místa a fotografujeme město před proměnou, v jejím průběhu i po dokončení. Vzniká tak paměť města, kterou lze číst napříč časem.',
+    'V roce 2100 možná budeme sdílet stejnou ulici, ale žít každý v jiném světě. Generované obrazy, chytré brýle a personalizované reality mohou měnit to, co každý z nás vidí. Pod těmito vrstvami však stále existuje fyzické město. Jeho paměť si zaslouží záznam založený na skutečném setkání světla, filmu a místa.',
+    'Uchováváme analogové originály spolu s datem, místem a souvislostmi jejich vzniku. Mapa a časová osa tyto záznamy zpřístupňují a umožňují porovnávat proměny míst v jednotlivých letech. Naším závazkem je vytvářet společnou fyzickou paměť Prahy pro rok 2100 a další generace.'
+  ];
+  root.lang = english ? 'en' : 'cs';
+  root.replaceChildren();
+  const article=document.createElement('article');article.className='about-copy';
+  const heading=document.createElement('h1');heading.textContent='Paměť Prahy';article.append(heading);
+  for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;article.append(p);}
+  const team=document.createElement('section');team.className='about-team';
+  const title=document.createElement('h2');title.textContent=english?'People behind the archive':'Lidé za archivem';team.append(title);
+  for(const name of ['Ondřej Wolf','Michal Froněk','Vojtěch Veškrna']){const p=document.createElement('p');p.textContent=name;team.append(p);}
+  article.append(team);root.append(article);
+}
 let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true) {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
   const request = ++citySectionRequest;
   const news = section === 'news';
-  if (news) {
+  const about = section === 'about' && Boolean($('#about-view'));
+  const archive = !news && !about;
+  if (!archive) {
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;
@@ -805,10 +830,11 @@ async function setCitySection(section, updateUrl = true) {
     $('.topbar').inert = false;
     $('#news-view').inert = false;
   }
-  if (news && state.detailPlaceId) closeDetail({updateUrl:false});
-  $('#archive-view').hidden = news;
+  if (!archive && state.detailPlaceId) closeDetail({updateUrl:false});
+  $('#archive-view').hidden = !archive;
   $('#news-view').hidden = !news;
-  document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : 'archive'))));
+  if ($('#about-view')) $('#about-view').hidden = !about;
+  document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : about ? 'about' : 'archive'))));
   if (news) {
     renderCityNews();
     prepareJournalEntrance();
@@ -816,9 +842,13 @@ async function setCitySection(section, updateUrl = true) {
     journal.classList.remove('is-entering');
     void journal.offsetWidth;
     journal.classList.add('is-entering');
+  } else if (about) {
+    renderPragueAbout();
+  } else {
+    renderMonthTrack(false); state.map?.invalidateSize();
+    if (!state.detailPlaceId) { renderPlaces(true); updateMarkerStyles(true); }
   }
-  else { renderMonthTrack(false); state.map?.invalidateSize(); if (!state.detailPlaceId) { renderPlaces(true); updateMarkerStyles(true); } }
-  if (updateUrl) history.replaceState(null, '', news ? '#journal' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
+  if (updateUrl) history.replaceState(null, '', news ? '#journal' : about ? '#about' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
 }
 document.querySelectorAll('[data-city-view]').forEach(button => button.addEventListener('click', () => {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
@@ -826,8 +856,9 @@ document.querySelectorAll('[data-city-view]').forEach(button => button.addEventL
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);
 $('#news-article-dialog').addEventListener('click',event=>{ if(event.target !== event.currentTarget)return; const box=event.currentTarget.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.currentTarget.close(); });
-window.addEventListener('hashchange',()=>setCitySection(isJournalHash()?'news':'archive',false));
-if (isJournalHash()) setCitySection('news',false);
+function citySectionFromHash() { return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
+window.addEventListener('hashchange',()=>setCitySection(citySectionFromHash(),false));
+if (citySectionFromHash() !== 'archive') setCitySection(citySectionFromHash(),false);
 
 function openNewsArticle(index) {
   renderCityNews();
@@ -882,6 +913,7 @@ $('#news-article-dialog').addEventListener('close',()=>{
 function applyArticleLanguage() {
   document.documentElement.lang = articleLanguage;
   $('#news-view').lang = articleLanguage;
+  renderPragueAbout();
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = 'JOURNAL';
   document.querySelector('[data-city-view="archive"]').textContent = 'ARCHIVE';
