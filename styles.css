@@ -1415,3 +1415,12 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #archive-view .timeline { margin-top:10px; }
   .app-shell:has(.place-detail:not([hidden])) { padding-bottom:12px; }
 }
+
+/* Restore the mobile excerpt below the photograph. */
+@media(max-width:800px) {
+  .building-year-note { display:block; align-self:stretch; max-height:100%; overflow-y:auto; overscroll-behavior:contain; padding:16px 0 20px; }
+  .building-year-note .building-project-title { margin:0 0 12px; }
+  .building-year-note h2 { margin:0 0 12px; }
+  .building-year-note > p { display:block; }
+  .building-year-note .building-read-more { display:block; margin-top:10px; white-space:normal; }
+}
