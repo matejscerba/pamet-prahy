@@ -1477,3 +1477,12 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .building-record-layout .archive-stage { padding-top:0; }
   .building-record-layout .single-photo-viewer { --single-size:min(100cqw,max(1px,calc(100cqh - 40px))); justify-content:flex-start; padding:0; gap:10px; }
 }
+
+/* Give desktop project drawings more presence within the map cards. */
+@media(min-width:801px) {
+  #places-list .place-card:first-child .place-card-main { grid-template-columns:120px minmax(0,1fr); gap:12px; padding:12px; }
+  #places-list .place-card:first-child .place-image-wrap { width:120px; height:120px; }
+  #places-list .place-card:not(:first-child) .place-card-main { grid-template-columns:68px minmax(0,1fr); gap:12px; padding:6px 12px; }
+  #places-list .place-card:not(:first-child) .place-image-wrap { width:68px; height:68px; }
+  #places-list .map-project-drawing img { padding:0; }
+}
