@@ -23,23 +23,45 @@
     }, { once: true });
   }
 </script>
+<script>
+  const pragueNavigation = performance.getEntriesByType('navigation')[0]?.type;
+  if (pragueNavigation !== 'back_forward' && !location.hash.startsWith('#place/') && !new URLSearchParams(location.search).has('article')) {
+    document.documentElement.classList.add('prague-intro-pending');
+    window.pragueIntroFailsafe = setTimeout(() => {
+      document.documentElement.classList.remove('prague-intro-pending');
+      const intro=document.querySelector('#prague-intro'); if(intro)intro.hidden=true;
+      document.querySelectorAll('.topbar,.app-shell,.city-news').forEach(part=>{part.inert=false;});
+      document.body.style.overflow='';
+    },7000);
+  }
+</script>
+<link rel="stylesheet" href="./prague-intro.css?v=1" />
+<script src="./prague-intro.js?v=1" defer></script>
     <title>Paměť Prahy — místa v čase</title>
     <link rel="preconnect" href="https://gs-pub.praha.eu" />
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="./styles.css?v=68" />
+    <link rel="stylesheet" href="./styles.css?v=69" />
   <link rel="preload" as="image" href="./public/images/mission/analog-archive.png" fetchpriority="low" />
 </head>
-<body>
+<body class="prague-page">
+  <div id="prague-intro" class="prague-intro" role="dialog" aria-modal="true" aria-label="Paměť Prahy" hidden>
+    <div class="prague-intro-veil" aria-hidden="true"></div>
+    <img class="prague-intro-skyline" src="./prague-skyline.svg" width="600" height="180" alt="Silueta Prahy" />
+    <img class="prague-intro-logo" src="./prague-logo.svg" width="289" height="36" alt="Paměť Prahy" />
+    <div class="prague-intro-caption"><h1 class="prague-intro-headline">Architektonický a Sociologický Analogový Archiv rozvoje Prahy</h1><p class="prague-intro-date">2026–2100</p></div>
+    <button class="prague-intro-skip" type="button">Přeskočit úvod →</button>
+  </div>
+
   <div class="city-loading" role="status" aria-live="polite" aria-label="Načítání Prahy">
-    <img src="./city-logo.svg" width="112" height="112" alt="" />
+    <img src="./prague-logo.svg" width="112" height="112" alt="" />
     <span lang="cs">Paměť Prahy</span>
     <span class="city-loading-progress" aria-hidden="true"></span>
   </div>
 
     <header class="topbar" aria-label="Hlavička webu">
       <div class="city-identity">
-      <a class="archive-home" href="./" aria-label="Paměť Prahy — úvodní stránka"><img src="./city-logo.svg" width="44" height="44" alt="Paměť Prahy" /></a>
+      <a class="archive-home" href="./" aria-label="Paměť Prahy — úvodní stránka"><img src="./prague-logo.svg" width="44" height="44" alt="Paměť Prahy" /></a>
       <a class="topbar-brand" href="#" aria-label="Paměť Prahy — zpět na mapu"><span class="brand-name">Paměť Prahy</span></a>
       </div>
       <div class="topbar-search" id="header-search"><label class="visually-hidden" for="place-search">Search places and articles</label><input id="place-search" type="search" placeholder="Search places and articles" autocomplete="off" aria-controls="site-search-results" /><div id="site-search-results" class="site-search-results" hidden aria-live="polite"></div></div>
@@ -75,6 +97,6 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="./journal-data.js?v=1"></script>
     <script src="./article-languages.js?v=1"></script>
-    <script src="./app.js?v=55"></script>
+    <script src="./app.js?v=56"></script>
   </body>
 </html>

@@ -1,3 +1,4 @@
+const archiveLogo = document.body.classList.contains('prague-page') ? './prague-logo.svg' : './city-logo.svg';
 const localArticleLanguage = window.archiveCity?.lang === 'ca' ? 'es' : (window.archiveCity?.lang || 'cs');
 const articleLanguageStorageKey = `journal-language-${new URLSearchParams(location.search).get('city') || 'prague'}`;
 let articleLanguage = localArticleLanguage;
@@ -360,7 +361,7 @@ function nudgeMonth(offset) {
 
 function inlinePhotoLoadingMarkup(hidden = false) {
   return `<div class="photo-inline-loading" ${hidden ? 'hidden' : ''} role="status" aria-live="polite">
-    <img src="./city-logo.svg" width="56" height="56" alt=""/>
+    <img src="${archiveLogo}" width="56" height="56" alt=""/>
     <p>sourcing images from analog archive</p>
     <span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>
   </div>`;
@@ -499,7 +500,7 @@ function showArchiveLoading() {
     overlay.className = 'archive-loading';
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-live', 'polite');
-    overlay.innerHTML = '<img src="./city-logo.svg" width="112" height="112" alt=""/><p>sourcing images from analog archive</p><span class="city-loading-progress" aria-hidden="true"><span class="archive-progress-fill"></span></span>';
+    overlay.innerHTML = '<img src="./city-logo.svg" width="112" height="112" alt=""/><p>sourcing images from analog archive</p><span class="city-loading-progress" aria-hidden="true"><span class="archive-progress-fill"></span></span>'.replace('./city-logo.svg', archiveLogo);
     document.body.append(overlay);
   }
 overlay.classList.add('is-loading');
