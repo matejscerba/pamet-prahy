@@ -901,12 +901,16 @@ document.addEventListener('prague-intro-finished',animateArchiveEntrance);
 window.addEventListener('pageshow',()=>animateArchiveEntrance());
 let projectsSearchQuery = '';
 function renderProjectIntroduction() {
-  const root=$('#projects-view'), place=places.find(p=>p.id==='philharmonic');
+  const root=$('#projects-view'), place=places.find(p=>p.id===decodeURIComponent(location.hash.slice(9)));
   if(!root || !place)return;
   const en=articleLanguage==='en';
+  const firstNote=window.pragueProjectNotes?.[place.id]?.[String(place.history[0].year)];
+  const paragraphs=firstNote?.[en?5:4] || [];
+  const overview=paragraphs[1] || place.description;
+  const context=paragraphs[2] || (en?'We return to the same viewpoints to follow change over time.':'Vracíme se ke stejným pohledům a sledujeme proměnu v čase.');
   root.classList.add('project-introduction');root.lang=articleLanguage;
   const stages=en?['Baseline documentation','Following the transformation','Architecture and public life']:['Výchozí dokumentace','Sledování proměny','Architektura a veřejný život'];
-  root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/philharmonic.svg" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">Holešovice · Praha 7</p><h1>${place.name}</h1><p>${en?'A new concert hall and a changing piece of Prague by the Vltava. Paměť Prahy follows the site through repeated photographs: the landscape before construction, its transformation and the life that will gradually fill it.':'Nová koncertní síň a proměna části Prahy u Vltavy. Paměť Prahy sleduje toto místo prostřednictvím opakovaných fotografií: krajinu před stavbou, její proměnu i život, který ji bude postupně naplňovat.'}</p><p>${en?'The project record brings together architecture, public space and everyday movement around the river. Each annual series offers a different point from which to read the same place.':'Projektový záznam propojuje architekturu, veřejný prostor a každodenní pohyb kolem řeky. Každá roční série nabízí jiný okamžik, ze kterého můžeme číst stejné místo.'}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${stages[i]||stages[2]}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
+  root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}.svg" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">${archiveEscape(place.subtitle)}</p><h1>${archiveEscape(place.name)}</h1><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
   root.querySelector('.project-intro-back').addEventListener('click',()=>{history.replaceState(null,'','#projects');renderPragueProjects();});
   root.querySelectorAll('[data-project-year]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.projectYear;openDetail(place.id,{direct:true});}));
   prepareImages(root);root.scrollTop=0;
@@ -915,7 +919,7 @@ function returnToProject() {
   const id=state.detailPlaceId;
   if(!$('#projects-view')){closeDetail();return;}
   closeDetail({updateUrl:false});
-  history.replaceState(null,'',id==='philharmonic'?'#project/philharmonic':'#projects');
+  history.replaceState(null,'',id?`#project/${encodeURIComponent(id)}`:'#projects');
   setCitySection('projects',false);
 }
 function updateProjectBackLabel() {
@@ -929,7 +933,7 @@ function updateProjectBackLabel() {
 function renderPragueProjects() {
   const root=$('#projects-view');
   if(!root)return;
-  if(location.hash==='#project/philharmonic'){renderProjectIntroduction();return;}
+  if(location.hash.startsWith('#project/') && places.some(p=>p.id===decodeURIComponent(location.hash.slice(9)))){renderProjectIntroduction();return;}
   root.classList.remove('project-introduction');
   const english=articleLanguage==='en';
   root.lang=english?'en':'cs';
@@ -950,7 +954,7 @@ function renderPragueProjects() {
     list.replaceChildren();
     for(const place of matches){
       const card=document.createElement('article');card.className='place-card';
-      const link=document.createElement('a');link.href=place.id==='philharmonic'?'#project/philharmonic':`#place/${encodeURIComponent(place.id)}`;link.className='place-card-main project-card';link.setAttribute('aria-label',`${english?'Open':'Otevřít'} ${place.name}`);
+      const link=document.createElement('a');link.href=`#project/${encodeURIComponent(place.id)}`;link.className='place-card-main project-card';link.setAttribute('aria-label',`${english?'Open':'Otevřít'} ${place.name}`);
       const imageWrap=document.createElement('div');imageWrap.className='place-image-wrap project-drawing-wrap';
       const image=document.createElement('img');image.src=`./public/images/projects/${place.id}.svg`;image.alt=`${place.name} — ${english?'line drawing':'linková kresba'}`;image.width=240;image.height=240;image.loading='lazy';imageWrap.append(image);
       const side=document.createElement('div');side.className='place-card-side';
@@ -960,8 +964,7 @@ function renderPragueProjects() {
       link.addEventListener('click',event=>{
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
         event.preventDefault();
-        if(place.id==='philharmonic'){history.replaceState(null,'','#project/philharmonic');renderProjectIntroduction();return;}
-        openDetail(place.id,{direct:true});
+        history.replaceState(null,'',`#project/${encodeURIComponent(place.id)}`);renderProjectIntroduction();
       });
     }
     status.textContent=english?`${matches.length} projects`:`Počet projektů: ${matches.length}`;
@@ -1110,7 +1113,7 @@ document.querySelectorAll('[data-city-view]').forEach(button => button.addEventL
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);
 $('#news-article-dialog').addEventListener('click',event=>{ if(event.target !== event.currentTarget)return; const box=event.currentTarget.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.currentTarget.close(); });
-function citySectionFromHash() { if (location.hash === '#archiv' && $('#analog-view')) return 'analog'; if ((location.hash === '#projects' || location.hash === '#project/philharmonic') && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
+function citySectionFromHash() { if (location.hash === '#archiv' && $('#analog-view')) return 'analog'; if ((location.hash === '#projects' || location.hash.startsWith('#project/')) && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
 window.addEventListener('hashchange',()=>setCitySection(citySectionFromHash(),false));
 if (citySectionFromHash() !== 'archive') setCitySection(citySectionFromHash(),false);
 
