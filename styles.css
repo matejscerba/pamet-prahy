@@ -1372,3 +1372,22 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .topbar-nav .city-view-external { margin-left:8px; }
 @media(max-width:800px) { .topbar .topbar-nav { gap:6px; } }
 #places-list .place-card.is-selected { box-shadow:none; border:0; background:#050505; }
+
+/* Building detail: project identity belongs with the description. */
+.detail-view-navigation .timeline-place-title { display:none; }
+.detail-view-navigation .detail-back { border:0; background:transparent; padding:8px 0; min-height:32px; font-size:9px; text-decoration:none; }
+.detail-view-navigation .detail-back:hover { background:transparent; color:#fff; }
+.building-year-note .building-project-title { margin:0 0 18px; color:#eee; font:400 15px/1.5 var(--mono); }
+@media(max-width:800px) {
+  .detail-view-navigation { min-height:36px; padding-top:2px; }
+  .app-shell:has(.place-detail:not([hidden])) { padding-inline:12px; }
+  .place-detail .detail-page { padding-top:0; }
+  .building-record-layout { --building-photo-size:min(calc(100vw - 24px),calc(100dvh - 300px),640px); grid-template-rows:calc(var(--building-photo-size) + 54px) minmax(0,1fr); gap:8px; }
+  .building-record-layout .single-photo-viewer { --single-size:var(--building-photo-size); height:100%; padding:0; gap:10px; justify-content:flex-start; }
+  .building-year-note { padding:12px 4px 20px; }
+  .building-year-note .building-project-title { margin-bottom:10px; font-size:13px; }
+}
+
+/* Keep language and search as a compact pair on every screen. */
+.topbar-nav .article-language-switch { margin-right:0; }
+.topbar .topbar-nav { gap:2px; }

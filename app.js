@@ -540,7 +540,7 @@ function buildingYearNoteMarkup(place, event) {
   const text = note ? note[english ? 3 : 1] : (english
     ? 'This annual record follows the site, its surroundings and the traces of everyday use. Returning to the same viewpoints helps future generations see how the place changes over time.'
     : 'Roční záznam sleduje místo, jeho okolí a stopy každodenního používání. Návrat ke stejným pohledům umožňuje budoucím generacím sledovat, jak se prostor postupně proměňuje.');
-  return `<span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Read full description' : 'Přečíst celý popis'}</button>` : ''}`;
+  return `<h1 class="building-project-title" id="building-project-title">${archiveEscape(place.name)}</h1><span class="building-note-year">${archiveEscape(year)}</span><h2>${archiveEscape(title)}</h2><p>${archiveEscape(text)}</p>${note ? `<button class="building-read-more" type="button" data-read-building aria-haspopup="dialog">${english ? 'Read full description' : 'Přečíst celý popis'}</button>` : ''}`;
 }
 function openBuildingDescription() {
   const place = detailPlace();
@@ -579,7 +579,7 @@ function renderBuildingYearNote(place) {
 
 function historyMarkup(place) {
   const event = eventsForMonth(place, state.month);
-  return `<section class="detail-page" aria-labelledby="detail-title">
+  return `<section class="detail-page" aria-labelledby="building-project-title">
     <div class="building-record-layout"><aside class="building-year-note" id="building-year-note" lang="${articleLanguage}" aria-label="${articleLanguage === 'en' ? 'About this year' : 'O tomto roce'}">${buildingYearNoteMarkup(place,event)}</aside><div class="archive-stage" id="archive-stage" aria-live="polite">${archiveLayerMarkup(event)}</div></div>
   </section>`;
 }
@@ -962,9 +962,9 @@ function returnToProject() {
 function updateProjectBackLabel() {
   if(!$('#projects-view'))return;
   const en=articleLanguage==='en';
-  $('#detail-back .detail-back-label').textContent=en?'Back to project':'Zpět k projektu';
+  $('#detail-back .detail-back-label').textContent=en?'Back':'Zpět';
   $('#detail-back .detail-back-short').textContent=en?'Back':'Zpět';
-  $('#detail-back').setAttribute('aria-label',en?'Back to project':'Zpět k projektu');
+  $('#detail-back').setAttribute('aria-label',en?'Back':'Zpět');
 }
 
 function renderPragueProjects() {
