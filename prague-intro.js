@@ -25,7 +25,7 @@
   }
   const failsafe=setTimeout(finish,12000);
   intro.hidden=false;document.body.style.overflow='hidden';parts.forEach(part=>{part.inert=true;});
-  intro.querySelector('button').addEventListener('click',finish);
+  intro.querySelector('.prague-intro-skip')?.addEventListener('click',finish);
   document.addEventListener('keydown',event=>{if(playing&&event.key==='Escape'){event.preventDefault();finish();}});
   window.addEventListener('pagehide',finish,{once:true});
   (async()=>{

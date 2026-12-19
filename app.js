@@ -787,15 +787,15 @@ function renderPragueAbout() {
   const root = $('#about-view');
   if (!root) return;
   const english = articleLanguage === 'en';
-  const paragraphs = english ? [
-    'Paměť Prahy is an architectural and sociological analog archive of Prague’s development. We return to the same places and photograph the city before, during and after change, creating a record that can be read across time.',
-    'By 2100, we may share the same street and live in different worlds. Generated images, smart glasses and personalised realities may reshape what each of us sees. Beneath these layers, there is still a physical city. Its memory deserves a record grounded in real encounters between light, film and place.',
-    'We preserve analog originals together with their dates, locations and context. The map and timeline make these records accessible and allow places to be compared over the years. Our commitment is to create a shared physical memory of Prague for 2100 and beyond.'
-  ] : [
-    'Paměť Prahy je architektonický a sociologický analogový archiv rozvoje Prahy. Vracíme se na stejná místa a fotografujeme město před proměnou, v jejím průběhu i po dokončení. Vzniká tak paměť města, kterou lze číst napříč časem.',
-    'V roce 2100 možná budeme sdílet stejnou ulici, ale žít každý v jiném světě. Generované obrazy, chytré brýle a personalizované reality mohou měnit to, co každý z nás vidí. Pod těmito vrstvami však stále existuje fyzické město. Jeho paměť si zaslouží záznam založený na skutečném setkání světla, filmu a místa.',
-    'Uchováváme analogové originály spolu s datem, místem a souvislostmi jejich vzniku. Mapa a časová osa tyto záznamy zpřístupňují a umožňují porovnávat proměny míst v jednotlivých letech. Naším závazkem je vytvářet společnou fyzickou paměť Prahy pro rok 2100 a další generace.'
-  ];
+const paragraphs = english ? [
+  'Prague stands at the threshold of a great transformation. New neighbourhoods, buildings and infrastructure will reshape both the city and the way people live in it. Paměť Prahy exists to record this moment: the Prague we know today, and the city it is becoming.',
+  'We return to the same places and photograph them on film before, during and after change. Alongside major construction, we record the streets, public spaces and everyday details that can quietly disappear as a city grows.',
+  'We are creating this archive for the generations who will know Prague in 2100. Through physical negatives, dates and locations, they will be able to see what stood here, how the city changed and what life looked like along the way. A lasting analog memory of a transformation we have the chance to witness now.'
+] : [
+  'Praha stojí na prahu velké proměny. Nové čtvrti, stavby a infrastruktura změní nejen podobu města, ale i způsob, jakým v něm lidé žijí. Paměť Prahy vzniká, aby zachytila tento okamžik: Prahu, kterou známe dnes, i město, kterým se postupně stává.',
+  'Vracíme se na stejná místa a fotografujeme je na film před proměnou, během ní i po jejím dokončení. Vedle velkých staveb zaznamenáváme ulice, veřejná prostranství a každodenní detaily, které mohou s růstem města nenápadně zmizet.',
+  'Archiv vytváříme pro generace, které budou znát Prahu v roce 2100. Díky fyzickým negativům, datům a místům budou moci vidět, co zde stálo, jak se město měnilo a jak se v něm žilo. Uchováváme analogovou paměť velké proměny, jejíž svědky máme možnost být právě teď.'
+];
   root.lang = english ? 'en' : 'cs';
   root.replaceChildren();
   const article=document.createElement('article');article.className='about-copy';
@@ -803,8 +803,21 @@ function renderPragueAbout() {
   for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;article.append(p);}
   const team=document.createElement('section');team.className='about-team';
   const title=document.createElement('h2');title.textContent=english?'People behind the archive':'Lidé za archivem';team.append(title);
-  for(const name of ['Ondřej Wolf','Michal Froněk','Vojtěch Veškrna']){const p=document.createElement('p');p.textContent=name;team.append(p);}
-  article.append(team);root.append(article);
+const people=document.createElement('div');people.className='about-team-grid';
+const portraits=[
+  {name:'Ondřej Wolf',file:'ondrej-wolf.webp',source:'https://forbes.cz/digitalu-navzdor-novy-prazsky-butik-ozivuje-svet-analogu/'},
+  {name:'Michal Froněk',file:'michal-fronek.png',source:'https://scd.sk/autor/michal-fronek/'},
+  {name:'Vojtěch Veškrna',file:'vojtech-veskrna.jpg',source:'https://www.veskrna.cz/about/'}
+];
+for(const person of portraits){
+  const figure=document.createElement('figure');figure.className='about-person';
+  const link=document.createElement('a');link.href=person.source;link.target='_blank';link.rel='noreferrer';link.setAttribute('aria-label',`${person.name} — ${english?'portrait source':'zdroj portrétu'}`);
+  const image=document.createElement('img');image.src=`./public/images/team/${person.file}`;image.alt=person.name;image.width=400;image.height=500;image.loading='lazy';image.decoding='async';link.append(image);
+  const name=document.createElement('figcaption');name.textContent=person.name;figure.append(link,name);people.append(figure);
+}
+team.append(people);
+
+  article.append(team);root.append(article);prepareImages(root);
 }
 let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true) {

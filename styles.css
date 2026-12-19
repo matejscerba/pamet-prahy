@@ -1039,3 +1039,13 @@ body:has(.place-detail:not([hidden])) {
 .about-page:not([hidden]) .about-copy { animation:news-arrive .7s cubic-bezier(.16,1,.3,1) both; }
 @media (max-width:800px) { .about-page { padding:42px 24px 64px; } .about-copy h1 { font-size:18px; margin-bottom:30px; } .about-copy > p { font-size:13px; } .about-team { margin-top:44px; } }
 @media (prefers-reduced-motion:reduce) { .about-page:not([hidden]) .about-copy { animation:none; } }
+
+.about-team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.about-person { margin:0; }
+.about-person a { display:block; }
+.about-person img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; background:#ddd; }
+.about-person figcaption { margin-top:16px; font:12px/1.6 var(--mono); }
+@media (max-width:600px) { .about-team-grid { grid-template-columns:1fr; gap:36px; } .about-person { max-width:280px; } }
+.city-entering .prague-page .city-loading, .prague-page .archive-loading.is-loading { background-image:none; background-color:#e9e9e7; }
+.prague-page .city-loading > span, .prague-page .archive-loading > p, .prague-page .archive-loading > .city-loading-progress { display:none; }
+.prague-page .city-loading img, .prague-page .archive-loading img { width:160px; height:auto; }
