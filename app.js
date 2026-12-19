@@ -647,7 +647,7 @@ function openDetail(placeId, { updateUrl = true, showLoading = true, direct = fa
   state.locateOpenToken = (state.locateOpenToken || 0) + 1;
 
   const place = places.find((item) => item.id === placeId); if (!place) return;
-  document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving');
+  document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving','detail-menu-closing');
   document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
   if(document.querySelector('#detail-menu-toggle'))document.querySelector('#detail-menu-toggle').textContent='Menu';
   state.detailReturnTo = direct ? 'project' : 'map';
@@ -694,7 +694,7 @@ $('#explore-layout').hidden = true;
   if (state.map && !direct) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
 }
 function closeDetail({ updateUrl = true } = {}) {
-  document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving');
+  document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving','detail-menu-closing');
   document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
   if(document.querySelector('#detail-menu-toggle'))document.querySelector('#detail-menu-toggle').textContent='Menu';
   hideArchiveLoading();
@@ -858,8 +858,12 @@ detailToolbar.className = 'mobile-detail-toolbar';
 detailToolbar.innerHTML = '<button type="button" id="mobile-detail-back">Zpět</button><button type="button" id="detail-menu-toggle" aria-expanded="false">Menu</button>';
 header.prepend(detailToolbar);
 $('#mobile-detail-back').addEventListener('click',returnToProject);
+let detailMenuClosingTimer;
 $('#detail-menu-toggle').addEventListener('click',()=>{
+  window.clearTimeout(detailMenuClosingTimer);
   const expanded=header.classList.toggle('detail-menu-open');
+  header.classList.toggle('detail-menu-closing',!expanded);
+  if(!expanded)detailMenuClosingTimer=window.setTimeout(()=>header.classList.remove('detail-menu-closing'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:380);
   $('#detail-menu-toggle').setAttribute('aria-expanded',String(expanded));
   $('#detail-menu-toggle').textContent=expanded?(articleLanguage==='en'?'Hide':'Skrýt'):'Menu';
   if(!expanded)setHeaderPanel('');

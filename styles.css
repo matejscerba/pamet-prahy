@@ -1491,7 +1491,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .mobile-detail-toolbar { display:none; }
 @media(max-width:800px) {
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar { height:36px; min-height:36px; flex-basis:36px; padding:0; }
-  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar:not(.detail-menu-open):not(.detail-header-arriving) > :not(.mobile-detail-toolbar) { display:none !important; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar:not(.detail-menu-open):not(.detail-header-arriving):not(.detail-menu-closing) > :not(.mobile-detail-toolbar) { display:none !important; }
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .mobile-detail-toolbar { position:absolute; inset:0 0 auto; height:36px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:#fff; z-index:5; }
   .mobile-detail-toolbar button { min-height:36px; padding:0; border:0; background:none; color:#626262; font:10px var(--mono); cursor:pointer; }
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-open { height:140px; min-height:140px; flex-basis:140px; padding:44px 14px 38px; }
@@ -1520,4 +1520,13 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 }
 @media(max-width:800px) {
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .mobile-detail-toolbar { background:#ededeb; border-top:1px solid #dededb; }
+}
+
+/* Keep navigation present while the header rolls closed. */
+@media(max-width:800px) {
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .mobile-detail-toolbar { top:auto; bottom:0; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-closing { overflow:hidden; }
+  .topbar.detail-menu-closing .city-identity { position:absolute; top:8px; left:14px; }
+  .topbar.detail-menu-closing .topbar-nav { position:absolute; top:8px; right:14px; }
+  .topbar.detail-menu-closing .city-view-switch { top:68px; bottom:auto; }
 }
