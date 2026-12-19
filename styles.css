@@ -1443,3 +1443,32 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #archive-view:has(.place-detail:not([hidden])) .timeline { width:min(310px,calc(100vw - 84px)); margin:10px 0 0 auto; }
   .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { position:absolute; top:28px; left:12px; min-height:32px; padding:0; z-index:21; }
 }
+
+/* More legible content within the compact mobile cards. */
+@media(max-width:800px) {
+  #places-list .place-card-main { grid-template-columns:56px minmax(0,1fr); gap:8px; padding:4px 8px; }
+  #places-list .place-image-wrap { width:56px; height:56px; }
+  #places-list .map-project-drawing img { padding:0; transform:scale(1.15); }
+  #places-list .place-card-side { justify-content:flex-start; padding-top:3px; }
+  #places-list .place-card-title { font-size:9.5px; line-height:1.35; padding-bottom:22px; }
+  #places-list .open-history { position:absolute; left:auto; right:0; bottom:0; height:22px; min-height:22px; font-size:9px; text-align:right; }
+}
+
+/* The map is one continuous canvas behind the controls and project list. */
+.prague-page #archive-view:has(.explore-layout:not([hidden])) { position:relative; isolation:isolate; }
+.prague-page #archive-view:has(.explore-layout:not([hidden])) .explore-layout { display:block; position:static; width:100%; margin-top:20px; }
+.prague-page #archive-view:has(.explore-layout:not([hidden])) .map-panel { position:absolute; inset:0; width:100%; height:100%; min-height:0; z-index:0; }
+.prague-page #archive-view:has(.explore-layout:not([hidden])) .timeline { z-index:3; }
+.prague-page #archive-view:has(.explore-layout:not([hidden])) .places-panel { position:relative; z-index:2; width:clamp(220px,22vw,280px); height:100%; padding-top:0; }
+@media(max-width:800px) {
+  .prague-page #archive-view:has(.explore-layout:not([hidden])) .explore-layout { margin-top:16px; }
+  .prague-page #archive-view:has(.explore-layout:not([hidden])) .places-panel { width:100%; height:64px; }
+}
+.prague-page #archive-view:has(.explore-layout:not([hidden])) { flex:1 1 0; min-height:0; }
+@media(max-width:800px) {
+  #archive-view:has(.place-detail:not([hidden])) .timeline { width:min(310px,calc(100vw - 80px)); margin:10px auto 0; }
+  .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { left:8px; }
+  .detail-view-navigation .detail-back { width:28px; min-height:36px; padding:0; }
+  .detail-view-navigation .detail-back > span { display:none; }
+  .detail-view-navigation .detail-back::before { content:'‹'; font:24px/1 Arial,sans-serif; }
+}
