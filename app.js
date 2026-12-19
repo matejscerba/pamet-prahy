@@ -284,7 +284,7 @@ setupTimelineSwipe();
 
 function filteredPlaces() {
   const query = normalizeText(state.query);
-  return places.filter((place) => !query || normalizeText(`${place.name} ${place.subtitle} ${place.category}`).includes(query));
+  return places.filter(place => place.history.some(event => event.photos?.length && event.month <= state.month) && (!query || normalizeText(`${place.name} ${place.subtitle} ${place.category}`).includes(query)));
 }
 function normalizeText(value) { return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("cs"); }
 function placesByMapDistance(visible) {
@@ -379,10 +379,13 @@ async function locateThenOpen(placeId) {
 }
 
 function updateMarkerStyles(animatePhotos = false) {
+  const visibleIds=new Set(filteredPlaces().map(place=>place.id));
   for (const place of places) {
     const marker = state.markers.get(place.id); if (!marker) continue;
+    if(!visibleIds.has(place.id)){if(state.map.hasLayer(marker))marker.remove();continue;}
+    if(!state.map.hasLayer(marker))marker.addTo(state.map);
     const displayEvent = eventsForMonth(place, state.month) || latestEventForMonth(place, state.month) || place.history[0], image = displayEvent?.photos[0]?.src;
-    marker.setOpacity(filteredPlaces().some((entry) => entry.id === place.id) ? 1 : 0);
+    marker.setOpacity(1);
     const src = image || "./public/images/places/vltavska/2033/01.png";
     if (!marker.getElement()?.querySelector(".map-pin")) marker.setIcon(L.divIcon({ className: "", html: `<button class="map-pin" aria-label="Otevřít ${place.name}" type="button"><img src="${src}" alt=""/><span class="pin-label">${place.name}</span></button>`, iconSize: [68, 68], iconAnchor: [34, 34] }));
     const pin = marker.getElement()?.querySelector(".map-pin");
@@ -399,7 +402,7 @@ function selectPlace(placeId, options = {}) {
 }
 function setMonth(month) {
   if (!months.includes(month) || !hasPhotosForMonth(month)) return;
-  state.month = month; renderMonthTrack(true); renderPlaces(true); updateMarkerStyles(true);
+  state.month = month; if(state.placeId && !filteredPlaces().some(place=>place.id===state.placeId))state.placeId=null; renderMonthTrack(true); renderPlaces(true); updateMarkerStyles(true);
   updateAerialMap();
   if (detailPlace()) renderArchiveEvent(detailPlace(), true);
 }
