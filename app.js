@@ -773,7 +773,7 @@ async function setupMap() {
   updateMarkerStyles(!document.documentElement.classList.contains('city-entering')); setTimeout(() => state.map.invalidateSize(), 80);
 }
 
-$("#month-back").innerHTML = '<span class="timeline-arrow" aria-hidden="true">←</span>' + '<span class="timeline-arrow-label">Previous year</span>'; $("#month-forward").innerHTML = '<span class="timeline-arrow" aria-hidden="true">→</span>' + '<span class="timeline-arrow-label">Next year</span>'; $("#map-home").innerHTML = icon("locate");
+$("#month-back").innerHTML = '<span class="timeline-arrow" aria-hidden="true">&lt;</span>' + '<span class="timeline-arrow-label">Previous year</span>'; $("#month-forward").innerHTML = '<span class="timeline-arrow" aria-hidden="true">&gt;</span>' + '<span class="timeline-arrow-label">Next year</span>'; $("#map-home").innerHTML = icon("locate");
 $("#detail-back").addEventListener("click", closeDetail);
 $(".topbar-brand").addEventListener("click", (event) => { event.preventDefault(); setCitySection('archive'); returnToMap(); });
 $("#month-back").addEventListener("click", () => nudgeMonth(-1)); $("#month-forward").addEventListener("click", () => nudgeMonth(1));
