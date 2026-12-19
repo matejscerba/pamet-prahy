@@ -829,6 +829,7 @@ team.append(people);
 
   article.append(team);root.append(article);prepareImages(root);
 }
+let cityPageLoadingAnimation = null;
 let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true) {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
@@ -837,11 +838,14 @@ async function setCitySection(section, updateUrl = true) {
   const about = section === 'about' && Boolean($('#about-view'));
   const archive = !news && !about;
   if (!archive) {
+    cityPageLoadingAnimation?.cancel(); cityPageLoadingAnimation = null;
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;
   } else if (!$('#news-view').hidden || ($('#about-view') && !$('#about-view').hidden)) {
     document.documentElement.classList.add('city-entering', 'archive-entering');
+    cityPageLoadingAnimation?.cancel();
+    cityPageLoadingAnimation = startInlinePhotoLoading($('.city-loading'), 1000);
     $('.topbar').inert = true;
     $('#news-view').inert = true;
     await Promise.all([
@@ -849,6 +853,7 @@ async function setCitySection(section, updateUrl = true) {
       Promise.all(places.map(place => (eventsForMonth(place,state.month) || latestEventForMonth(place,state.month) || place.history[0])?.photos[0]?.src).filter(Boolean).map(preloadPhoto)),
     ]);
     if (request !== citySectionRequest) return;
+    cityPageLoadingAnimation?.cancel(); cityPageLoadingAnimation = null;
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;

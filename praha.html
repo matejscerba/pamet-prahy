@@ -11,7 +11,9 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelector('.app-shell').inert = true;
       document.querySelector('.topbar').inert = true;
+      const entryProgress = window.startInlinePhotoLoading?.(document.querySelector('.city-loading'), 2000);
       setTimeout(() => {
+        entryProgress?.cancel();
         document.documentElement.classList.remove('city-entering');
         window.dispatchEvent(new Event('archive-map-visible'));
         document.querySelector('.app-shell').inert = false;
@@ -41,7 +43,7 @@
     <link rel="preconnect" href="https://gs-pub.praha.eu" />
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="./styles.css?v=74" />
+    <link rel="stylesheet" href="./styles.css?v=75" />
   <link rel="preload" as="image" href="./public/images/mission/analog-archive.png" fetchpriority="low" />
 </head>
 <body class="prague-page">
@@ -56,7 +58,8 @@
   <div class="city-loading" role="status" aria-live="polite" aria-label="Načítání Prahy">
     <img src="./prague-logo.svg" width="112" height="112" alt="" />
     <span lang="cs">Paměť Prahy</span>
-    <span class="city-loading-progress" aria-hidden="true"></span>
+    <p class="archive-page-loading-label">načítání</p>
+    <span class="city-loading-progress inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>
   </div>
 
     <header class="topbar" aria-label="Hlavička webu">
@@ -98,6 +101,6 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="./journal-data.js?v=1"></script>
     <script src="./article-languages.js?v=1"></script>
-    <script src="./app.js?v=61"></script>
+    <script src="./app.js?v=62"></script>
   </body>
 </html>
