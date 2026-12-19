@@ -1454,17 +1454,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #places-list .open-history { position:absolute; left:auto; right:0; bottom:0; height:22px; min-height:22px; font-size:9px; text-align:right; }
 }
 
-/* The map is one continuous canvas behind the controls and project list. */
-.prague-page #archive-view:has(.explore-layout:not([hidden])) { position:relative; isolation:isolate; }
-.prague-page #archive-view:has(.explore-layout:not([hidden])) .explore-layout { display:block; position:static; width:100%; margin-top:20px; }
-.prague-page #archive-view:has(.explore-layout:not([hidden])) .map-panel { position:absolute; inset:0; width:100%; height:100%; min-height:0; z-index:0; }
-.prague-page #archive-view:has(.explore-layout:not([hidden])) .timeline { z-index:3; }
-.prague-page #archive-view:has(.explore-layout:not([hidden])) .places-panel { position:relative; z-index:2; width:clamp(220px,22vw,280px); height:100%; padding-top:0; }
-@media(max-width:800px) {
-  .prague-page #archive-view:has(.explore-layout:not([hidden])) .explore-layout { margin-top:16px; }
-  .prague-page #archive-view:has(.explore-layout:not([hidden])) .places-panel { width:100%; height:64px; }
-}
-.prague-page #archive-view:has(.explore-layout:not([hidden])) { flex:1 1 0; min-height:0; }
+
 @media(max-width:800px) {
   #archive-view:has(.place-detail:not([hidden])) .timeline { width:min(310px,calc(100vw - 80px)); margin:10px auto 0; }
   .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { left:8px; }
