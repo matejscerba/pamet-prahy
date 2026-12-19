@@ -296,31 +296,9 @@ function placesByMapDistance(visible) {
     .map(({ place }) => place);
 }
 
-const placeCardMotions = new WeakMap();
-function capturePlacePositions(list) {
-  return new Map([...list.querySelectorAll('[data-place-card]')].map(card=>[card.dataset.placeCard,card.getBoundingClientRect()]));
-}
-function animatePlacePositions(list, before) {
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  for(const card of list.querySelectorAll('[data-place-card]')){
-    const old=before.get(card.dataset.placeCard);
-    if(!old)continue;
-    placeCardMotions.get(card)?.cancel();
-    const next=card.getBoundingClientRect();
-    const dx=old.left-next.left,dy=old.top-next.top;
-    if(Math.abs(dx)<1 && Math.abs(dy)<1 && Math.abs(old.height-next.height)<1)continue;
-    const animation=card.animate([
-      {transform:`translate(${Math.max(-8,Math.min(8,dx))}px,${Math.max(-8,Math.min(8,dy))}px)`,opacity:.75},
-      {transform:'translate(0,0)',opacity:1}
-    ],{duration:180,easing:'ease-out'});
-    placeCardMotions.set(card,animation);
-  }
-}
-
 function reorderPlacesForMap() {
   if (state.detailPlaceId || $("#explore-layout").hidden) return;
   const list = $("#places-list");
-  const before=capturePlacePositions(list);
   const cards = new Map([...list.children].map((card) => [card.dataset.placeCard, card]));
   const ordered = placesByMapDistance(filteredPlaces());
   const nearestChanged = ordered[0]?.id !== list.firstElementChild?.dataset.placeCard;
@@ -329,22 +307,10 @@ function reorderPlacesForMap() {
     if (card && card !== list.children[index]) list.insertBefore(card, list.children[index]);
   });
   if (nearestChanged) list.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  animatePlacePositions(list,before);
 }
 
-let placesRenderRequest=0;
 function renderPlaces(animatePhotos = false) {
 const container = $("#places-list"), visible = placesByMapDistance(filteredPlaces());
-const previousPositions=capturePlacePositions(container);
-const request=++placesRenderRequest;
-const previousIds=new Set([...container.querySelectorAll('[data-place-card]')].map(card=>card.dataset.placeCard));
-const visibleIds=new Set(visible.map(place=>place.id));
-const departing=[...container.querySelectorAll('[data-place-card]')].filter(card=>!visibleIds.has(card.dataset.placeCard));
-if(animatePhotos && departing.length && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  departing.forEach(card=>{card.inert=true;card.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards',easing:'ease-out'});});
-  window.setTimeout(()=>{if(request===placesRenderRequest)renderPlaces(false);},180);
-  return;
-}
   const previousPhotos = new Map(animatePhotos ? [...container.querySelectorAll("[data-place-card]")]
     .map((card) => [card.dataset.placeCard, card.querySelector(".place-image-wrap")]) : []);
   container.innerHTML = visible.map((place) => {
@@ -367,8 +333,7 @@ if(animatePhotos && departing.length && !matchMedia('(prefers-reduced-motion: re
     if (previous) next.replaceWith(previous);
     updatePhoto(previous || next, photo.src, photo.alt, true);
   }
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)container.querySelectorAll('[data-place-card]').forEach(card=>{if(!previousIds.has(card.dataset.placeCard))card.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});});
-  animatePlacePositions(container,previousPositions);
+  if(!window.archiveCity)container.querySelectorAll('img').forEach(image=>{image.dataset.preparedSrc=image.src;image.classList.remove('photo-pending');image.classList.add('photo-ready');});
   prepareImages(container);
   container.querySelectorAll("[data-select-place]").forEach((el) => {
     el.addEventListener("click", () => selectPlace(el.dataset.selectPlace, { pan: true }));
@@ -1256,7 +1221,8 @@ function applyArticleLanguage() {
   document.querySelector('[data-city-view="archive"]').textContent = articleLanguage==='cs'?'MAPA':'MAP';
   const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'MISSION',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'MISE',analog:'ARCHIV'};
   for(const [view,label] of Object.entries(pragueLabels)){const button=document.querySelector(`[data-city-view="${view}"]`);if(button)button.textContent=label;}
-  $('.nav-search-toggle').textContent = articleUI('search');
+  $('.nav-search-toggle').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+  $('.nav-search-toggle').setAttribute('aria-label',articleUI('search'));
   $('#place-search').placeholder = articleUI('placeholder');
   document.querySelector('label[for="place-search"]').textContent = articleUI('placeholder');
   $('.news-article-close').setAttribute('aria-label',articleUI('close'));

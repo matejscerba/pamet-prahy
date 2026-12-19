@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://gs-pub.praha.eu" />
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="./styles.css?v=114" />
+    <link rel="stylesheet" href="./styles.css?v=115" />
   <link rel="preload" as="image" href="./public/images/mission/analog-archive.png" fetchpriority="low" />
 </head>
 <body class="prague-page">
@@ -71,10 +71,12 @@
       </div>
       <div class="topbar-search" id="header-search"><label class="visually-hidden" for="place-search">Search places and articles</label><input id="place-search" type="search" placeholder="Search places and articles" autocomplete="off" aria-controls="site-search-results" /><div id="site-search-results" class="site-search-results" hidden aria-live="polite"></div></div>
 
-      <nav class="city-view-switch" aria-label="City sections"><button type="button" data-city-view="news" aria-pressed="false">MAGAZÍN</button><button type="button" data-city-view="projects" aria-pressed="false">PROJEKTY</button><button type="button" data-city-view="archive" aria-pressed="true">MAPA</button><button type="button" data-city-view="analog" aria-pressed="false">ARCHIV</button><button type="button" data-city-view="about" aria-pressed="false">MISE</button><a class="city-view-external" href="https://kamerapraha.cz" target="_blank" rel="noopener noreferrer" aria-label="Kamera Praha — otevřít v nové kartě"><img class="menu-kamera-logo" src="./kamera-logo.svg" width="53" height="9" alt="Kamera" /></a></nav>
+      <nav class="city-view-switch" aria-label="City sections"><button type="button" data-city-view="news" aria-pressed="false">MAGAZÍN</button><button type="button" data-city-view="projects" aria-pressed="false">PROJEKTY</button><button type="button" data-city-view="archive" aria-pressed="true">MAPA</button><button type="button" data-city-view="analog" aria-pressed="false">ARCHIV</button><button type="button" data-city-view="about" aria-pressed="false">MISE</button></nav>
       <nav class="topbar-nav" id="header-menu" aria-label="Hlavní navigace">
+        
         <div class="article-language-switch" role="group" aria-label="Language"><button type="button" data-article-language="local" aria-pressed="true">CZ</button><span aria-hidden="true">/</span><button type="button" data-article-language="en" aria-pressed="false">EN</button></div>
         <button class="mobile-search-toggle nav-search-toggle" type="button" aria-controls="header-search" aria-expanded="false">Search</button>
+        <a class="city-view-external" href="https://kamerapraha.cz" target="_blank" rel="noopener noreferrer" aria-label="Kamera Praha — otevřít v nové kartě"><img class="menu-kamera-logo" src="./kamera-logo.svg" width="53" height="9" alt="Kamera" /></a>
       </nav>
     </header>
     <main class="app-shell" id="archive-view">
@@ -108,6 +110,6 @@
     <script src="./journal-data.js?v=1"></script>
     <script src="./article-languages.js?v=1"></script>
     <script src="./project-notes.js?v=2"></script>
-    <script src="./app.js?v=94"></script>
+    <script src="./app.js?v=95"></script>
   </body>
 </html>
