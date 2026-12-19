@@ -1136,20 +1136,9 @@ body:has(.place-detail:not([hidden])) {
 @media (max-width:360px) { .prague-page .city-view-switch { gap:11px; } .prague-page .city-view-switch button { font-size:10px; } }
 @media (prefers-reduced-motion:reduce) { .analog-page:not([hidden]) .analog-copy { animation:none; } }
 
-/* Project identity above navigation, Kamera at the left. */
-.prague-page .topbar { height:92px; min-height:92px; flex-basis:92px; }
-.prague-page .prague-menu-brand { display:block; position:absolute; left:50%; top:17px; transform:translateX(-50%); line-height:0; }
-.prague-menu-brand img { width:112px; height:auto; }
-.prague-page .city-view-switch { top:auto; bottom:3px; transform:translateX(-50%); }
-.prague-page .city-identity .kamera-home { display:flex; align-items:center; min-height:44px; }
-.prague-page .city-identity .kamera-home img { width:92px; height:auto; }
-.archive-entering .prague-page .city-loading { top:92px; }
-.prague-page .news-article-dialog { top:92px; height:calc(100dvh - 92px); }
-@media (max-width:800px) {
-  .prague-page .topbar { height:104px; min-height:104px; flex-basis:104px; padding-top:10px; }
-  .prague-page .prague-menu-brand { top:24px; }
-  .prague-page .prague-menu-brand img { width:98px; }
-  .prague-page .city-identity .kamera-home img { width:65px; }
-  .archive-entering .prague-page .city-loading { top:104px; }
-  .prague-page .news-article-dialog { top:104px; height:calc(100dvh - 104px); }
-}
+/* Restored the original Paměť Prahy header layout. */
+.city-view-switch .city-view-external { display:inline-flex; align-items:center; min-height:44px; padding:8px 2px; color:#999; font:12px/1 var(--mono); letter-spacing:.03em; text-decoration:none; }
+.city-view-switch .city-view-external:hover { color:#333; }
+.city-view-switch .city-view-external:focus-visible { outline:1px solid #626262; outline-offset:2px; }
+@media (max-width:800px) { .prague-page .city-view-switch { gap:13px; } .city-view-switch .city-view-external { font-size:11px; } }
+@media (max-width:360px) { .prague-page .city-view-switch { gap:9px; } .city-view-switch .city-view-external { font-size:10px; } }
