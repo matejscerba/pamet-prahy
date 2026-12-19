@@ -1360,3 +1360,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .topbar .nav-search-toggle { display:inline-flex; align-items:center; justify-content:center; width:36px; min-height:44px; padding:0; }
 .nav-search-toggle svg { display:block; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.5; }
 @media(max-width:800px) { .topbar .topbar-nav { gap:10px; } .topbar .nav-search-toggle { width:32px; } }
+@media(max-width:800px) {
+  .prague-page .topbar { height:104px; min-height:104px; flex-basis:104px; }
+  .archive-entering .prague-page .city-loading { top:104px; }
+  .prague-page .news-article-dialog { top:104px; height:calc(100dvh - 104px); }
+}
