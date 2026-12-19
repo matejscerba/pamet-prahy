@@ -2,7 +2,7 @@
 <title>Panorama Prahy</title>
 <desc>Jednoduchá linková silueta Pražského hradu, Karlova mostu, Týnského chrámu, Žižkovské věže a vznikající Vltavské filharmonie.</desc>
 <style>
-.hall{clip-path:inset(100% 0 0 0);animation:build 2.4s .15s ease-out both}@keyframes build{to{clip-path:inset(0 0 0 0)}}@media(prefers-reduced-motion:reduce){.hall{animation:none;clip-path:none}}
+.city-growth{clip-path:inset(100% 0 0 0);animation:build 1.7s .2s ease-out both}.city-growth-later{animation-delay:.65s;animation-duration:1.55s}.bridge-arrives{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-line 1.4s .15s ease-out both}@keyframes draw-line{to{stroke-dashoffset:0}}.hall{clip-path:inset(100% 0 0 0);animation:build 2.4s .15s ease-out both}@keyframes build{to{clip-path:inset(0 0 0 0)}}@media(prefers-reduced-motion:reduce){.hall,.city-growth{animation:none;clip-path:none}.bridge-arrives{animation:none;stroke-dashoffset:0}}
 </style>
 <g stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
 <!-- Castle and cathedral. -->
@@ -12,8 +12,12 @@
 <path d="M359 166v-62h10V81l9-29 9 29v23h11v62m36 0v-62h-11V81l-9-29-9 29v23h-7m0 22 9-24 9 24m-47-22h29m7 0h29"/>
 <!-- Žižkov tower. -->
 <path d="M520 166V59h8v107m-8-94h-16V59h16m8 42h17V88h-17m-8 43h-16v-14h16m4-58V24"/>
+<!-- A few quiet additions change the city without adding ornament. -->
+<g class="city-growth"><path d="M310 166v-21l14-10 14 10v21m-28-21h28"/></g>
+<g class="city-growth city-growth-later"><path d="M453 166v-28h14v-14h14v14h13v28m-41-16h41"/></g>
 <!-- Charles Bridge. -->
-<path d="M112 202h435m-425-11h413m-413 11q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24"/>
+
+<path class="bridge-arrives" pathLength="1" d="M112 202h435m-425-11h413m-413 11q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24m15 0q0-24 27-24t27 24"/>
 <!-- A restrained suggestion of the Vltava. -->
 <path stroke-width="1.3" d="M106 224h163m27 0h143m25 0h101M178 235h154m25 0h133"/>
 <!-- Philharmonic terraces rise gently into place. -->

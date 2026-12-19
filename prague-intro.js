@@ -20,7 +20,7 @@
     parts.forEach(part=>{part.inert=false;});document.body.style.overflow=oldOverflow;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#ffffff');
     clearTimeout(window.pragueIntroFailsafe);clearTimeout(failsafe);
-    document.dispatchEvent(new Event('prague-intro-finished'));
+    if(intro.dataset.phase !== 'reveal') document.dispatchEvent(new Event('prague-intro-finished'));
   }
   const failsafe=setTimeout(finish,12000);
   intro.hidden=false;document.body.style.overflow='hidden';parts.forEach(part=>{part.inert=true;});
@@ -32,20 +32,21 @@
     if(!playing)return;
     intro.dataset.phase='skyline';
     animate(loading,[{opacity:0},{opacity:1}],700);
-    const loadingAnimation=progress.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:reduced?900:6460,fill:'forwards',easing:'linear'});
+    const loadingAnimation=progress.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:reduced?900:4500,fill:'forwards',easing:'linear'});
     animations.add(loadingAnimation);
     await Promise.all([animate(skyline,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0% 0 0)'}],1400),animate(date,[{opacity:0},{opacity:1}],1000),animate(headline,[{opacity:0},{opacity:1}],1200)]);
-    await pause(reduced?150:1500);if(!playing)return;
+    await pause(reduced?150:800);if(!playing)return;
     intro.dataset.phase='logo';
     await Promise.all([animate(skyline,[{opacity:1},{opacity:0}],1000),animate(logo,[{opacity:0},{opacity:1}],1300),animate(date,[{opacity:1},{opacity:0}],900),animate(headline,[{opacity:1},{opacity:0}],900)]);
-    await pause(reduced?0:360);if(!playing)return;
+    await pause(reduced?0:100);if(!playing)return;
     intro.dataset.phase='reveal';
     root.classList.remove('prague-intro-pending');
+    document.dispatchEvent(new Event('prague-intro-revealing'));
     await Promise.all([
-      animate(logo,[{opacity:1},{opacity:0}],1600),
-      animate(intro.querySelector('.prague-intro-veil'),[{opacity:1},{opacity:0}],1800),
-      animate(loading,[{opacity:1},{opacity:0}],800),
-      ...parts.map(part=>animate(part,[{opacity:0},{opacity:1}],1900)),
+      animate(logo,[{opacity:1},{opacity:0}],800),
+      animate(intro.querySelector('.prague-intro-veil'),[{opacity:1},{opacity:0}],900),
+      animate(loading,[{opacity:1},{opacity:0}],500),
+      ...parts.map(part=>animate(part,[{opacity:0},{opacity:1}],900)),
     ]);
     finish();
   })().catch(finish);

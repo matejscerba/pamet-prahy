@@ -754,7 +754,7 @@ function prepareJournalEntrance() {
     card.style.transitionDelay = '0ms';
   });
   const intro = document.querySelector('#prague-intro');
-  if (reduced || !cards.length || document.documentElement.classList.contains('prague-intro-pending') || (intro && !intro.hidden)) return;
+  if (reduced || !cards.length || document.documentElement.classList.contains('prague-intro-pending') || (intro && !intro.hidden && intro.dataset.phase !== 'reveal')) return;
   journalEntranceObserver = new IntersectionObserver(entries => {
     let stagger = 0;
     entries.forEach(entry => {
@@ -767,6 +767,7 @@ function prepareJournalEntrance() {
   cards.forEach(card => journalEntranceObserver.observe(card));
 }
 document.addEventListener('prague-intro-finished', prepareJournalEntrance);
+document.addEventListener('prague-intro-revealing', prepareJournalEntrance);
 window.addEventListener('pageshow', event => { if (event.persisted) prepareJournalEntrance(); });
 function renderCityNews() {
   const root = $('#news-view');
