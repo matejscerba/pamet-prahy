@@ -1254,3 +1254,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .project-content-ready .project-intro-heading > div { animation:project-intro-arrive .8s .08s both; }
 .project-content-ready .project-intro-stages { animation:project-intro-arrive .8s .2s both; }
 @media(prefers-reduced-motion:reduce) { .project-content-ready .project-introduction-content > .project-intro-back,.project-content-ready .project-intro-heading > div,.project-content-ready .project-intro-stages { animation:none; opacity:1; } }
+#places-list .map-project-drawing img { object-fit:contain; padding:8px; filter:none; }
+#places-list .map-project-drawing::after { display:none; }
+.prague-page .archive-loading img.building-loading-drawing { width:180px; height:180px; object-fit:contain; filter:none !important; }
+@media(max-width:800px) { .prague-page .archive-loading img.building-loading-drawing { width:150px; height:150px; } }

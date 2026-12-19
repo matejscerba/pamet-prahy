@@ -314,7 +314,7 @@ function renderPlaces(animatePhotos = false) {
     const photos = displayEvent.photos, isSelected = place.id === state.placeId;
     return `<article class="place-card ${isSelected ? "is-selected" : ""}" data-place-card="${place.id}">
       <div class="place-card-main" data-select-place="${place.id}" tabindex="0" aria-label="Zobrazit ${place.name} na mapě">
-        <div class="place-image-wrap"><img src="${photos[0].src}" alt="${photos[0].alt}" loading="lazy"/></div>
+        <div class="place-image-wrap ${window.archiveCity ? '' : 'map-project-drawing'}"><img src="${window.archiveCity ? photos[0].src : `./public/images/projects/${place.id}.svg?v=3`}" alt="${window.archiveCity ? photos[0].alt : place.name}" loading="lazy"/></div>
         <div class="place-card-side"><div class="place-card-title">${place.name}</div>${window.archiveCity ? `<p class="archive-record-kind">${displayEvent.kind === "planned" ? `Planned documentation · ${displayEvent.year}` : `Photograph · ${displayEvent.year}`}</p>` : ""}
           <button class="open-history" data-open-place="${place.id}">${articleLanguage === 'cs' ? 'Otevřít' : 'Open'}</button>
         </div>
@@ -325,6 +325,7 @@ function renderPlaces(animatePhotos = false) {
     if (!animatePhotos) continue;
     const next = card.querySelector(".place-image-wrap");
     const photo = next.querySelector("img");
+    if(!window.archiveCity){if(previous)next.replaceWith(previous);continue;}
     if (previous) next.replaceWith(previous);
     updatePhoto(previous || next, photo.src, photo.alt, true);
   }
@@ -602,6 +603,9 @@ function showArchiveLoading() {
     overlay.innerHTML = '<img src="./city-logo.svg" width="112" height="112" alt=""/><p>sourcing images from analog archive</p><span class="city-loading-progress inline-loading-progress" aria-hidden="true"><span class="archive-progress-fill inline-progress-fill"></span></span>'.replace('./city-logo.svg', archiveLogo);
     document.body.append(overlay);
   }
+overlay.querySelector('.building-loading-drawing')?.remove();
+const loadingPlace=detailPlace();
+if(loadingPlace && !window.archiveCity){const drawing=new Image();drawing.className='building-loading-drawing';drawing.src=`./public/images/projects/${loadingPlace.id}-animated.svg?v=1`;drawing.alt=loadingPlace.name;overlay.prepend(drawing);}
 overlay.classList.add('is-loading');
 const fill = overlay.querySelector('.inline-progress-fill');
 archiveLoadingProgress?.cancel();
