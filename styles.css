@@ -1234,5 +1234,5 @@ body:has(.place-detail:not([hidden])) {
 .aerial-fallback-label { padding:4px 7px; color:#aaa; background:rgba(20,20,20,.8); font:9px/1.5 Arial,sans-serif; pointer-events:none; }
 @media(max-width:800px) { .project-intro-back { margin-bottom:24px; } .project-intro-heading { grid-template-columns:1fr; gap:24px; } .project-intro-heading > img { width:180px; margin:auto; } .project-intro-heading h1 { font-size:20px; } .project-intro-heading p { font-size:13px; } .project-intro-stages { margin-top:44px; } .project-stage-link { gap:16px; padding:24px 0; } .project-stage-year { min-width:48px; font-size:15px; } .project-stage-status { font-size:9px; } }
 .prague-city-mark { display:inline-flex; align-items:center; flex:none; line-height:0; }
-.prague-city-mark img { width:14px; height:14px; display:block; }
-@media(max-width:800px) { .prague-city-mark img { width:12px; height:12px; } }
+.prague-city-mark img { width:24px; height:24px; display:block; }
+@media(max-width:800px) { .prague-city-mark img { width:22px; height:22px; } }
