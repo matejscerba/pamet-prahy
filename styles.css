@@ -1346,3 +1346,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 }
 @media(max-width:800px) { #archive-view .timeline { bottom:max(28px,env(safe-area-inset-bottom)); } }
 #archive-view .timeline-controls #month-back:disabled, #archive-view .timeline-controls #month-forward:disabled { opacity:.25; cursor:default; }
+#archive-view .timeline { background:rgba(20,20,20,.97); border-color:#4b4b4b; box-shadow:0 10px 32px rgba(0,0,0,.4); }
+@media(min-width:801px) { .prague-page .places-panel { padding-top:28px; } .prague-page .places-scroll { mask-image:linear-gradient(to bottom,transparent,#000 14px,#000 calc(100% - 14px),transparent); } }
+.project-capture-range { display:block; margin-top:10px; color:#888; font:10px/1.5 var(--mono); }
+.project-intro-heading .project-intro-years { margin-top:-12px; margin-bottom:28px; color:#888; font:12px/1.6 var(--mono); }

@@ -309,8 +309,18 @@ function reorderPlacesForMap() {
   if (nearestChanged) list.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 
+let placesRenderRequest=0;
 function renderPlaces(animatePhotos = false) {
-  const container = $("#places-list"), visible = placesByMapDistance(filteredPlaces());
+const container = $("#places-list"), visible = placesByMapDistance(filteredPlaces());
+const request=++placesRenderRequest;
+const previousIds=new Set([...container.querySelectorAll('[data-place-card]')].map(card=>card.dataset.placeCard));
+const visibleIds=new Set(visible.map(place=>place.id));
+const departing=[...container.querySelectorAll('[data-place-card]')].filter(card=>!visibleIds.has(card.dataset.placeCard));
+if(animatePhotos && departing.length && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  departing.forEach(card=>{card.inert=true;card.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards',easing:'ease-out'});});
+  window.setTimeout(()=>{if(request===placesRenderRequest)renderPlaces(false);},280);
+  return;
+}
   const previousPhotos = new Map(animatePhotos ? [...container.querySelectorAll("[data-place-card]")]
     .map((card) => [card.dataset.placeCard, card.querySelector(".place-image-wrap")]) : []);
   container.innerHTML = visible.map((place) => {
@@ -333,6 +343,7 @@ function renderPlaces(animatePhotos = false) {
     if (previous) next.replaceWith(previous);
     updatePhoto(previous || next, photo.src, photo.alt, true);
   }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)container.querySelectorAll('[data-place-card]').forEach(card=>{if(!previousIds.has(card.dataset.placeCard))card.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});});
   prepareImages(container);
   container.querySelectorAll("[data-select-place]").forEach((el) => {
     el.addEventListener("click", () => selectPlace(el.dataset.selectPlace, { pan: true }));
@@ -382,8 +393,18 @@ function updateMarkerStyles(animatePhotos = false) {
   const visibleIds=new Set(filteredPlaces().map(place=>place.id));
   for (const place of places) {
     const marker = state.markers.get(place.id); if (!marker) continue;
-    if(!visibleIds.has(place.id)){if(state.map.hasLayer(marker))marker.remove();continue;}
-    if(!state.map.hasLayer(marker))marker.addTo(state.map);
+if(!visibleIds.has(place.id)){
+  if(state.map.hasLayer(marker)){
+    const element=marker.getElement();
+    if(animatePhotos && element && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(!marker.isFadingOut){marker.isFadingOut=true;marker.visibilityFade=element.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards',easing:'ease-out'});marker.visibilityFade.onfinish=()=>{if(marker.isFadingOut){marker.remove();marker.isFadingOut=false;}};}
+    }else{marker.visibilityFade?.cancel();marker.remove();marker.isFadingOut=false;}
+  }
+  continue;
+}
+marker.isFadingOut=false;marker.visibilityFade?.cancel();
+const arriving=!state.map.hasLayer(marker);
+if(arriving)marker.addTo(state.map);
     const displayEvent = eventsForMonth(place, state.month) || latestEventForMonth(place, state.month) || place.history[0], image = displayEvent?.photos[0]?.src;
     marker.setOpacity(1);
     const src = image || "./public/images/places/vltavska/2033/01.png";
@@ -391,6 +412,7 @@ function updateMarkerStyles(animatePhotos = false) {
     const pin = marker.getElement()?.querySelector(".map-pin");
     pin?.classList.remove("is-active");
     if (pin) updatePhoto(pin, src, "", animatePhotos);
+    if(arriving && animatePhotos && !matchMedia('(prefers-reduced-motion: reduce)').matches)marker.getElement()?.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
   }
 }
 function selectPlace(placeId, options = {}) {
@@ -911,6 +933,10 @@ document.addEventListener('prague-intro-revealing',animateArchiveEntrance);
 document.addEventListener('prague-intro-finished',animateArchiveEntrance);
 window.addEventListener('pageshow',()=>animateArchiveEntrance());
 let projectsSearchQuery = '';
+function projectCaptureRange(place) {
+  const years=place.history.filter(event=>event.photos?.length).map(event=>String(event.year)).sort();
+  return years.length ? (years[0]===years.at(-1)?years[0]:`${years[0]}–${years.at(-1)}`) : '';
+}
 function renderProjectIntroduction() {
   const root=$('#projects-view'), place=places.find(p=>p.id===decodeURIComponent(location.hash.slice(9)));
   if(!root || !place)return;
@@ -921,7 +947,7 @@ function renderProjectIntroduction() {
   const context=paragraphs[2] || (en?'We return to the same viewpoints to follow change over time.':'Vracíme se ke stejným pohledům a sledujeme proměnu v čase.');
   root.classList.add('project-introduction');root.classList.remove('project-content-ready');root.lang=articleLanguage;
   const stages=en?['Baseline documentation','Following the transformation','Architecture and public life']:['Výchozí dokumentace','Sledování proměny','Architektura a veřejný život'];
-  root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=2" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">${archiveEscape(place.subtitle)}</p><h1>${archiveEscape(place.name)}</h1><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
+  root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=2" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">${archiveEscape(place.subtitle)}</p><h1>${archiveEscape(place.name)}</h1><p class="project-intro-years">${projectCaptureRange(place)}</p><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
   root.querySelector('.project-intro-back').addEventListener('click',()=>{history.replaceState(null,'','#projects');renderPragueProjects();});
   root.querySelectorAll('[data-project-year]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.projectYear;openDetail(place.id,{direct:true});}));
 const drawing=root.querySelector('.project-intro-heading > img');
@@ -978,7 +1004,8 @@ function renderPragueProjects() {
       const image=document.createElement('img');image.src=`./public/images/projects/${place.id}.svg?v=3`;image.alt=`${place.name} — ${english?'line drawing':'linková kresba'}`;image.width=240;image.height=240;image.loading='lazy';imageWrap.append(image);
       const side=document.createElement('div');side.className='place-card-side';
       const name=document.createElement('div');name.className='place-card-title';name.textContent=place.name;
-      const open=document.createElement('span');open.className='open-history';open.textContent=english?'Open':'Otevřít';side.append(name,open);
+      const range=document.createElement('span');range.className='project-capture-range';range.textContent=projectCaptureRange(place);
+      const open=document.createElement('span');open.className='open-history';open.textContent=english?'Open':'Otevřít';side.append(name,range,open);
       link.append(imageWrap,side);card.append(link);list.append(card);
       link.addEventListener('click',event=>{
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
