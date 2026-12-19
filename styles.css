@@ -1406,3 +1406,12 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .building-year-note > p { display:none; }
   .building-year-note .building-read-more { grid-column:2; grid-row:1 / span 2; margin:0; padding:8px 0; font-size:9px; white-space:nowrap; }
 }
+
+/* Date navigation sits directly beneath the main header. */
+#archive-view .timeline { position:relative; inset:auto; transform:none; order:-2; align-self:center; margin:12px auto 0; z-index:20; }
+.detail-view-navigation { order:-1; }
+.app-shell:has(.place-detail:not([hidden])) { padding-bottom:12px; }
+@media(max-width:800px) {
+  #archive-view .timeline { margin-top:10px; }
+  .app-shell:has(.place-detail:not([hidden])) { padding-bottom:12px; }
+}
