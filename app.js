@@ -212,7 +212,7 @@ function renderMonthTrack(animate = false) {
     const planned = (detailPlace() ? [detailPlace()] : places).some(place => eventsForMonth(place, month)?.kind === "planned");
     return `<button class="month-tick ${planned ? "is-planned" : ""} ${record ? "has-entry" : ""} ${year ? "year-tick" : ""}" data-month="${month}" aria-label="${label}" aria-pressed="${month === state.month}" ${record ? `title="${label}${planned ? " · Planned documentation" : ""}"` : `disabled aria-disabled="true" title="V tomto datu nejsou fotografie"`}><span class="tick-mark"></span></button>`;
   }).join("");
-  track.querySelectorAll("[data-month]:not(:disabled)").forEach((button) => button.addEventListener("click", () => setMonth(button.dataset.month)));
+  track.querySelectorAll("[data-month]:not(:disabled)").forEach((button) => button.addEventListener("click", () => { if (Date.now() >= timelineIgnoreClickUntil) setMonth(button.dataset.month); }));
   const activeTick = track.querySelector(`[data-month="${state.month}"]`);
   // Continue the ruler beyond its dates so a centered endpoint still has ticks on both sides.
   const tickWidth = track.firstElementChild.offsetWidth;
@@ -233,6 +233,50 @@ function renderMonthTrack(animate = false) {
     scrollTimelineTo(viewport, target, animate);
   }
 }
+
+// A horizontal finger drag moves the ruler; release selects the nearest record.
+let timelineIgnoreClickUntil = 0;
+function setupTimelineSwipe() {
+  const viewport = $('#month-viewport');
+  let drag = null;
+  viewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || !['touch','pen'].includes(event.pointerType)) return;
+    if (monthScrollFrame !== null) { cancelAnimationFrame(monthScrollFrame); monthScrollFrame = null; }
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,scroll:viewport.scrollLeft,moving:false};
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moving) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      drag.moving = true;
+      viewport.setPointerCapture(event.pointerId);
+    }
+    if (event.cancelable) event.preventDefault();
+    viewport.scrollLeft = drag.scroll - dx;
+  });
+  const finish = event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const moved = drag.moving;
+    drag = null;
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    if (!moved) return;
+    timelineIgnoreClickUntil = Date.now() + 400;
+    if (event.type === 'pointercancel') { renderMonthTrack(true); return; }
+    const bounds = viewport.getBoundingClientRect(), center = bounds.left + bounds.width / 2;
+    const ticks = [...viewport.querySelectorAll('[data-month]:not(:disabled)')];
+    const nearest = ticks.reduce((best,tick) => {
+      const box = tick.getBoundingClientRect(), distance = Math.abs(box.left + box.width / 2 - center);
+      return !best || distance < best.distance ? {month:tick.dataset.month,distance} : best;
+    },null);
+    if (nearest && nearest.month !== state.month) setMonth(nearest.month);
+    else renderMonthTrack(true);
+  };
+  viewport.addEventListener('pointerup', finish);
+  viewport.addEventListener('pointercancel', finish);
+}
+setupTimelineSwipe();
 
 function filteredPlaces() {
   const query = normalizeText(state.query);

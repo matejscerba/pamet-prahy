@@ -20,3 +20,7 @@ html.prague-intro-pending .topbar, html.prague-intro-pending .app-shell, html.pr
 
 .prague-intro-logo-date { position:absolute; top:calc(50% - 85px); left:0; right:0; margin:0; text-align:center; font:10px/1.5 var(--mono,monospace); letter-spacing:.12em; color:#999; opacity:0; }
 
+/* Keep mobile data detectors from recolouring the intro's year range. */
+.prague-intro-date, .prague-intro-logo-date { -webkit-text-fill-color:#999; }
+.prague-intro-date a, .prague-intro-logo-date a,
+.prague-intro a[x-apple-data-detectors] { color:inherit !important; -webkit-text-fill-color:inherit !important; text-decoration:none !important; font:inherit !important; }
