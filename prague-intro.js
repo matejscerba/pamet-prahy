@@ -5,7 +5,7 @@
   const skyline=intro.querySelector('.prague-intro-skyline'), logo=intro.querySelector('.prague-intro-logo'), date=intro.querySelector('.prague-intro-date'), headline=intro.querySelector('.prague-intro-headline');
   const logoDate=intro.querySelector('.prague-intro-logo-date');
   const loading=intro.querySelector('.prague-intro-loading');
-  const parts=[document.querySelector('.topbar'),document.querySelector('#archive-view'),document.querySelector('#news-view'),document.querySelector('#about-view'),document.querySelector('#projects-view')].filter(Boolean);
+  const parts=[document.querySelector('.topbar'),document.querySelector('#archive-view'),document.querySelector('#news-view'),document.querySelector('#about-view'),document.querySelector('#projects-view'),document.querySelector('#analog-view')].filter(Boolean);
   const animations=new Set();let playing=true;
   const oldOverflow=document.body.style.overflow;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

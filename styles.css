@@ -1110,3 +1110,46 @@ body:has(.place-detail:not([hidden])) {
 .projects-cards .project-card:focus-visible { outline:1px solid #bbb; outline-offset:-2px; }
 .projects-empty { color:#aaa; font:13px/1.8 Arial,sans-serif; }
 @media (max-width:650px) { .projects-cards { grid-template-columns:1fr; gap:14px; } .projects-cards .place-card { height:210px; } .projects-cards .place-card-main { gap:16px; padding:16px; } .projects-cards .place-card-title { font-size:10px; } }
+
+/* Physical archive and analog process. */
+.analog-page { flex:1; min-height:0; overflow-y:auto; padding:56px clamp(24px,8vw,120px) 96px; background:#e9e9e7; color:#353535; }
+.analog-page[hidden] { display:none !important; }
+.analog-copy { max-width:860px; margin:0 auto; }
+.analog-hero { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.analog-copy h1 { margin:56px 0 36px; font:400 20px/1.6 var(--mono); }
+.analog-copy > p { max-width:680px; margin:0 0 28px; font:14px/1.9 Arial,sans-serif; color:#555; }
+.analog-laboratory { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:52px 0; }
+.analog-laboratory figure { margin:0; min-width:0; }
+.analog-laboratory img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+.analog-laboratory figcaption { margin-top:12px; font:10px/1.5 Arial,sans-serif; color:#777; }
+.analog-copy a { color:inherit; text-underline-offset:3px; }
+.analog-copy .analog-sources { margin-top:40px; font-size:11px; color:#777; }
+.analog-page:not([hidden]) .analog-copy { animation:news-arrive .7s cubic-bezier(.16,1,.3,1) both; }
+@media (max-width:800px) {
+  .prague-page .city-view-switch { gap:16px; }
+  .prague-page .city-view-switch button { min-height:44px; font-size:11px; }
+  .analog-page { padding:30px 24px 64px; }
+  .analog-copy h1 { font-size:18px; margin:36px 0 28px; }
+  .analog-copy > p { font-size:13px; }
+  .analog-laboratory { gap:16px; margin:36px 0; }
+}
+@media (max-width:360px) { .prague-page .city-view-switch { gap:11px; } .prague-page .city-view-switch button { font-size:10px; } }
+@media (prefers-reduced-motion:reduce) { .analog-page:not([hidden]) .analog-copy { animation:none; } }
+
+/* Project identity above navigation, Kamera at the left. */
+.prague-page .topbar { height:92px; min-height:92px; flex-basis:92px; }
+.prague-page .prague-menu-brand { display:block; position:absolute; left:50%; top:17px; transform:translateX(-50%); line-height:0; }
+.prague-menu-brand img { width:112px; height:auto; }
+.prague-page .city-view-switch { top:auto; bottom:3px; transform:translateX(-50%); }
+.prague-page .city-identity .kamera-home { display:flex; align-items:center; min-height:44px; }
+.prague-page .city-identity .kamera-home img { width:92px; height:auto; }
+.archive-entering .prague-page .city-loading { top:92px; }
+.prague-page .news-article-dialog { top:92px; height:calc(100dvh - 92px); }
+@media (max-width:800px) {
+  .prague-page .topbar { height:104px; min-height:104px; flex-basis:104px; padding-top:10px; }
+  .prague-page .prague-menu-brand { top:24px; }
+  .prague-page .prague-menu-brand img { width:98px; }
+  .prague-page .city-identity .kamera-home img { width:65px; }
+  .archive-entering .prague-page .city-loading { top:104px; }
+  .prague-page .news-article-dialog { top:104px; height:calc(100dvh - 104px); }
+}

@@ -540,6 +540,7 @@ if (direct) {
   $('#news-view').hidden = true;
   if ($('#projects-view')) $('#projects-view').hidden = true;
   if ($('#about-view')) $('#about-view').hidden = true;
+  if ($('#analog-view')) $('#analog-view').hidden = true;
   $('#archive-view').hidden = false;
   document.querySelectorAll('[data-city-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cityView==='archive')));
 }
@@ -795,7 +796,7 @@ function renderPragueProjects() {
   root.lang=english?'en':'cs';
   root.replaceChildren();
   const content=document.createElement('div');content.className='projects-content';
-  const heading=document.createElement('h1');heading.textContent='Projects';content.append(heading);
+  const heading=document.createElement('h1');heading.textContent=english?'Projects':'Projekty';content.append(heading);
   const form=document.createElement('form');form.className='projects-search';form.setAttribute('role','search');
   const label=document.createElement('label');label.className='visually-hidden';label.htmlFor='projects-search-input';label.textContent=english?'Search projects':'Hledat projekt';
   const symbol=document.createElement('span');symbol.className='projects-search-icon';symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
@@ -870,6 +871,42 @@ team.append(people);
 
   article.append(team);root.append(article);prepareImages(root);
 }
+function renderAnalogArchive() {
+  const root=$('#analog-view'); if(!root)return;
+  const english=articleLanguage==='en';
+  root.lang=english?'en':'cs';
+  const paragraphs=english?[
+    'A photograph begins with light touching a physical material. Film carries a light-sensitive emulsion in which exposure leaves a latent image. After development, the negative becomes a tangible record of a particular place and moment.',
+    'For conventional black-and-white film, the film is loaded into a light-tight tank in complete darkness. Developer reveals the image; a stop bath ends development, and fixer removes the remaining light-sensitive silver salts. Washing and careful drying complete the process. Colour negative film uses its own chemistry and forms an image in dyes.',
+    'The negative can be used to make a photographic print or a digital scan. In a darkroom, light passes through the negative onto photographic paper, which is then developed and fixed. The red-lit photographs below show work with photographic paper; ordinary panchromatic film must be handled in complete darkness before it is safely enclosed.',
+    'For Paměť Prahy, the physical original is the foundation of the archive. A scan makes the image accessible today; the negative remains alongside its date, location and context. Suitable archival enclosures and stable, cool, dry storage help protect this material memory for the people who will look back at Prague in 2100.'
+  ]:[
+    'Fotografie začíná světlem, které se dotkne fyzického materiálu. Film nese světlocitlivou emulzi, v níž expozice zanechá skrytý obraz. Po vyvolání se negativ stává hmotným záznamem konkrétního místa a okamžiku.',
+    'U klasického černobílého filmu se materiál v úplné tmě zakládá do světlotěsné vývojnice. Vývojka zviditelní obraz, přerušovací lázeň zastaví vyvolávání a ustalovač odstraní zbývající světlocitlivé soli stříbra. Následuje praní a šetrné sušení. Barevný negativ má vlastní chemický proces a obraz v něm tvoří barviva.',
+    'Z negativu může vzniknout fotografická zvětšenina i digitální sken. V temné komoře prochází světlo negativem na fotografický papír, který se následně vyvolá a ustálí. Snímky pod červeným světlem níže ukazují práci s fotografickým papírem; běžný panchromatický film vyžaduje před uzavřením do vývojnice úplnou tmu.',
+    'Pro Paměť Prahy je fyzický originál základem archivu. Sken zpřístupňuje obraz dnes, negativ zůstává uchovaný spolu s datem, místem a souvislostmi jeho vzniku. Vhodné archivní obaly a stabilní, chladné a suché prostředí pomáhají chránit tuto hmotnou paměť pro lidi, kteří se budou k Praze vracet v roce 2100.'
+  ];
+  root.replaceChildren();
+  const article=document.createElement('article');article.className='analog-copy';
+  const hero=document.createElement('img');hero.className='analog-hero';hero.src='./public/images/mission/analog-archive.png';hero.alt=english?'Gloved hands organising a photographic archive':'Ruce v rukavicích při ukládání fotografického archivu';hero.width=2008;hero.height=1506;hero.decoding='async';article.append(hero);
+  const heading=document.createElement('h1');heading.textContent=english?'Archive':'Archiv';article.append(heading);
+  const addParagraph=text=>{const p=document.createElement('p');p.textContent=text;article.append(p);};
+  paragraphs.slice(0,3).forEach(addParagraph);
+  const gallery=document.createElement('div');gallery.className='analog-laboratory';
+  const photos=[
+    {file:'darkroom-trays.jpg',alt:english?'A photographic print in a darkroom tray':'Fotografická zvětšenina v misce v temné komoře',name:'Tima Miroshnichenko',url:'https://www.pexels.com/photo/a-person-developing-a-film-photo-7205367/'},
+    {file:'darkroom-equipment.jpg',alt:english?'Photographic paper easel under red darkroom lighting':'Rám pro fotografický papír pod červeným světlem temné komory',name:'Annushka Ahuja',url:'https://www.pexels.com/photo/machine-for-developing-pictures-in-a-darkroom-8113998/'}
+  ];
+  for(const photo of photos){
+    const figure=document.createElement('figure');const image=document.createElement('img');image.src=`./public/images/analog/${photo.file}`;image.alt=photo.alt;image.loading='lazy';image.decoding='async';image.width=1200;image.height=photo.file==='darkroom-trays.jpg'?800:1800;
+    const caption=document.createElement('figcaption');const link=document.createElement('a');link.href=photo.url;link.target='_blank';link.rel='noreferrer';link.textContent=photo.name+' / Pexels';caption.append(link);figure.append(image,caption);gallery.append(figure);
+  }
+  article.append(gallery);addParagraph(paragraphs[3]);
+  const sources=document.createElement('p');sources.className='analog-sources';sources.append(english?'Further reading: ':'Více o technologii: ');
+  const source=document.createElement('a');source.href='https://www.ilfordphoto.com/beginners-guide-processing-film/';source.target='_blank';source.rel='noreferrer';source.textContent='ILFORD Photo';sources.append(source);article.append(sources);
+  root.append(article);prepareImages(root);
+}
+
 let cityPageLoadingAnimation = null;
 let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true) {
@@ -878,13 +915,14 @@ async function setCitySection(section, updateUrl = true) {
   const news = section === 'news';
   const about = section === 'about' && Boolean($('#about-view'));
   const projects = section === 'projects' && Boolean($('#projects-view'));
-  const archive = !news && !about && !projects;
+  const analog = section === 'analog' && Boolean($('#analog-view'));
+  const archive = !news && !about && !projects && !analog;
   if (!archive) {
     cityPageLoadingAnimation?.cancel(); cityPageLoadingAnimation = null;
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;
-  } else if (['#news-view','#about-view','#projects-view'].some(selector=>$(selector) && !$(selector).hidden)) {
+  } else if (['#news-view','#about-view','#projects-view','#analog-view'].some(selector=>$(selector) && !$(selector).hidden)) {
     document.documentElement.classList.add('city-entering', 'archive-entering');
     cityPageLoadingAnimation?.cancel();
     cityPageLoadingAnimation = startInlinePhotoLoading($('.city-loading'), 1000);
@@ -905,7 +943,8 @@ async function setCitySection(section, updateUrl = true) {
   $('#news-view').hidden = !news;
   if ($('#about-view')) $('#about-view').hidden = !about;
   if ($('#projects-view')) $('#projects-view').hidden = !projects;
-  document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : projects ? 'projects' : about ? 'about' : 'archive'))));
+  if ($('#analog-view')) $('#analog-view').hidden = !analog;
+  document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : projects ? 'projects' : about ? 'about' : analog ? 'analog' : 'archive'))));
   if (news) {
     renderCityNews();
     prepareJournalEntrance();
@@ -915,6 +954,8 @@ async function setCitySection(section, updateUrl = true) {
     journal.classList.add('is-entering');
   } else if (projects) {
     renderPragueProjects();
+  } else if (analog) {
+    renderAnalogArchive();
   } else if (about) {
     renderPragueAbout();
   } else {
@@ -922,7 +963,7 @@ async function setCitySection(section, updateUrl = true) {
     if (!state.detailPlaceId) { renderPlaces(true); updateMarkerStyles(true); }
     animateArchiveEntrance();
   }
-  if (updateUrl) history.replaceState(null, '', news ? '#journal' : projects ? '#projects' : about ? '#about' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
+  if (updateUrl) history.replaceState(null, '', news ? '#journal' : projects ? '#projects' : about ? '#about' : analog ? '#archiv' : state.detailPlaceId ? `#place/${state.detailPlaceId}` : '#archive');
 }
 document.querySelectorAll('[data-city-view]').forEach(button => button.addEventListener('click', () => {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
@@ -930,7 +971,7 @@ document.querySelectorAll('[data-city-view]').forEach(button => button.addEventL
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);
 $('#news-article-dialog').addEventListener('click',event=>{ if(event.target !== event.currentTarget)return; const box=event.currentTarget.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.currentTarget.close(); });
-function citySectionFromHash() { if (location.hash === '#projects' && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
+function citySectionFromHash() { if (location.hash === '#archiv' && $('#analog-view')) return 'analog'; if (location.hash === '#projects' && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
 window.addEventListener('hashchange',()=>setCitySection(citySectionFromHash(),false));
 if (citySectionFromHash() !== 'archive') setCitySection(citySectionFromHash(),false);
 
@@ -989,9 +1030,12 @@ function applyArticleLanguage() {
   $('#news-view').lang = articleLanguage;
   renderPragueAbout();
   renderPragueProjects();
+  renderAnalogArchive();
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = 'JOURNAL';
-  document.querySelector('[data-city-view="archive"]').textContent = 'MAP';
+  document.querySelector('[data-city-view="archive"]').textContent = articleLanguage==='cs'?'MAPA':'MAP';
+  const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'MISSION',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'MISE',analog:'ARCHIV'};
+  for(const [view,label] of Object.entries(pragueLabels)){const button=document.querySelector(`[data-city-view="${view}"]`);if(button)button.textContent=label;}
   $('.nav-search-toggle').textContent = articleUI('search');
   $('#place-search').placeholder = articleUI('placeholder');
   document.querySelector('label[for="place-search"]').textContent = articleUI('placeholder');

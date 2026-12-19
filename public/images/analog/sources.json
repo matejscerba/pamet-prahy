@@ -1,0 +1,21 @@
+{
+  "photos": [
+    {
+      "file": "darkroom-trays.jpg",
+      "photographer": "Tima Miroshnichenko",
+      "url": "https://www.pexels.com/photo/a-person-developing-a-film-photo-7205367/"
+    },
+    {
+      "file": "darkroom-equipment.jpg",
+      "photographer": "Annushka Ahuja",
+      "url": "https://www.pexels.com/photo/machine-for-developing-pictures-in-a-darkroom-8113998/"
+    }
+  ],
+  "license": "https://www.pexels.com/license/",
+  "note": "Illustrative photographs of paper darkroom work, not the Paměť Prahy laboratory.",
+  "technical_sources": [
+    "https://www.ilfordphoto.com/beginners-guide-processing-film/",
+    "https://www.valokuvataiteenmuseo.fi/en/darkroom-glossary"
+  ],
+  "archive_photo": "User-provided photograph at public/images/mission/analog-archive.png"
+}
