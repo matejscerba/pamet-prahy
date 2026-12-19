@@ -742,6 +742,32 @@ header.addEventListener("keydown", (event) => {
 
 // A city journal sits alongside the photographic map archive.
 const cityNewsArticles = window.journalArticles.filter(article => window.archiveCity ? !article.pragueOnly : !article.otherCitiesOnly);
+let journalEntranceObserver;
+function prepareJournalEntrance() {
+  const journal = $('#news-view');
+  journalEntranceObserver?.disconnect();
+  const cards = [...journal.querySelectorAll('.news-card')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(card => {
+    card.classList.toggle('journal-reveal-pending', !reduced);
+    card.classList.remove('journal-reveal-visible');
+    card.style.transitionDelay = '0ms';
+  });
+  const intro = document.querySelector('#prague-intro');
+  if (reduced || !cards.length || document.documentElement.classList.contains('prague-intro-pending') || (intro && !intro.hidden)) return;
+  journalEntranceObserver = new IntersectionObserver(entries => {
+    let stagger = 0;
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.transitionDelay = `${stagger++ * 110}ms`;
+      entry.target.classList.add('journal-reveal-visible');
+      journalEntranceObserver.unobserve(entry.target);
+    });
+  }, { root: journal, threshold: .08 });
+  cards.forEach(card => journalEntranceObserver.observe(card));
+}
+document.addEventListener('prague-intro-finished', prepareJournalEntrance);
+window.addEventListener('pageshow', event => { if (event.persisted) prepareJournalEntrance(); });
 function renderCityNews() {
   const root = $('#news-view');
   if (root.children.length) return;
@@ -754,6 +780,7 @@ function renderCityNews() {
   root.innerHTML = `<div class="news-grid">${cityNewsArticles.map(localizedNewsArticle).map((article,index) => `<article class="news-card ${index === 0 ? 'news-card-featured' : ''}"><button class="news-story" type="button" data-news-article="${index}" aria-label="${articleUI('read')}: ${archiveEscape(article.title)}"><div class="news-image"><img src="${archiveEscape(article.image)}" alt="${archiveEscape(article.alt)}" loading="lazy" /></div><div class="news-card-copy"><p class="news-eyebrow">${article.category}</p><h2>${article.title}</h2><p class="news-summary">${article.summary}</p><span class="news-read-more">${articleUI('read')} <span aria-hidden="true">→</span></span></div></button></article>`).join('')}</div>`;
   prepareImages(root);
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
+  prepareJournalEntrance();
 }
 let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true) {
@@ -783,6 +810,7 @@ async function setCitySection(section, updateUrl = true) {
   document.querySelectorAll('[data-city-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cityView === (news ? 'news' : 'archive'))));
   if (news) {
     renderCityNews();
+    prepareJournalEntrance();
     const journal = $('#news-view');
     journal.classList.remove('is-entering');
     void journal.offsetWidth;

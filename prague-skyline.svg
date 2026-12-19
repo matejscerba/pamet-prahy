@@ -1,8 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="180" viewBox="0 0 600 180" fill="none">
-<g stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M15 139h25v-20h19v-12h14v12h17V89h12V65l6-14 6 14v24h12v30h10V69h10V48l6-29 6 29v21h9v50h12V80h13v-9h13v9h12v39h17v-13h34v13h19v20h28"/>
-<path d="M54 139V97h12m37 22h23m20 0h21M144 69h25m-21-19h16m-12-31V8m43 111V92h15v27M31 146h244M109 65v-6m-4 38h7m37-15h7m-7 12h7"/>
-<path d="M253 139h27V99h11V84l8-21 8 21v15h11v40h27v-19h21v-12h16v12h22v19h20V92h12V69l9-29 9 29v23h16v47h17V92h13V69l9-29 9 29v23h12v47h25v-23h25v23h17"/>
-<path d="M285 99h29m-19-15h9m127 8h43m-33-23h12m42 23h26m-19-23h12M445 40V26m63 14V26M294 119v-10h8v10m144 20v-24h13v24m40 0v-24h13v24"/>
-<path d="M130 160h340m-321-11h297m-294 0c0-15 24-15 24 0m18 0c0-15 24-15 24 0m18 0c0-15 24-15 24 0m18 0c0-15 24-15 24 0m18 0c0-15 24-15 24 0m18 0c0-15 24-15 24 0m18 0c0-15 24-15 24 0M125 169h112m25 0h101m28 0h87"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" fill="none">
+<title>Praha v proměně</title><desc>Ornamentální kresba pražských památek. Vltavská filharmonie postupně vyrůstá vedle historického města.</desc>
+<style>
+.ink{stroke:#111;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fine{stroke-width:.9}.detail{stroke-width:1.15}.dots{stroke-dasharray:1 5;stroke-linecap:round}.new-hall{animation:build 2.4s .15s both;clip-path:inset(100% 0 0 0)}.scaffold{animation:crane-away 2.65s both}.crane-arm{transform-origin:975px 171px;animation:crane-turn 2.4s ease-in-out both}.boat{animation:sail 5.8s ease-in-out both}.bird{animation:bird-flight 6s ease-in-out both}.leaves{transform-origin:75px 310px;animation:breeze 6s ease-in-out both}@keyframes build{0%,12%{clip-path:inset(100% 0 0 0)}100%{clip-path:inset(0 0 0 0)}}@keyframes crane-away{0%,75%{opacity:1}100%{opacity:0}}@keyframes crane-turn{0%{transform:rotate(-4deg)}55%{transform:rotate(3deg)}100%{transform:rotate(0)}}@keyframes sail{from{transform:translateX(-22px)}to{transform:translateX(26px)}}@keyframes bird-flight{from{transform:translate(-8px,5px)}to{transform:translate(18px,-3px)}}@keyframes breeze{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}@media(prefers-reduced-motion:reduce){.new-hall{animation:none;clip-path:none}.scaffold{display:none}.boat,.bird,.leaves{animation:none}}
+</style>
+<defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#111" stroke-width=".45" opacity=".55"/></pattern>
+<g id="leaf" class="fine"><path d="M0 0C-17-16-15-29 0-35 15-24 13-9 0 0ZM0 0v-29m0 8-7-6m7 13 7-7"/></g>
+<g id="flower" class="detail"><circle r="3"/><path d="M0-4C-8-17 8-17 0-4Zm4 3c15-5 15 11 2 6Zm-4 5c8 13-8 13 0 0Zm-5-3c-15 5-15-11-2-6Z"/></g>
+<g id="window" class="fine"><path d="M0 9V2Q3-3 6 2v7ZM3 0v9m-3-4h6"/></g>
+</defs>
+<g class="ink">
+<!-- A botanical frame and the hills beneath the castle. -->
+<g class="leaves"><path d="M78 337C35 289 44 227 24 174m55 162c-2-45 19-88 8-120M63 295c-30-13-40-33-36-54m40 64c19-20 23-39 17-62"/><use href="#leaf" transform="translate(40 232) rotate(-35)"/><use href="#leaf" transform="translate(58 275) rotate(-55)"/><use href="#leaf" transform="translate(66 300) rotate(45)"/><use href="#leaf" transform="translate(82 252) rotate(30)"/><use href="#flower" x="24" y="170"/><use href="#flower" x="88" y="213"/></g>
+<path class="fine" d="M92 271c58-46 93-33 139-52 37-15 58-10 87 5M99 282c81-35 116-17 174-40"/>
+<!-- Prague Castle and St Vitus. -->
+<g aria-label="Pražský hrad a katedrála svatého Víta">
+<path d="M115 239v-59h36v-14h26v14h31v-29h16v-28l8-21 8 21v28h12v-52h11V73l8-37 8 37v26h11v52h14v-25l8-22 8 22v25h14v88Z"/>
+<path d="m121 180 13-13 13 13m64-29 20-12 20 12m0-52h40m-29-26h19m-9-37V21m-5 8h10m28 122 22-12 22 12M115 225h217M151 180v45m57-45v45m46-74v74m36-74v74"/>
+<path class="fine" d="M264 110h14v26h-14zm0 38h14v22h-14zm-42 17h17v24h-17zm83 0h17v24h-17zM261 99l10-17 10 17m-23 84h27l-14-12Zm-9 7h18v35h-18Z"/>
+<circle cx="271" cy="148" r="10"/><path class="fine" d="m271 138 0 20m-10-10h20m-17-7 14 14m-14 0 14-14"/>
+<path fill="url(#hatch)" class="fine" d="m124 177 10-10 10 10m118-78 9-17 9 17"/>
+</g>
+<!-- St Nicholas, its dome and lantern. -->
+<g aria-label="Chrám svatého Mikuláše">
+<path d="M354 253v-67h9v-13q0-30 30-38 30 8 30 38v13h9v67M363 173h60m-54 13h49m-36-52v-18h22v18m-18-18v-13l7-9 7 9v13m-7-22V81m-6 7h12M347 253v-85h-12v-26l9-22 9 22v26h-6"/>
+<path class="fine" d="M370 173q1-27 23-38m0 0q22 11 23 38m-23-38v38m-25 34h48m-46 22h45m-31 24v-29q9-14 18 0v29M338 145h12v17h-12z"/>
+</g>
+<!-- The National Theatre, with its ornamental roof. -->
+<g aria-label="Národní divadlo">
+<path d="M446 259v-55h9v-13h12v-9h45v9h12v13h9v55Zm6-55h75m-81 45h87m-70-58 3-9h48l4 9m-39-9v-11m21 11v-11m-23 0 4-6 4 6m12 0 4-6 4 6"/>
+<path class="fine" d="M459 216h61m-61 25h61m-58-25v25m12-25v25m12-25v25m12-25v25m12-25v25m-46 8v10m16-10v10m16-10v10m16-10v10M469 198h39"/>
+</g>
+<!-- National Museum. -->
+<g aria-label="Národní muzeum">
+<path d="M553 255v-56h17v-13h17v-17q0-22 18-27 18 5 18 27v17h17v13h17v56Zm2-56h100m-87 42h74m-39-99v-18m-6 7h12m-27 55h46m-36-17h27m-20 0v-21m14 21v-21m-9 107v-30h13v30"/>
+<path class="fine" d="M565 210v31m12-31v31m12-31v31m31-31v31m12-31v31m12-31v31m-76-42v-11m73 11v-11m-52 13 16-10 17 10"/>
+</g>
+<!-- Týn Church and the astronomical clock tower. -->
+<g aria-label="Týnský chrám a Staroměstská radnice">
+<path d="M682 249v-93h9v-26l8-27 8 27v26h10v93m40 0v-93h-9v-26l-8-27-8 27v26h-10v93m-5-50 13-33 12 33m-49-43h22m10 0h22m-44-53V89m41 14V89m-46 9h10m31 0h10M770 251V146h10v-21l10-18 10 18v21h9v105Zm-2-105 22-12 21 12"/>
+<circle cx="790" cy="190" r="12"/><circle cx="790" cy="219" r="9"/><path class="fine" d="m790 190 0-8m0 8 7 4m-10 25h7m-6-67v17h8v-17zm-90 13v13m41-13v13m-20 23v39m-9-19h18"/>
+</g>
+<!-- Powder Tower and Žižkov's modern vertical. -->
+<g aria-label="Prašná brána a Žižkovská věž">
+<path d="M825 254v-66h-4v-13h8v-37l18-25 18 25v37h8v13h-4v66m-44-66h44m-35-13v-32h25v32m-31 79v-23q19-22 34 0v23M986 249V73h9v176m-9-158h-16V76h16m9 52h18v-17h-18m-9 55h-16v-18h16m3-75V34m-2 0h4"/>
+<path class="fine" d="m829 138 18-14 18 14m-27 8v22m9-22v22m9-22v22m-21 35h23m-23 8h23m-18-94V96m-5 6h10M973 80v8m5-8v8m22 27v10m5-10v10m-32 26v12m5-12v12"/>
+</g>
+<!-- Dancing House. -->
+<g aria-label="Tančící dům">
+<path d="M894 267q-12-34 0-72l25-6q-8 30-1 48l-4 30m7 0 5-76 25 6 7 70m-32-76q5-19 20-10l5 16m-28 25 33-4m-35 22 37-4m-37 22 39-4"/>
+<path class="fine" d="m900 198-4 61m9-64-3 66m9-66-2 64m23-64-2 69m10-67 1 66m7-62 4 62"/>
+</g>
+<!-- Charles Bridge, statues and arches. -->
+<g aria-label="Karlův most">
+<path d="M161 314h551m-543-13h535m-535-9h535m-541 22v-22m546 22v-22M173 314v20m526-20v20"/>
+<path d="M185 314q0-27 29-27t29 27m18 0q0-27 29-27t29 27m18 0q0-27 29-27t29 27m18 0q0-27 29-27t29 27m18 0q0-27 29-27t29 27m18 0q0-27 29-27t29 27m18 0q0-27 29-27t29 27"/>
+<path class="fine" d="M190 292v-16m-7 0h14m-7-2v-13m-4 8 4-8 4 8m-7-13h6m-3-4v-5m73 46v-16m-7 0h14m-7-2v-17m-5 11 5-11 5 11m-8-16h6m73 41v-16m-7 0h14m-7-2v-18m-4 11 4-11 4 11m-7-16h6m73 41v-16m-7 0h14m-7-2v-17m-4 10 4-10 4 10m-7-15h6m73 41v-16m-7 0h14m-7-2v-17m-4 10 4-10 4 10m-7-15h6m73 41v-16m-7 0h14m-7-2v-18m-4 11 4-11 4 11m-7-16h6"/>
+</g>
+<!-- Vltava Philharmonic: foundations, glazed halls and ascending terraces. -->
+<g transform="translate(0 70)" class="new-hall" aria-label="Vltavská filharmonie ve výstavbě">
+<path d="M767 331h299m-288-9h277m-270-9h264m-252-10h237m-227-10h208M788 293v-32l72-27 47 13 63-41 70 61v36M788 261l72 21 47-35m-47 35 73 17 107-32m-180 15v31m47-66v50m26 2v14m107-46v46"/>
+<path d="m791 256 69-24 47 10 63-42 76 63m-250-1 64 18 47-32m6 0 57-36 58 51m-158 22 64 14 97-30m-164 18 68 16 104-31"/>
+<path class="fine" d="m799 267v39m10-36v37m10-34v36m10-33v35m10-31v32m10-29v31m24-26v30m11-27v27m12-24v24m12-21v21m12-19v19m22-13v22m11-25v25m11-28v28m11-31v31m11-34v34m11-37v37m11-41v41m11-44v44m11-47v47"/>
+</g>
+<g transform="translate(0 70)" class="scaffold fine"><path d="M974 304V163h5v141m-5-125 5 14-5 14 5 14-5 14 5 14-5 14 5 14-5 14m-10 13h25"/><g class="crane-arm"><path d="M940 171h94m-91-6h90m-59-2 5-18 26 20m-50 0 23-20m48 26v42m-4 0q4 8 8 0"/></g></g>
+<!-- River ornaments, a little boat, birds, sun and botanical details. -->
+<path class="fine" d="M107 343q80-12 162 0t165 0 165 0m18 0q65-12 125 0m-603 12q84-10 157 0t144 0 144 0m-421 12q67-8 133 0t133 0 133 0m45-14 95 0"/>
+<g class="boat"><path d="M443 365h49l-8 8h-32Zm13-1v-10h22v10m-11-10v-17m0 0 13 9h-13"/><path class="fine" d="M449 381h38m-44 4h26"/></g>
+<g class="bird"><path d="M524 106q10-11 20 0 10-11 20 0m-59 17q7-8 14 0 7-8 14 0m91-44q8-10 16 0 8-10 16 0"/></g>
+<circle cx="436" cy="89" r="17"/><circle class="dots fine" cx="436" cy="89" r="27"/><path class="fine" d="M436 52v-9m0 92v-9m-37-37h-9m92 0h-9m-63-26-7-7m66 66-7-7m-52 0-7 7m66-66-7 7"/>
+<path class="fine" d="M1027 346q26-35 37-77m-27 61 24-9m-17-8 18-15m-4-3 17-10m-23 24-8-19m14-3-4-19"/><use href="#flower" x="1067" y="260"/><use href="#leaf" transform="translate(1051 310) rotate(40)"/>
+<path class="dots fine" d="M105 300q-6-67 18-99M1014 196q38 30 53 49M328 100q31-31 61-28"/>
+<g class="detail"><use href="#window" x="123" y="188"/><use href="#window" x="123" y="200"/><use href="#window" x="123" y="212"/><use href="#window" x="145" y="188"/><use href="#window" x="145" y="200"/><use href="#window" x="145" y="212"/><use href="#window" x="167" y="188"/><use href="#window" x="167" y="200"/><use href="#window" x="167" y="212"/><use href="#window" x="189" y="188"/><use href="#window" x="189" y="200"/><use href="#window" x="189" y="212"/><use href="#window" x="176" y="190"/><use href="#window" x="176" y="202"/><use href="#window" x="176" y="214"/><use href="#window" x="189" y="190"/><use href="#window" x="189" y="202"/><use href="#window" x="189" y="214"/><use href="#window" x="692" y="187"/><use href="#window" x="692" y="202"/><use href="#window" x="692" y="217"/><use href="#window" x="734" y="187"/><use href="#window" x="734" y="202"/><use href="#window" x="734" y="217"/></g></g></svg>

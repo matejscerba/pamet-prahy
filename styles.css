@@ -1020,3 +1020,9 @@ body:has(.place-detail:not([hidden])) {
 @media (max-width:800px) {
   .prague-page .city-identity .archive-home img { width: 104px; height: auto; }
 }
+
+/* Reveal journal entries when they enter the scrollable journal. */
+.city-news.is-entering .news-card { animation:none; }
+.city-news .news-card.journal-reveal-pending { opacity:0; transform:translateY(36px); transition:opacity .85s ease, transform .85s cubic-bezier(.16,1,.3,1); }
+.city-news .news-card.journal-reveal-visible { opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion:reduce) { .city-news .news-card.journal-reveal-pending { opacity:1; transform:none; transition:none; } }

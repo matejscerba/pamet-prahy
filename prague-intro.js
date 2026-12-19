@@ -20,6 +20,7 @@
     parts.forEach(part=>{part.inert=false;});document.body.style.overflow=oldOverflow;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#ffffff');
     clearTimeout(window.pragueIntroFailsafe);clearTimeout(failsafe);
+    document.dispatchEvent(new Event('prague-intro-finished'));
   }
   const failsafe=setTimeout(finish,12000);
   intro.hidden=false;document.body.style.overflow='hidden';parts.forEach(part=>{part.inert=true;});
