@@ -1332,3 +1332,17 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 #archive-view .timeline .active-month { color:#7099cf; }
 #archive-view .timeline .timeline-pointer { background:#7099cf; }
 @media(max-width:800px) { .prague-page .explore-layout { flex:1 1 0; min-height:0; } }
+.prague-page .city-loading > img, .prague-page .archive-loading > img:not(.building-loading-drawing) { width:136px; height:auto; }
+#archive-view .timeline { bottom:max(34px,env(safe-area-inset-bottom)); }
+.project-content-ready .project-intro-heading > div { animation-duration:.6s; animation-delay:0s; }
+.project-content-ready .project-intro-stages { animation-duration:.6s; animation-delay:.1s; }
+@media(min-width:801px) {
+  #places-list .place-card:first-child { flex-basis:148px; min-height:148px; }
+  #places-list .place-card:not(:first-child) { flex-basis:80px; min-height:80px; }
+  #places-list .place-card:not(:first-child) .place-card-main { grid-template-columns:52px minmax(0,1fr); padding:12px 14px; }
+  #places-list .place-card:not(:first-child) .place-image-wrap { width:52px; height:52px; }
+  #places-list .place-card:not(:first-child) .place-card-side { justify-content:center; }
+  #places-list .place-card:not(:first-child) .open-history { display:none; }
+}
+@media(max-width:800px) { #archive-view .timeline { bottom:max(28px,env(safe-area-inset-bottom)); } }
+#archive-view .timeline-controls #month-back:disabled, #archive-view .timeline-controls #month-forward:disabled { opacity:.25; cursor:default; }

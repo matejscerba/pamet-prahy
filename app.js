@@ -205,6 +205,10 @@ function renderMonthTrack(animate = false) {
   const viewport = $("#month-viewport");
   // Hidden sections have no usable width; size the ruler when Archive is revealed.
   if (!viewport.clientWidth) return;
+  const selectedIndex=monthIndex(state.month);
+  const previousAvailable=months.slice(0,selectedIndex).some(hasPhotosForMonth);
+  const nextAvailable=months.slice(selectedIndex+1).some(hasPhotosForMonth);
+  for(const [id,available] of [['month-back',previousAvailable],['month-forward',nextAvailable]]){const button=document.getElementById(id);button.disabled=!available;button.setAttribute('aria-disabled',String(!available));}
   const previousScroll = viewport.scrollLeft;
   track.innerHTML = months.map((month) => {
     const record = recordsForMonth(month), year = month.endsWith("-01");
@@ -605,7 +609,7 @@ function showArchiveLoading() {
   }
 overlay.querySelector('.building-loading-drawing')?.remove();
 const loadingPlace=detailPlace();
-if(loadingPlace && !window.archiveCity){const drawing=new Image();drawing.className='building-loading-drawing';drawing.src=`./public/images/projects/${loadingPlace.id}-animated.svg?v=1`;drawing.alt=loadingPlace.name;overlay.prepend(drawing);}
+if(loadingPlace && !window.archiveCity){const drawing=new Image();drawing.className='building-loading-drawing';drawing.src=`./public/images/projects/${loadingPlace.id}-animated.svg?v=2`;drawing.alt=loadingPlace.name;overlay.prepend(drawing);}
 overlay.classList.add('is-loading');
 const fill = overlay.querySelector('.inline-progress-fill');
 archiveLoadingProgress?.cancel();
@@ -914,12 +918,12 @@ function renderProjectIntroduction() {
   const context=paragraphs[2] || (en?'We return to the same viewpoints to follow change over time.':'Vracíme se ke stejným pohledům a sledujeme proměnu v čase.');
   root.classList.add('project-introduction');root.classList.remove('project-content-ready');root.lang=articleLanguage;
   const stages=en?['Baseline documentation','Following the transformation','Architecture and public life']:['Výchozí dokumentace','Sledování proměny','Architektura a veřejný život'];
-  root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=1" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">${archiveEscape(place.subtitle)}</p><h1>${archiveEscape(place.name)}</h1><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
+  root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=2" width="300" height="300" alt="${place.name}"/><div><p class="project-intro-eyebrow">${archiveEscape(place.subtitle)}</p><h1>${archiveEscape(place.name)}</h1><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2><p class="project-intro-hint">${en?'Choose a year to open its photographic record. Future stages represent planned documentation.':'Vyberte rok a otevřete jeho fotografický záznam. Budoucí etapy představují plánovanou dokumentaci.'}</p>${place.history.map((event,i)=>`<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong><span>${event.photos.length} ${en?'photographs':'fotografie'}</span></span><span class="project-stage-status">${Number(event.year)>new Date().getFullYear()?(en?'Planned':'Plánováno'):(en?'Photographed':'Vyfotografováno')}</span><span aria-hidden="true">›</span></button>`).join('')}</section></article>`;
   root.querySelector('.project-intro-back').addEventListener('click',()=>{history.replaceState(null,'','#projects');renderPragueProjects();});
   root.querySelectorAll('[data-project-year]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.projectYear;openDetail(place.id,{direct:true});}));
 const drawing=root.querySelector('.project-intro-heading > img');
 const reveal=()=>{
-  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2400;
+  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600;
   window.setTimeout(()=>{if(drawing.isConnected && root.querySelector('.project-intro-heading > img')===drawing)root.classList.add('project-content-ready');},delay);
 };
 if(drawing.complete && drawing.naturalWidth)reveal();

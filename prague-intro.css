@@ -4,7 +4,7 @@ html.prague-intro-pending .topbar, html.prague-intro-pending .app-shell, html.pr
 .prague-intro[hidden] { display:none; }
 .prague-intro-veil { position:absolute; inset:0; background:#242424; }
 .prague-intro-skyline { position:absolute; left:50%; top:calc(50% - 45px); width:min(480px,84vw); height:auto; transform:translate(-50%,-50%); filter:invert(1); opacity:0; }
-.prague-intro-logo { position:absolute; left:50%; top:calc(50% - 25px); width:min(200px,60vw); height:auto; transform:translate(-50%,-50%); filter:invert(1); opacity:0; }
+.prague-intro-logo { position:absolute; left:50%; top:calc(50% - 25px); width:min(170px,51vw); height:auto; transform:translate(-50%,-50%); filter:invert(1); opacity:0; }
 .prague-intro-date { position:absolute; top:calc(50% + 65px); left:0; right:0; margin:0; text-align:center; font:10px/1.5 var(--mono,monospace); letter-spacing:.12em; color:#999; opacity:0; }
 .prague-intro-skip { position:absolute; bottom:max(22px,env(safe-area-inset-bottom)); right:24px; min-height:44px; padding:10px; border:0; background:transparent; color:#999; font:10px/1.5 Arial,sans-serif; cursor:pointer; }
 .prague-intro-skip:focus-visible { outline:1px solid #999; outline-offset:3px; }
