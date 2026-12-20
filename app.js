@@ -1253,7 +1253,7 @@ let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true, forceLoading = false) {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
   const request = ++citySectionRequest;
-  if(section==='archive' && updateUrl && state.detailPlaceId)closeDetail({updateUrl:false});
+  if(section==='archive' && updateUrl && state.detailPlaceId){forceLoading=true;closeDetail({updateUrl:false});}
   const news = section === 'news';
   const about = section === 'about' && Boolean($('#about-view'));
   const projects = section === 'projects' && Boolean($('#projects-view'));
