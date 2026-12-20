@@ -1701,3 +1701,13 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .date-ruler, .projects-date-range .date-ruler, .archive-room-date-mark .date-ruler { --ruler-size:8px; --ruler-stroke:1px; gap:.4em; }
 .inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading, .photo-inline-loading .inline-loading-progress.date-ruler-loading { --ruler-size:8px; --ruler-stroke:1px; gap:.4em; }
 .tile-photo-loading .inline-loading-progress.date-ruler-loading { --ruler-size:5.5px; }
+
+/* One loading mark, with more air between the ticks. */
+.prague-intro .prague-intro-date, .prague-intro .prague-intro-logo-date { visibility:hidden; }
+.prague-intro-loading > span:first-child:not(.inline-loading-progress) { visibility:hidden; }
+.archive-page-loading-label, .archive-loading > p, .tile-loading-label, .photo-inline-loading p:not([data-loading-error]) { display:none !important; }
+.date-ruler, .projects-date-range .date-ruler, .archive-room-date-mark .date-ruler,
+.inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading,
+.photo-inline-loading .inline-loading-progress.date-ruler-loading { --ruler-size:9px; gap:.2em; }
+.date-ruler-track, .tile-photo-loading .date-ruler-track { width:4em; }
+.tile-photo-loading .inline-loading-progress.date-ruler-loading { --ruler-size:6.3px; }

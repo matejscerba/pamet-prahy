@@ -462,7 +462,7 @@ function nudgeMonth(offset) {
 
 function photoText(cs, en) { return articleLanguage === 'en' ? en : cs; }
 function inlinePhotoLoadingMarkup(hidden = false) {
-  return `<div class="photo-inline-loading" ${hidden ? 'hidden' : ''} role="status" aria-live="polite">
+  return `<div class="photo-inline-loading" ${hidden ? 'hidden' : ''} role="status" aria-live="polite" aria-label="${photoText('Načítání fotografií', 'Loading photographs')}">
     <p>${photoText("Načítání snímků z analogového archivu", "sourcing images from analog archive")}</p>
     <span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>
   </div>`;
@@ -525,6 +525,7 @@ function setupPhotoViewer(layer) {
     frame.classList.add('is-loading');
     frame.setAttribute('aria-busy', 'true');
     loading.hidden = false;
+    status.removeAttribute('data-loading-error');
     status.textContent = photoText('Načítání snímků z analogového archivu', 'sourcing images from analog archive');
     const nextIndex = (index + 1) % event.photos.length;
     const photo = event.photos[nextIndex];
@@ -536,6 +537,7 @@ function setupPhotoViewer(layer) {
     progressAnimation?.cancel();
     if (!viewer.isConnected || detailPlace()?.id !== place.id || state.month !== event.month) return;
     if (!loaded) {
+      status.setAttribute('data-loading-error','true');
       status.textContent = photoText('Fotografii se nepodařilo načíst. Zkuste to prosím znovu.', 'Unable to load this photograph. Please try again.');
       busy = false;
       next.disabled = false;
@@ -547,6 +549,7 @@ function setupPhotoViewer(layer) {
     incoming.src = photo.src;
     incoming.alt = photo.alt;
     try { await incoming.decode(); } catch {
+      status.setAttribute('data-loading-error','true');
       status.textContent = photoText('Fotografii se nepodařilo načíst. Zkuste to prosím znovu.', 'Unable to load this photograph. Please try again.');
       busy = false; next.disabled = false;
       frame.setAttribute('aria-busy','false');
@@ -683,6 +686,7 @@ function showArchiveLoading() {
 overlay.querySelector('.building-loading-drawing')?.remove();
 const loadingPlace=detailPlace();
 if(loadingPlace && !window.archiveCity){const drawing=new Image();drawing.className='building-loading-drawing';drawing.src=`./public/images/projects/${loadingPlace.id}-animated.svg?v=2`;drawing.alt=loadingPlace.name;overlay.prepend(drawing);}
+overlay.setAttribute('aria-label',photoText('Načítání projektu','Loading project'));
 overlay.classList.add('is-loading');
 archiveLoadingProgress?.cancel();
 archiveLoadingProgress = startInlinePhotoLoading(overlay, 2800);
