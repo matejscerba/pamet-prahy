@@ -1574,3 +1574,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .projects-content > h1 { margin-bottom:28px; }
   .projects-content > .projects-search { margin-bottom:48px; }
 }
+.projects-content > h1 { margin-bottom:12px; }
+.projects-date-range { margin:0 0 32px; text-align:center; color:#aaa; font:11px/1.5 var(--mono); font-variant-numeric:tabular-nums; }
+.projects-date-range a { color:inherit; text-decoration:none; }
+@media(max-width:800px) { .projects-date-range { margin-bottom:28px; } }
