@@ -1329,8 +1329,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #archive-view .timeline .timeline-arrow { font-size:18px; }
   .app-shell:has(.place-detail:not([hidden])) { padding-bottom:92px; }
 }
-#archive-view .timeline .active-month { color:#2189e8; }
-#archive-view .timeline .timeline-pointer { background:#2189e8; }
+#archive-view .timeline .active-month { color:#3FA1F7; }
+#archive-view .timeline .timeline-pointer { background:#3FA1F7; }
 @media(max-width:800px) { .prague-page .explore-layout { flex:1 1 0; min-height:0; } }
 .prague-page .city-loading > img, .prague-page .archive-loading > img:not(.building-loading-drawing) { width:136px; height:auto; }
 #archive-view .timeline { bottom:max(34px,env(safe-area-inset-bottom)); }
@@ -1556,7 +1556,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .projects-content > .projects-search { position:relative; width:min(320px,100%); height:44px; padding:0 12px; border:1px solid #4b4b4b; border-radius:999px; background:#141414; box-shadow:0 8px 24px rgba(0,0,0,.2); gap:0; transition:border-color .2s ease,box-shadow .2s ease; }
 .projects-content > .projects-search .projects-search-icon { position:absolute; left:16px; width:14px; height:14px; pointer-events:none; }
 .projects-content > .projects-search input { width:100%; min-height:42px; padding:0 24px; font-size:11px; text-align:center; }
-.projects-content > .projects-search:focus-within { border-color:#2189e8; box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 0 1px rgba(112,153,207,.12); }
+.projects-content > .projects-search:focus-within { border-color:#3FA1F7; box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 0 1px rgba(112,153,207,.12); }
 @media(max-width:800px) { .projects-content > .projects-search { width:min(260px,100%); } }
 
 /* Keep project search available as the collection scrolls underneath. */
@@ -1679,7 +1679,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .date-ruler-year { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .date-ruler-track { position:relative; flex:none; display:flex; justify-content:space-between; width:3.4em; height:1.1em; }
 .date-ruler-tick { display:block; flex:none; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#939393; }
-.date-ruler-indicator { display:none; position:absolute; top:0; left:0; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#2189e8; }
+.date-ruler-indicator { display:none; position:absolute; top:0; left:0; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#3FA1F7; }
 .inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading { --ruler-size:20px; display:inline-flex !important; width:max-content !important; max-width:100%; height:auto !important; min-height:1.6em; overflow:visible; background:transparent !important; transform:none; }
 .date-ruler-loading .date-ruler-indicator { display:block; }
 .date-ruler-loading::after { display:none !important; }
@@ -1716,7 +1716,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading,
 .photo-inline-loading .inline-loading-progress.date-ruler-loading { gap:.5em; }
 .date-ruler-track { height:1em; }
-:root { --timeline-accent:#2189e8; }
+:root { --timeline-accent:#3FA1F7; }
 #archive-view .timeline .active-month { color:var(--timeline-accent); }
 #archive-view .timeline .timeline-pointer { background:var(--timeline-accent); }
 @media(max-width:800px) { .city-view-switch button { white-space:nowrap; } }

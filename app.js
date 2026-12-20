@@ -480,7 +480,7 @@ function startInlinePhotoLoading(root, duration = 900) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const onPhotograph=root.matches?.('.archive-loading');
   const loadingGrey=onPhotograph?'#ffffff':'#939393';
-  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#2189e8';
+  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#3FA1F7';
 const animations=[];
 const stepCount=13;
 const weights=Array.from({length:stepCount},()=>.2+Math.random()*.8);
