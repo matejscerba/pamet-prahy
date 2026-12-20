@@ -1731,3 +1731,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 #about-view { background:#3FA1F7; color:#fff; }
 #about-view .about-page, #about-view .about-copy { background:transparent; color:#fff; }
 #about-view h1, #about-view p, #about-view a { color:#fff; }
+
+#archive-view .timeline .timeline-arrow { display:grid; place-items:center; width:24px; height:24px; }
+#archive-view .timeline .timeline-arrow svg { width:10px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+#archive-view .timeline .timeline-controls #month-back, #archive-view .timeline .timeline-controls #month-forward { border-radius:50%; transition:background-color .18s ease,opacity .18s ease; }
+@media(hover:hover) { #archive-view .timeline .timeline-controls button:not(:disabled):hover { background:rgba(255,255,255,.1); } }
