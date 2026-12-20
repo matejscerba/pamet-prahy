@@ -183,14 +183,36 @@ function recordsForMonth(month) {
   return scope.some((place) => eventsForMonth(place, month)?.photos.length);
 }
 
-function scrollTimelineTo(viewport, target, animate) {
+let timelineYearAnimations = [];
+function showTimelineYear(text, direction = 1, duration = 0) {
+  const label = $('#active-month');
+  const previous = label.dataset.yearLabel || label.textContent;
+  if (previous === text && label.dataset.yearLabel) return;
+  timelineYearAnimations.forEach(animation=>animation.cancel());
+  timelineYearAnimations=[];
+  label.dataset.yearLabel=text;
+  label.setAttribute('aria-label',text);
+  const current=document.createElement('span');current.className='timeline-year-current';current.textContent=text;
+  label.replaceChildren(current);
+  if(!duration || previous===text || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const outgoing=document.createElement('span');outgoing.className='timeline-year-outgoing';outgoing.textContent=previous;outgoing.setAttribute('aria-hidden','true');label.append(outgoing);
+  const distance=direction*12;
+  const options={duration,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'};
+  const enter=current.animate([{transform:`translateY(${distance}px)`,opacity:0},{transform:'translateY(0)',opacity:1}],options);
+  const leave=outgoing.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${-distance}px)`,opacity:0}],options);
+  timelineYearAnimations=[enter,leave];
+  Promise.all([enter.finished,leave.finished]).then(()=>{outgoing.remove();},()=>{});
+}
+
+function scrollTimelineTo(viewport, target, animate, onProgress = () => {}) {
   if (monthScrollFrame !== null) cancelAnimationFrame(monthScrollFrame);
   const start = viewport.scrollLeft, distance = target - start;
-  if (!animate || Math.abs(distance) < 1) { viewport.scrollLeft = target; monthScrollFrame = null; return; }
+  if (!animate || Math.abs(distance) < 1) { viewport.scrollLeft = target; monthScrollFrame = null; onProgress(1); return; }
   const startedAt = performance.now(), duration = 800;
   const frame = (now) => {
     const progress = Math.min(1, (now - startedAt) / duration), eased = 0.5 - Math.cos(progress * Math.PI) / 2;
     viewport.scrollLeft = start + distance * eased;
+    onProgress(progress);
     if (progress < 1) monthScrollFrame = requestAnimationFrame(frame); else monthScrollFrame = null;
   };
   monthScrollFrame = requestAnimationFrame(frame);
@@ -230,11 +252,21 @@ function renderMonthTrack(animate = false) {
  
   const controls = $(".timeline-controls");
   controls.style.setProperty("--timeline-center-offset", `${timelineCenterOffset(viewport)}px`);
-  $("#active-month").textContent = state.month.endsWith("-01") && recordsForMonth(state.month) ? state.month.slice(0, 4) : fullMonth(state.month);
+  const finalLabel = state.month.endsWith("-01") && recordsForMonth(state.month) ? state.month.slice(0, 4) : fullMonth(state.month);
   if (activeTick) {
     const viewportRect = viewport.getBoundingClientRect(), tickRect = activeTick.getBoundingClientRect();
     const target = viewport.scrollLeft + tickRect.left - viewportRect.left - viewport.clientWidth / 2 + tickRect.width / 2;
-    scrollTimelineTo(viewport, target, animate);
+const firstTick=track.querySelector('[data-month]');
+const firstRect=firstTick.getBoundingClientRect();
+const firstCenter=viewport.scrollLeft+firstRect.left-viewportRect.left+firstRect.width/2;
+const direction=Math.sign(target-viewport.scrollLeft)||1;
+const moving=animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && Math.abs(target-viewport.scrollLeft)>=1;
+if(!moving)showTimelineYear(finalLabel);
+scrollTimelineTo(viewport,target,moving,progress=>{
+  const index=Math.max(0,Math.min(months.length-1,Math.round((viewport.scrollLeft+viewport.clientWidth/2-firstCenter)/(tickWidth+tickGap))));
+  const text=progress===1?finalLabel:months[index].slice(0,4);
+  showTimelineYear(text,direction,moving?Math.min(160,Math.max(0,(1-progress)*800)):0);
+});
   }
 }
 
@@ -1083,39 +1115,62 @@ team.append(people);
 }
 function renderAnalogArchive() {
   const root=$('#analog-view'); if(!root)return;
+  root._archiveObserver?.disconnect();
+  root._archiveEvents?.abort();
   const english=articleLanguage==='en';
+  const t=(cs,en)=>english?en:cs;
+  const esc=archiveEscape;
+  const asset=name=>`./public/images/analog/process/${name}.jpg`;
+  const image=(name,alt,eager=false)=>`<img src="${asset(name)}" alt="${esc(alt)}" loading="${eager?'eager':'lazy'}" decoding="async" ${eager?'fetchpriority="high"':''}/>`;
+  const scene=(name,alt,number,title,subtitle)=>`<figure class="archive-room-scene" data-archive-reveal>${image(name,alt)}<figcaption><span class="archive-room-code">${number}</span><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></figcaption></figure>`;
   root.lang=english?'en':'cs';
-  const paragraphs=english?[
-    'A photograph begins with light touching a physical material. Film carries a light-sensitive emulsion in which exposure leaves a latent image. After development, the negative becomes a tangible record of a particular place and moment.',
-    'For conventional black-and-white film, the film is loaded into a light-tight tank in complete darkness. Developer reveals the image; a stop bath ends development, and fixer removes the remaining light-sensitive silver salts. Washing and careful drying complete the process. Colour negative film uses its own chemistry and forms an image in dyes.',
-    'The negative can be used to make a photographic print or a digital scan. In a darkroom, light passes through the negative onto photographic paper, which is then developed and fixed. The red-lit photographs below show work with photographic paper; ordinary panchromatic film must be handled in complete darkness before it is safely enclosed.',
-    'For Paměť Prahy, the physical original is the foundation of the archive. A scan makes the image accessible today; the negative remains alongside its date, location and context. Suitable archival enclosures and stable, cool, dry storage help protect this material memory for the people who will look back at Prague in 2100.'
-  ]:[
-    'Fotografie začíná světlem, které se dotkne fyzického materiálu. Film nese světlocitlivou emulzi, v níž expozice zanechá skrytý obraz. Po vyvolání se negativ stává hmotným záznamem konkrétního místa a okamžiku.',
-    'U klasického černobílého filmu se materiál v úplné tmě zakládá do světlotěsné vývojnice. Vývojka zviditelní obraz, přerušovací lázeň zastaví vyvolávání a ustalovač odstraní zbývající světlocitlivé soli stříbra. Následuje praní a šetrné sušení. Barevný negativ má vlastní chemický proces a obraz v něm tvoří barviva.',
-    'Z negativu může vzniknout fotografická zvětšenina i digitální sken. V temné komoře prochází světlo negativem na fotografický papír, který se následně vyvolá a ustálí. Snímky pod červeným světlem níže ukazují práci s fotografickým papírem; běžný panchromatický film vyžaduje před uzavřením do vývojnice úplnou tmu.',
-    'Pro Paměť Prahy je fyzický originál základem archivu. Sken zpřístupňuje obraz dnes, negativ zůstává uchovaný spolu s datem, místem a souvislostmi jeho vzniku. Vhodné archivní obaly a stabilní, chladné a suché prostředí pomáhají chránit tuto hmotnou paměť pro lidi, kteří se budou k Praze vracet v roce 2100.'
-  ];
-  root.replaceChildren();
-  const article=document.createElement('article');article.className='analog-copy';
-  const hero=document.createElement('img');hero.className='analog-hero';hero.src='./public/images/mission/analog-archive.png';hero.alt=english?'Gloved hands organising a photographic archive':'Ruce v rukavicích při ukládání fotografického archivu';hero.width=2008;hero.height=1506;hero.decoding='async';article.append(hero);
-  const heading=document.createElement('h1');heading.textContent=english?'Archive':'Archiv';article.append(heading);
-  const addParagraph=text=>{const p=document.createElement('p');p.textContent=text;article.append(p);};
-  paragraphs.slice(0,3).forEach(addParagraph);
-  const gallery=document.createElement('div');gallery.className='analog-laboratory';
-  const photos=[
-    {file:'darkroom-trays.jpg',alt:english?'A photographic print in a darkroom tray':'Fotografická zvětšenina v misce v temné komoře',name:'Tima Miroshnichenko',url:'https://www.pexels.com/photo/a-person-developing-a-film-photo-7205367/'},
-    {file:'darkroom-equipment.jpg',alt:english?'Photographic paper easel under red darkroom lighting':'Rám pro fotografický papír pod červeným světlem temné komory',name:'Annushka Ahuja',url:'https://www.pexels.com/photo/machine-for-developing-pictures-in-a-darkroom-8113998/'}
-  ];
-  for(const photo of photos){
-    const figure=document.createElement('figure');const image=document.createElement('img');image.src=`./public/images/analog/${photo.file}`;image.alt=photo.alt;image.loading='lazy';image.decoding='async';image.width=1200;image.height=photo.file==='darkroom-trays.jpg'?800:1800;
-    const caption=document.createElement('figcaption');const link=document.createElement('a');link.href=photo.url;link.target='_blank';link.rel='noreferrer';link.textContent=photo.name+' / Pexels';caption.append(link);figure.append(image,caption);gallery.append(figure);
-  }
-  article.append(gallery);addParagraph(paragraphs[3]);
-  const sources=document.createElement('p');sources.className='analog-sources';sources.append(english?'Further reading: ':'Více o technologii: ');
-  const source=document.createElement('a');source.href='https://www.ilfordphoto.com/beginners-guide-processing-film/';source.target='_blank';source.rel='noreferrer';source.textContent='ILFORD Photo';sources.append(source);article.append(sources);
-  root.append(article);prepareImages(root);
+  root.innerHTML=`<article class="archive-experience">
+    <header class="archive-room-entry">
+      ${image('negative-bridge',t('Negativ Železničního mostu v temné komoře','A negative of the railway bridge in the darkroom'),true)}
+      <div class="archive-room-entry-copy"><span class="archive-room-code">Paměť Prahy / 2026–2100</span><h1>${t('Archiv','Archive')}</h1><p>${t('Obraz, který zůstává.','An image that remains.')}</p><button class="archive-enter" type="button">${t('Vstoupit do temné komory','Enter the darkroom')} <span aria-hidden="true">↓</span></button></div>
+    </header>
+    <nav class="archive-room-navigation" aria-label="${t('Cesta analogového obrazu','The analog image process')}">
+      ${['Negativ','Světlo','Lázeň','Paměť'].map((name,i)=>`<button type="button" data-archive-chapter="${i}" ${i===0?'aria-current="step"':''}><span>0${i+1}</span> ${esc(english?['Negative','Light','Bath','Memory'][i]:name)}</button>`).join('')}
+      <span class="archive-reading-progress" aria-hidden="true"><i></i></span>
+    </nav>
+    <section class="archive-room-chapter" data-archive-section="0">
+      ${scene('grain-focus',t('Kontrola detailu mostu pomocí lupy pod zvětšovákem','Inspecting the bridge detail with a focusing magnifier'),'01 / '+t('Negativ','Negative'),t('Světlo se stává hmotou.','Light becomes matter.'),t('Emulze. Hustota. Zrno.','Emulsion. Density. Grain.'))}
+      <div class="archive-room-copy" data-archive-reveal><h3>${t('Originál má svůj povrch.','The original has a surface.')}</h3><div><p>${t('Expozice zanechá ve světlocitlivé emulzi latentní obraz. Vyvolání ho zviditelní. U klasického černobílého negativu tvoří obraz kovové stříbro; jeho hustota a zrno nesou jemné rozdíly světla.','Exposure leaves a latent image in a light-sensitive emulsion. Development makes it visible. In a conventional black-and-white negative, metallic silver forms the image; its density and grain carry subtle differences in light.')}</p><p>${t('Originální negativ, pracovní kopie a sken mají různé úlohy. Kontaktní list dovoluje prohlížet záběry pohromadě. Sken zpřístupňuje obraz bez opakované manipulace s originálem. Fotografické kopírování na další citlivý materiál vytváří novou generaci obrazu — nemění však totožnost původního záznamu.','The original negative, working copy and scan serve different purposes. A contact sheet brings frames together for inspection. A scan provides access without repeatedly handling the original. Photographic copying onto another sensitive material creates a new generation of the image; it does not change the identity of the original record.')}</p><div class="archive-technical-line"><span>${t('Originál','Original')}</span><span>${t('Kontaktní kopie','Contact print')}</span><span>${t('Přístupový sken','Access scan')}</span></div></div></div>
+    </section>
+    <section class="archive-room-chapter" data-archive-section="1">
+      ${scene('red-light',t('Práce s fotografickým papírem pod červeným světlem','Working with photographic paper under red light'),'02 / '+t('Světlo','Light'),t('Obraz prochází znovu světlem.','The image passes through light again.'),t('Negativ → objektiv → fotografický papír','Negative → lens → photographic paper'))}
+      <div class="archive-room-copy" data-archive-reveal><h3>${t('Každá zvětšenina je rozhodnutí.','Every print is a decision.')}</h3><div><p>${t('Ve zvětšováku prochází světlo negativem a objektivem na fotografický papír. Zaostření, velikost obrazu a expozice určují podobu zvětšeniny. Zkušební proužek umožňuje porovnat různé expozice dříve, než vznikne celý list.','In the enlarger, light passes through the negative and lens onto photographic paper. Focus, image size and exposure shape the print. A test strip makes it possible to compare exposures before producing a complete sheet.')}</p><p>${t('Červené světlo patří k práci s vhodným černobílým papírem. Běžný panchromatický film se před uzavřením do vývojnice zakládá v úplné tmě.','Red safelight belongs to work with compatible black-and-white paper. Ordinary panchromatic film is loaded into a light-tight tank in complete darkness.')}</p></div></div>
+      <div class="archive-room-diptych" data-archive-reveal><figure>${image('photographic-paper',t('Balení fotografického papíru Ilford','A box of Ilford photographic paper'))}<figcaption>${t('Světlocitlivý papír / 40,6 × 50,8 cm','Light-sensitive paper / 40.6 × 50.8 cm')}</figcaption></figure><figure>${image('test-strip',t('Zkušební proužek fotografie mostu','A test strip of the bridge photograph'))}<figcaption>${t('Zkušební expozice / hledání kresby','Test exposure / finding the tonal detail')}</figcaption></figure></div>
+    </section>
+    <section class="archive-room-chapter" data-archive-section="2">
+      ${scene('chemistry',t('Příprava lázně ve fotografické misce','Preparing a bath in a photographic tray'),'03 / '+t('Lázeň','Bath'),t('Obraz se vynořuje.','The image emerges.'),t('Vývojka → přerušení → ustálení → praní','Developer → stop → fix → wash'))}
+      <div class="archive-room-copy" data-archive-reveal><h3>${t('Chemie, čas a opakování.','Chemistry, time and repetition.')}</h3><div><p>${t('Vývojka zviditelňuje exponovaný obraz. Přerušovací lázeň ukončuje vyvolávání; ustalovač odstraňuje nevyvolané světlocitlivé soli. Následuje praní a sušení. Časy, teploty i postup se řídí konkrétním materiálem a chemií.','Developer reveals the exposed image. A stop bath ends development; fixer removes undeveloped light-sensitive salts. Washing and drying follow. Times, temperatures and procedure depend on the material and chemistry.')}</p><p>${t('Ve vodě už lze sledovat skutečný předmět: papír s povrchem, okraji a obrazem. Zvětšenina není inkoustový výstup ze souboru — vzniká expozicí citlivého materiálu a následným chemickým zpracováním.','In the water, the image is already a physical object: paper with a surface, edges and an image. This print is not an inkjet output from a file; it is made by exposing a sensitive material and chemically processing it.')}</p></div></div>
+      <figure class="archive-room-full-photo" data-archive-reveal>${image('print-wash',t('Fotografie Železničního mostu v prací misce','A photographic print of the railway bridge in a washing tray'))}<figcaption>${t('Železniční most / obraz na fotografickém papíru','Railway bridge / image on photographic paper')}</figcaption></figure>
+    </section>
+    <section class="archive-room-chapter" data-archive-section="3">
+      ${scene('finished-print',t('Hotová černobílá zvětšenina Železničního mostu','The completed black-and-white print of the railway bridge'),'04 / '+t('Paměť','Memory'),t('Zůstat čitelný do roku 2100.','Remain readable in 2100.'),t('Materiál + místo + datum + souvislosti','Material + place + date + context'))}
+      <div class="archive-room-copy" data-archive-reveal><h3>${t('Archiv pokračuje po vyvolání.','The archive continues after development.')}</h3><div><p>${t('Paměť Prahy spojuje fyzické fotografie s místem a časem jejich vzniku. Ochrana materiálu začíná vhodným obalem, šetrnou manipulací a stabilním prostředím. Negativ a zvětšenina potřebují uchování odpovídající svému materiálu; digitální kopie pomáhá omezovat práci s originálem.','Paměť Prahy connects physical photographs with the place and time of their creation. Care starts with suitable enclosures, careful handling and a stable environment. Negatives and prints require storage appropriate to their materials; digital copies help reduce handling of originals.')}</p><p>${t('Rok 2100 je náš horizont. Smyslem archivu je uchovat nejen podobu proměňujícího se města, ale i fyzický záznam, ke kterému se lze vrátit.','The year 2100 is our horizon. The purpose of the archive is to preserve the changing city and a physical record that future generations can return to.')}</p></div></div>
+      <footer class="archive-room-footer" data-archive-reveal><span>Paměť Prahy / 2026–2100</span><div><a href="https://www.ilfordphoto.com/beginners-guide-processing-film/" target="_blank" rel="noreferrer">${t('Vyvolání filmu','Film processing')} ↗</a><a href="https://www.ilfordphoto.com/making-a-contact-sheet/" target="_blank" rel="noreferrer">${t('Kontaktní kopie','Contact printing')} ↗</a><a href="https://www.loc.gov/preservation/care/photo.html" target="_blank" rel="noreferrer">${t('Uchovávání fotografií','Photographic preservation')} ↗</a></div></footer>
+    </section>
+  </article>`;
+  root.scrollTop=0;
+  const events=new AbortController();root._archiveEvents=events;
+  const sections=[...root.querySelectorAll('[data-archive-section]')];
+  const buttons=[...root.querySelectorAll('[data-archive-chapter]')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const goTo=index=>{const target=sections[index];if(target)root.scrollTo({top:root.scrollTop+target.getBoundingClientRect().top-root.getBoundingClientRect().top-48,behavior:reduced?'instant':'smooth'});};
+  root.querySelector('.archive-enter').addEventListener('click',()=>goTo(0),{signal:events.signal});
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>goTo(index),{signal:events.signal}));
+  if('IntersectionObserver' in window && !reduced){
+    root.classList.add('analog-motion');
+    const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('archive-is-visible');observer.unobserve(entry.target);}}},{root,threshold:.08});
+    root.querySelectorAll('[data-archive-reveal]').forEach(element=>observer.observe(element));root._archiveObserver=observer;
+  }else root.classList.remove('analog-motion');
+  let frame=0;
+  const update=()=>{frame=0;const top=root.getBoundingClientRect().top;let current=0;sections.forEach((section,index)=>{if(section.getBoundingClientRect().top-top<root.clientHeight*.45)current=index;});buttons.forEach((button,index)=>index===current?button.setAttribute('aria-current','step'):button.removeAttribute('aria-current'));const progress=root.querySelector('.archive-reading-progress i');progress.style.transform=`scaleX(${Math.min(1,root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight))})`;};
+  root.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update);},{passive:true,signal:events.signal});update();
 }
+
 
 let cityPageLoadingAnimation = null;
 let citySectionRequest = 0;
