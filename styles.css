@@ -1544,3 +1544,10 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 @media(min-width:801px) {
   .prague-page .archive-loading { top:61px; height:auto; bottom:0; }
 }
+
+/* A centered introduction and quieter search for the project collection. */
+.projects-content > h1 { text-align:center; margin-bottom:18px; }
+.projects-content > .projects-search { width:min(420px,100%); margin:0 auto 36px; gap:8px; }
+.projects-content > .projects-search .projects-search-icon { width:15px; height:15px; }
+.projects-content > .projects-search input { font-size:11px; padding:12px 0; text-align:center; }
+@media(max-width:800px) { .projects-content > .projects-search { width:min(280px,100%); } }

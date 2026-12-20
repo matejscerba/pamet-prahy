@@ -1007,7 +1007,7 @@ function renderPragueProjects() {
   root.lang=english?'en':'cs';
   root.replaceChildren();
   const content=document.createElement('div');content.className='projects-content';
-  const heading=document.createElement('h1');heading.textContent=english?'Projects':'Projekty';content.append(heading);
+  const heading=document.createElement('h1');heading.textContent=english?'Projects shaping Prague':'Projekty rozvíjející Prahu';content.append(heading);
   const form=document.createElement('form');form.className='projects-search';form.setAttribute('role','search');
   const label=document.createElement('label');label.className='visually-hidden';label.htmlFor='projects-search-input';label.textContent=english?'Search projects':'Hledat projekt';
   const symbol=document.createElement('span');symbol.className='projects-search-icon';symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
