@@ -1725,3 +1725,9 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .tile-photo-loading .date-ruler-year, .photo-inline-loading .date-ruler-year { display:none; }
 .archive-loading .date-ruler { color:#fff; }
 .archive-loading .date-ruler-tick { background:#fff; }
+
+/* Refined intro position and mission color treatment. */
+.prague-intro-loading { position:relative; top:-14px; }
+#about-view { background:#3FA1F7; color:#fff; }
+#about-view .about-page, #about-view .about-copy { background:transparent; color:#fff; }
+#about-view h1, #about-view p, #about-view a { color:#fff; }
