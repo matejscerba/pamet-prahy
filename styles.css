@@ -1654,4 +1654,18 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 @media(max-width:800px) { .archive-room-diptych img { height:auto; } }
 #archive-view .timeline .active-month { overflow:hidden; min-height:16px; }
 .timeline-year-current { display:block; }
-.timeline-year-outgoing { position:absolute; inset:0; pointer-events:none; }
+.timeline-year-digit { position:relative; display:inline-block; width:1ch; text-align:center; vertical-align:top; }
+.timeline-digit-current { display:block; }
+.timeline-digit-outgoing { position:absolute; inset:0; pointer-events:none; }
+
+/* Quiet archive typography: photographs and process, without chapter chrome. */
+.archive-room-entry h1 { font-size:22px; line-height:1.5; margin:24px 0 16px; }
+.archive-room-entry-copy > p { font-size:12px; }
+.archive-room-scene h2 { max-width:32ch; margin:0 0 16px; font-size:18px; line-height:1.6; }
+.archive-room-copy h3 { font-size:14px; line-height:1.7; }
+@media(max-width:800px) {
+  .archive-room-entry h1 { font-size:20px; }
+  .archive-room-scene h2 { font-size:16px; }
+  .archive-room-copy h3 { font-size:13px; }
+}
+.prague-page .archive-loading.is-loading { background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('./public/images/mission/analog-archive.png') center / cover no-repeat #000; }

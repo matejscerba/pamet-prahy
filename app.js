@@ -192,16 +192,21 @@ function showTimelineYear(text, direction = 1, duration = 0) {
   timelineYearAnimations=[];
   label.dataset.yearLabel=text;
   label.setAttribute('aria-label',text);
-  const current=document.createElement('span');current.className='timeline-year-current';current.textContent=text;
+  const current=document.createElement('span');current.className='timeline-year-current';current.setAttribute('aria-hidden','true');
   label.replaceChildren(current);
-  if(!duration || previous===text || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const outgoing=document.createElement('span');outgoing.className='timeline-year-outgoing';outgoing.textContent=previous;outgoing.setAttribute('aria-hidden','true');label.append(outgoing);
-  const distance=direction*12;
-  const options={duration,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'};
-  const enter=current.animate([{transform:`translateY(${distance}px)`,opacity:0},{transform:'translateY(0)',opacity:1}],options);
-  const leave=outgoing.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${-distance}px)`,opacity:0}],options);
-  timelineYearAnimations=[enter,leave];
-  Promise.all([enter.finished,leave.finished]).then(()=>{outgoing.remove();},()=>{});
+  if(!/^\d{4}$/.test(text)){current.textContent=text;return;}
+  const fading=duration>0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [...text].forEach((character,index)=>{
+    const slot=document.createElement('span');slot.className='timeline-year-digit';
+    const digit=document.createElement('span');digit.className='timeline-digit-current';digit.textContent=character;slot.append(digit);current.append(slot);
+    if(!fading || previous[index]===character || !previous[index])return;
+    const outgoing=document.createElement('span');outgoing.className='timeline-digit-outgoing';outgoing.textContent=previous[index];slot.append(outgoing);
+    const options={duration,easing:'ease-in-out',fill:'both'};
+    const enter=digit.animate([{opacity:0},{opacity:1}],options);
+    const leave=outgoing.animate([{opacity:1},{opacity:0}],options);
+    timelineYearAnimations.push(enter,leave);
+    Promise.all([enter.finished,leave.finished]).then(()=>outgoing.remove(),()=>{});
+  });
 }
 
 function scrollTimelineTo(viewport, target, animate, onProgress = () => {}) {
@@ -769,58 +774,104 @@ function moveLightboxPhoto(direction) {
 }
 function closePhoto() { const box = $("#photo-lightbox"); box.classList.remove("is-open"); window.setTimeout(() => { if (!box.classList.contains("is-open")) box.hidden = true; }, 220); }
 const aerialArchive = "https://gs-pub.praha.eu/arcgis/rest/services/ort/ortofotomapa_archiv/MapServer";
-// Prefer the regular survey. The leaf-off survey is the available 2026 capture.
-const aerialLayers = [[2026, 285], [2025, 281], [2024, 280], [2023, 264], [2022, 240], [2021, 224], [2020, 204]];
+const aerialLayers = [[2026,289],[2025,281],[2024,280],[2023,264],[2022,240],[2021,224],[2020,204]];
 let aerialLayer = null;
 let pendingAerialLayer = null;
-
-function updateAerialMap() {
-  if (!state.map || state.detailPlaceId || window.archiveCity) return;
-  const selectedYear = Number(state.month.slice(0, 4));
-  const [year, layerId] = aerialLayers.find(([captureYear]) => captureYear <= selectedYear);
-  if (pendingAerialLayer?.captureYear === year) return;
-  pendingAerialLayer?.remove();
-  pendingAerialLayer = null;
-  if (aerialLayer?.captureYear === year) return;
-
-  const next = L.tileLayer("", {
-    className: "aerial-tiles", opacity: 0, maxZoom: 19, noWrap: true,
-    attribution: '<a href="https://geoportalpraha.cz/data-a-sluzby/clanky-a-projekty/ortofoto">© IPR Praha</a>',
+const aerialLayerCache = new Map();
+let aerialWarmupTimer = null;
+function selectedAerialCapture() {
+  const selectedYear=Number(state.month.slice(0,4));
+  return aerialLayers.find(([year])=>year<=selectedYear) || aerialLayers[aerialLayers.length-1];
+}
+function neighboringAerialCaptures(year) {
+  const index=aerialLayers.findIndex(([capture])=>capture===year);
+  return aerialLayers.slice(Math.max(0,index-1),index+2);
+}
+function setAerialFallbackVisible(visible) {
+  const label=document.querySelector('.aerial-fallback-label');
+  if(label)label.hidden=!visible;
+}
+function warmAdjacentAerialLayers() {
+  if(!state.map || state.detailPlaceId || window.archiveCity)return;
+  const [year]=selectedAerialCapture();
+  if(aerialLayer?.captureYear!==year || !aerialLayer.archiveReady)return;
+  const wanted=neighboringAerialCaptures(year);
+  const keep=new Set(wanted.map(([capture])=>capture));
+  for(const [capture,layer] of aerialLayerCache){
+    if(!keep.has(capture) && layer!==pendingAerialLayer){layer.remove();aerialLayerCache.delete(capture);}
+  }
+  for(const [capture,layerId] of wanted){
+    if(capture===year || aerialLayerCache.has(capture))continue;
+    const layer=createAerialLayer(capture,layerId);
+    aerialLayerCache.set(capture,layer);
+    layer.addTo(state.map);
+  }
+}
+function scheduleAerialWarmup() {
+  window.clearTimeout(aerialWarmupTimer);
+  aerialWarmupTimer=window.setTimeout(warmAdjacentAerialLayers,100);
+}
+function presentAerialLayer(next) {
+  if(state.detailPlaceId || selectedAerialCapture()[0]!==next.captureYear || !next.archiveReady)return;
+  const previous=aerialLayer;
+  previous?.setOpacity(0).setZIndex(1);
+  previous?.getContainer()?.setAttribute('data-aerial-active','false');
+  aerialLayer=next;
+  pendingAerialLayer=null;
+  next.setZIndex(2).setOpacity(1);
+  next.getContainer()?.setAttribute('data-aerial-active','true');
+  setAerialFallbackVisible(false);
+  scheduleAerialWarmup();
+}
+function createAerialLayer(year,layerId) {
+  const next=L.tileLayer('',{
+    className:'aerial-tiles',opacity:0,zIndex:1,maxZoom:19,noWrap:true,keepBuffer:1,updateWhenIdle:true,
+    attribution:'<a href="https://geoportalpraha.cz/data-a-sluzby/clanky-a-projekty/ortofoto">© IPR Praha</a>',
   });
-  next.captureYear = year;
-  next.getTileUrl = ({ x, y, z }) => {
-    const crs = L.CRS.EPSG3857;
-    const scale = crs.scale(z);
-    const size = next.getTileSize();
-    const northwest = crs.transformation.untransform(L.point(x * size.x, y * size.y), scale);
-    const southeast = crs.transformation.untransform(L.point((x + 1) * size.x, (y + 1) * size.y), scale);
-    const bbox = [northwest.x, southeast.y, southeast.x, northwest.y].join(",");
+  next.captureYear=year;
+  next.archiveReady=false;
+  next.archiveLoadedTiles=0;
+  next.getTileUrl=({x,y,z})=>{
+    const crs=L.CRS.EPSG3857,scale=crs.scale(z),size=next.getTileSize();
+    const northwest=crs.transformation.untransform(L.point(x*size.x,y*size.y),scale);
+    const southeast=crs.transformation.untransform(L.point((x+1)*size.x,(y+1)*size.y),scale);
+    const bbox=[northwest.x,southeast.y,southeast.x,northwest.y].join(',');
     return `${aerialArchive}/export?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=${size.x},${size.y}&format=png32&transparent=true&layers=show:${layerId}&f=image`;
   };
-
-  let loadedTiles = 0;
-  next.on("tileload", () => {
-    loadedTiles++;
-    const label=document.querySelector('.aerial-fallback-label');if(label)label.hidden=true;
-    if (!aerialLayer && pendingAerialLayer === next) next.setOpacity(1);
+  next.on('add',()=>{next.getContainer()?.setAttribute('data-aerial-year',String(year));});
+  next.on('loading',()=>{next.archiveReady=false;next.archiveLoadedTiles=0;next.getContainer()?.setAttribute('data-aerial-ready','false');});
+  next.on('tileload',()=>{next.archiveLoadedTiles++;});
+  next.on('load',()=>{
+    next.archiveReady=next.archiveLoadedTiles>0;
+    next.getContainer()?.setAttribute('data-aerial-ready',String(next.archiveReady));
+    if(selectedAerialCapture()[0]!==year)return;
+    if(next.archiveReady){presentAerialLayer(next);return;}
+    if(pendingAerialLayer===next)pendingAerialLayer=null;
+    // Never leave an older survey visible as though it belonged to the selected year.
+    aerialLayer?.setOpacity(0);
+    aerialLayer?.getContainer()?.setAttribute('data-aerial-active','false');
+    setAerialFallbackVisible(true);
   });
-  next.once("load", () => {
-    if (pendingAerialLayer !== next) return;
-    pendingAerialLayer = null;
-    if (!loadedTiles) { next.remove(); const label=document.querySelector('.aerial-fallback-label');if(label && !aerialLayer)label.hidden=false; return; }
-
-    const previous = aerialLayer;
-    aerialLayer = next;
-    next.setOpacity(1);
-    if (!previous || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      previous?.remove();
-      return;
-    }
-    const fade = next.getContainer().animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: "ease-in-out" });
-    fade.onfinish = () => previous?.remove();
-  });
-  pendingAerialLayer = next;
-  next.addTo(state.map);
+  return next;
+}
+function updateAerialMap() {
+  if(!state.map || state.detailPlaceId || window.archiveCity)return;
+  const [year,layerId]=selectedAerialCapture();
+  let next=aerialLayerCache.get(year);
+  if(next?.archiveReady && !next.isLoading()){
+    presentAerialLayer(next);
+    return next;
+  }
+  if(pendingAerialLayer===next && next)return next;
+  pendingAerialLayer=next || createAerialLayer(year,layerId);
+  next=pendingAerialLayer;
+  if(!aerialLayerCache.has(year)){
+    aerialLayerCache.set(year,next);
+    next.addTo(state.map);
+  }else if(!next.isLoading()){
+    // Retry an unavailable survey when it is selected again.
+    next.redraw();
+  }
   return next;
 }
 
@@ -1122,17 +1173,13 @@ function renderAnalogArchive() {
   const esc=archiveEscape;
   const asset=name=>`./public/images/analog/process/${name}.jpg`;
   const image=(name,alt,eager=false)=>`<img src="${asset(name)}" alt="${esc(alt)}" loading="${eager?'eager':'lazy'}" decoding="async" ${eager?'fetchpriority="high"':''}/>`;
-  const scene=(name,alt,number,title,subtitle)=>`<figure class="archive-room-scene" data-archive-reveal>${image(name,alt)}<figcaption><span class="archive-room-code">${number}</span><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></figcaption></figure>`;
+  const scene=(name,alt,number,title,subtitle)=>`<figure class="archive-room-scene" data-archive-reveal>${image(name,alt)}<figcaption><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></figcaption></figure>`;
   root.lang=english?'en':'cs';
   root.innerHTML=`<article class="archive-experience">
     <header class="archive-room-entry">
       ${image('negative-bridge',t('Negativ Železničního mostu v temné komoře','A negative of the railway bridge in the darkroom'),true)}
       <div class="archive-room-entry-copy"><span class="archive-room-code">Paměť Prahy / 2026–2100</span><h1>${t('Archiv','Archive')}</h1><p>${t('Obraz, který zůstává.','An image that remains.')}</p><button class="archive-enter" type="button">${t('Vstoupit do temné komory','Enter the darkroom')} <span aria-hidden="true">↓</span></button></div>
     </header>
-    <nav class="archive-room-navigation" aria-label="${t('Cesta analogového obrazu','The analog image process')}">
-      ${['Negativ','Světlo','Lázeň','Paměť'].map((name,i)=>`<button type="button" data-archive-chapter="${i}" ${i===0?'aria-current="step"':''}><span>0${i+1}</span> ${esc(english?['Negative','Light','Bath','Memory'][i]:name)}</button>`).join('')}
-      <span class="archive-reading-progress" aria-hidden="true"><i></i></span>
-    </nav>
     <section class="archive-room-chapter" data-archive-section="0">
       ${scene('grain-focus',t('Kontrola detailu mostu pomocí lupy pod zvětšovákem','Inspecting the bridge detail with a focusing magnifier'),'01 / '+t('Negativ','Negative'),t('Světlo se stává hmotou.','Light becomes matter.'),t('Emulze. Hustota. Zrno.','Emulsion. Density. Grain.'))}
       <div class="archive-room-copy" data-archive-reveal><h3>${t('Originál má svůj povrch.','The original has a surface.')}</h3><div><p>${t('Expozice zanechá ve světlocitlivé emulzi latentní obraz. Vyvolání ho zviditelní. U klasického černobílého negativu tvoří obraz kovové stříbro; jeho hustota a zrno nesou jemné rozdíly světla.','Exposure leaves a latent image in a light-sensitive emulsion. Development makes it visible. In a conventional black-and-white negative, metallic silver forms the image; its density and grain carry subtle differences in light.')}</p><p>${t('Originální negativ, pracovní kopie a sken mají různé úlohy. Kontaktní list dovoluje prohlížet záběry pohromadě. Sken zpřístupňuje obraz bez opakované manipulace s originálem. Fotografické kopírování na další citlivý materiál vytváří novou generaci obrazu — nemění však totožnost původního záznamu.','The original negative, working copy and scan serve different purposes. A contact sheet brings frames together for inspection. A scan provides access without repeatedly handling the original. Photographic copying onto another sensitive material creates a new generation of the image; it does not change the identity of the original record.')}</p><div class="archive-technical-line"><span>${t('Originál','Original')}</span><span>${t('Kontaktní kopie','Contact print')}</span><span>${t('Přístupový sken','Access scan')}</span></div></div></div>
@@ -1150,25 +1197,21 @@ function renderAnalogArchive() {
     <section class="archive-room-chapter" data-archive-section="3">
       ${scene('finished-print',t('Hotová černobílá zvětšenina Železničního mostu','The completed black-and-white print of the railway bridge'),'04 / '+t('Paměť','Memory'),t('Zůstat čitelný do roku 2100.','Remain readable in 2100.'),t('Materiál + místo + datum + souvislosti','Material + place + date + context'))}
       <div class="archive-room-copy" data-archive-reveal><h3>${t('Archiv pokračuje po vyvolání.','The archive continues after development.')}</h3><div><p>${t('Paměť Prahy spojuje fyzické fotografie s místem a časem jejich vzniku. Ochrana materiálu začíná vhodným obalem, šetrnou manipulací a stabilním prostředím. Negativ a zvětšenina potřebují uchování odpovídající svému materiálu; digitální kopie pomáhá omezovat práci s originálem.','Paměť Prahy connects physical photographs with the place and time of their creation. Care starts with suitable enclosures, careful handling and a stable environment. Negatives and prints require storage appropriate to their materials; digital copies help reduce handling of originals.')}</p><p>${t('Rok 2100 je náš horizont. Smyslem archivu je uchovat nejen podobu proměňujícího se města, ale i fyzický záznam, ke kterému se lze vrátit.','The year 2100 is our horizon. The purpose of the archive is to preserve the changing city and a physical record that future generations can return to.')}</p></div></div>
-      <footer class="archive-room-footer" data-archive-reveal><span>Paměť Prahy / 2026–2100</span><div><a href="https://www.ilfordphoto.com/beginners-guide-processing-film/" target="_blank" rel="noreferrer">${t('Vyvolání filmu','Film processing')} ↗</a><a href="https://www.ilfordphoto.com/making-a-contact-sheet/" target="_blank" rel="noreferrer">${t('Kontaktní kopie','Contact printing')} ↗</a><a href="https://www.loc.gov/preservation/care/photo.html" target="_blank" rel="noreferrer">${t('Uchovávání fotografií','Photographic preservation')} ↗</a></div></footer>
+
     </section>
   </article>`;
   root.scrollTop=0;
   const events=new AbortController();root._archiveEvents=events;
   const sections=[...root.querySelectorAll('[data-archive-section]')];
-  const buttons=[...root.querySelectorAll('[data-archive-chapter]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const goTo=index=>{const target=sections[index];if(target)root.scrollTo({top:root.scrollTop+target.getBoundingClientRect().top-root.getBoundingClientRect().top-48,behavior:reduced?'instant':'smooth'});};
+  const goTo=index=>{const target=sections[index];if(target)root.scrollTo({top:root.scrollTop+target.getBoundingClientRect().top-root.getBoundingClientRect().top,behavior:reduced?'instant':'smooth'});};
   root.querySelector('.archive-enter').addEventListener('click',()=>goTo(0),{signal:events.signal});
-  buttons.forEach((button,index)=>button.addEventListener('click',()=>goTo(index),{signal:events.signal}));
   if('IntersectionObserver' in window && !reduced){
     root.classList.add('analog-motion');
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('archive-is-visible');observer.unobserve(entry.target);}}},{root,threshold:.08});
     root.querySelectorAll('[data-archive-reveal]').forEach(element=>observer.observe(element));root._archiveObserver=observer;
   }else root.classList.remove('analog-motion');
-  let frame=0;
-  const update=()=>{frame=0;const top=root.getBoundingClientRect().top;let current=0;sections.forEach((section,index)=>{if(section.getBoundingClientRect().top-top<root.clientHeight*.45)current=index;});buttons.forEach((button,index)=>index===current?button.setAttribute('aria-current','step'):button.removeAttribute('aria-current'));const progress=root.querySelector('.archive-reading-progress i');progress.style.transform=`scaleX(${Math.min(1,root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight))})`;};
-  root.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update);},{passive:true,signal:events.signal});update();
+
 }
 
 
@@ -1312,7 +1355,7 @@ document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > 
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = articleLanguage === 'cs' ? 'MAGAZÍN' : 'JOURNAL';
   document.querySelector('[data-city-view="archive"]').textContent = articleLanguage==='cs'?'MAPA':'MAP';
-  const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'MISSION',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'MISE',analog:'ARCHIV'};
+  const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'MISSION 2100',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'MISE 2100',analog:'ARCHIV'};
   for(const [view,label] of Object.entries(pragueLabels)){const button=document.querySelector(`[data-city-view="${view}"]`);if(button)button.textContent=label;}
   $('.nav-search-toggle').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
   $('.nav-search-toggle').setAttribute('aria-label',articleUI('search'));
