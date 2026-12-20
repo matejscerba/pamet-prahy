@@ -478,7 +478,21 @@ function startInlinePhotoLoading(root, duration = 900) {
   const bars=[...root.querySelectorAll('.inline-loading-progress,.city-loading-progress')];
   if(!bars.length)return null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animations=[];
+  const onPhotograph=root.matches?.('.archive-loading');
+  const loadingGrey=onPhotograph?'#ffffff':'#939393';
+  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#008cff';
+const animations=[];
+const stepCount=13;
+const weights=Array.from({length:stepCount},()=>.2+Math.random()*.8);
+const pause=1+Math.floor(Math.random()*(stepCount-2));
+const secondPause=(pause+3+Math.floor(Math.random()*(stepCount-4)))%stepCount;
+weights[pause]+=4+Math.random()*4;
+weights[secondPause]+=2+Math.random()*3;
+const totalWeight=weights.reduce((sum,value)=>sum+value,0);
+const minimumShare=Math.min(1/(stepCount*3),60/Math.max(1,duration));
+const boundaries=[0];
+weights.forEach(weight=>boundaries.push(boundaries[boundaries.length-1]+minimumShare+(1-stepCount*minimumShare)*weight/totalWeight));
+boundaries[stepCount]=1;
   for(const bar of bars){
     if(!bar.classList.contains('date-ruler-loading')){
       bar.classList.add('date-ruler','date-ruler-loading');
@@ -488,12 +502,12 @@ function startInlinePhotoLoading(root, duration = 900) {
     const ticks=[...bar.querySelectorAll('.date-ruler-tick')];
     ticks.forEach((tick,index)=>{
       tick.style.backgroundColor='';
-      if(reduced){if(index===ticks.length-1)tick.style.backgroundColor='#008cff';return;}
-      const grey='#939393',blue='#008cff';
+      if(reduced){if(index===ticks.length-1)tick.style.backgroundColor=loadingBlue;return;}
+      const grey=loadingGrey,blue=loadingBlue;
       const frames=[];
       if(index>0)frames.push({offset:0,backgroundColor:grey,easing:'steps(1,end)'});
-      frames.push({offset:index/ticks.length,backgroundColor:blue,easing:'steps(1,end)'});
-      if(index<ticks.length-1)frames.push({offset:(index+1)/ticks.length,backgroundColor:grey,easing:'steps(1,end)'});
+      frames.push({offset:boundaries[index],backgroundColor:blue,easing:'steps(1,end)'});
+      if(index<ticks.length-1)frames.push({offset:boundaries[index+1],backgroundColor:grey,easing:'steps(1,end)'});
       frames.push({offset:1,backgroundColor:index===ticks.length-1?blue:grey});
       animations.push(tick.animate(frames,{duration,fill:'forwards',easing:'linear'}));
     });
@@ -1100,7 +1114,7 @@ function returnToProject() {
   if(state.detailReturnTo === 'map') {
     closeDetail({updateUrl:false});
     history.replaceState(null,'','#archive');
-    setCitySection('archive',false);
+    setCitySection('archive',false,true);
     return;
   }
   if(!$('#projects-view')){closeDetail();return;}
@@ -1181,23 +1195,7 @@ const paragraphs = english ? [
   const article=document.createElement('article');article.className='about-copy';
   const heading=document.createElement('h1');heading.textContent='Paměť Prahy';article.append(heading);
   for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;article.append(p);}
-  const team=document.createElement('section');team.className='about-team';
-  const title=document.createElement('h2');title.textContent=english?'People behind the archive':'Lidé za archivem';team.append(title);
-const people=document.createElement('div');people.className='about-team-grid';
-const portraits=[
-  {name:'Ondřej Wolf',file:'ondrej-wolf.webp',source:'https://forbes.cz/digitalu-navzdor-novy-prazsky-butik-ozivuje-svet-analogu/'},
-  {name:'Michal Froněk',file:'michal-fronek.png',source:'https://scd.sk/autor/michal-fronek/'},
-  {name:'Vojtěch Veškrna',file:'vojtech-veskrna.jpg',source:'https://www.veskrna.cz/about/'}
-];
-for(const person of portraits){
-  const figure=document.createElement('figure');figure.className='about-person';
-  const link=document.createElement('a');link.href=person.source;link.target='_blank';link.rel='noreferrer';link.setAttribute('aria-label',`${person.name} — ${english?'portrait source':'zdroj portrétu'}`);
-  const image=document.createElement('img');image.src=`./public/images/team/${person.file}`;image.alt=person.name;image.width=400;image.height=500;image.loading='lazy';image.decoding='async';link.append(image);
-  const name=document.createElement('figcaption');name.textContent=person.name;figure.append(link,name);people.append(figure);
-}
-team.append(people);
-
-  article.append(team);root.append(article);prepareImages(root);
+  root.append(article);
 }
 function renderAnalogArchive() {
   const root=$('#analog-view'); if(!root)return;
@@ -1252,7 +1250,7 @@ function renderAnalogArchive() {
 
 let cityPageLoadingAnimation = null;
 let citySectionRequest = 0;
-async function setCitySection(section, updateUrl = true) {
+async function setCitySection(section, updateUrl = true, forceLoading = false) {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
   const request = ++citySectionRequest;
   if(section==='archive' && updateUrl && state.detailPlaceId)closeDetail({updateUrl:false});
@@ -1266,7 +1264,7 @@ async function setCitySection(section, updateUrl = true) {
     document.documentElement.classList.remove('city-entering', 'archive-entering');
     $('.topbar').inert = false;
     $('#news-view').inert = false;
-  } else if (['#news-view','#about-view','#projects-view','#analog-view'].some(selector=>$(selector) && !$(selector).hidden)) {
+  } else if (forceLoading || ['#news-view','#about-view','#projects-view','#analog-view'].some(selector=>$(selector) && !$(selector).hidden)) {
     document.documentElement.classList.add('city-entering', 'archive-entering');
     cityPageLoadingAnimation?.cancel();
     cityPageLoadingAnimation = startInlinePhotoLoading($('.city-loading'), 1000);
