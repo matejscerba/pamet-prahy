@@ -480,7 +480,7 @@ function startInlinePhotoLoading(root, duration = 900) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const onPhotograph=root.matches?.('.archive-loading');
   const loadingGrey=onPhotograph?'#ffffff':'#939393';
-  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#008cff';
+  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#2189e8';
 const animations=[];
 const stepCount=13;
 const weights=Array.from({length:stepCount},()=>.2+Math.random()*.8);
@@ -1084,7 +1084,7 @@ window.addEventListener('pageshow',()=>animateArchiveEntrance());
 let projectsSearchQuery = '';
 function projectCaptureRange(place) {
   const years=place.history.filter(event=>event.photos?.length).map(event=>String(event.year)).sort();
-  return years.length ? (years[0]===years.at(-1)?years[0]:`${years[0]}–${years.at(-1)}`) : '';
+  return years.length ? `${articleLanguage==='en'?'From':'Od'} ${years[0]}` : '';
 }
 function renderProjectIntroduction() {
   const root=$('#projects-view'), place=places.find(p=>p.id===decodeURIComponent(location.hash.slice(9)));
