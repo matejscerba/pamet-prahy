@@ -1740,8 +1740,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 #archive-view .timeline { --ruler-left-reveal:0; --ruler-right-reveal:0; transition:--ruler-left-reveal .28s ease,--ruler-right-reveal .28s ease; }
 #archive-view .timeline .month-viewport { mask-image:linear-gradient(to right,rgba(0,0,0,var(--ruler-left-reveal)),#000 12%,#000 88%,rgba(0,0,0,var(--ruler-right-reveal))); }
 @media(hover:hover) {
-  #archive-view .timeline:has(#month-back:not(:disabled):hover) { --ruler-left-reveal:.85; }
-  #archive-view .timeline:has(#month-forward:not(:disabled):hover) { --ruler-right-reveal:.85; }
+  #archive-view .timeline:has(#month-back:not(:disabled):hover) { --ruler-left-reveal:.3; }
+  #archive-view .timeline:has(#month-forward:not(:disabled):hover) { --ruler-right-reveal:.3; }
   #archive-view .timeline .timeline-controls #month-back:not(:disabled):hover,
   #archive-view .timeline .timeline-controls #month-forward:not(:disabled):hover { background:transparent; color:#fff; }
 }
