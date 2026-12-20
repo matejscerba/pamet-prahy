@@ -840,7 +840,14 @@ function createAerialLayer(year,layerId) {
   };
   next.on('add',()=>{next.getContainer()?.setAttribute('data-aerial-year',String(year));});
   next.on('loading',()=>{next.archiveReady=false;next.archiveLoadedTiles=0;next.getContainer()?.setAttribute('data-aerial-ready','false');});
-  next.on('tileload',()=>{next.archiveLoadedTiles++;});
+const createTile=next.createTile;
+next.createTile=function(coords,done){const tile=createTile.call(this,coords,done);tile.fetchPriority=year===selectedAerialCapture()[0]?'high':'low';return tile;};
+next.on('tileload',()=>{
+  next.archiveLoadedTiles++;
+  next.archiveReady=true;
+  next.getContainer()?.setAttribute('data-aerial-ready','true');
+  if(selectedAerialCapture()[0]===year && aerialLayer!==next)presentAerialLayer(next);
+});
   next.on('load',()=>{
     next.archiveReady=next.archiveLoadedTiles>0;
     next.getContainer()?.setAttribute('data-aerial-ready',String(next.archiveReady));
@@ -858,7 +865,7 @@ function updateAerialMap() {
   if(!state.map || state.detailPlaceId || window.archiveCity)return;
   const [year,layerId]=selectedAerialCapture();
   let next=aerialLayerCache.get(year);
-  if(next?.archiveReady && !next.isLoading()){
+  if(next?.archiveReady){
     presentAerialLayer(next);
     return next;
   }
