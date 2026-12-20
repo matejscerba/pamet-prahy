@@ -1728,9 +1728,9 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 
 /* Refined intro position and mission color treatment. */
 .prague-intro-loading { position:relative; top:-14px; }
-#about-view { background:#3FA1F7; color:#fff; }
-#about-view .about-page, #about-view .about-copy { background:transparent; color:#fff; }
-#about-view h1, #about-view p, #about-view a { color:#fff; }
+#about-view { background:#242424; color:#e7e7e7; }
+#about-view .about-page, #about-view .about-copy { background:transparent; color:#e7e7e7; }
+#about-view h1, #about-view p, #about-view a { color:#e7e7e7; }
 
 #archive-view .timeline .timeline-arrow { display:grid; place-items:center; width:24px; height:24px; }
 #archive-view .timeline .timeline-arrow svg { width:10px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
