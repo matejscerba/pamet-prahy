@@ -1564,3 +1564,13 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .projects-page:not(.project-introduction) { padding-top:0; }
 .projects-page:not(.project-introduction) > .projects-content { padding-top:64px; }
 @media(max-width:800px) { .projects-page:not(.project-introduction) > .projects-content { padding-top:38px; } }
+
+/* More breathing room around the Projects introduction and search. */
+.projects-page:not(.project-introduction) > .projects-content { padding-top:88px; }
+.projects-content > h1 { margin-bottom:30px; }
+.projects-content > .projects-search { margin-bottom:60px; }
+@media(max-width:800px) {
+  .projects-page:not(.project-introduction) > .projects-content { padding-top:60px; }
+  .projects-content > h1 { margin-bottom:28px; }
+  .projects-content > .projects-search { margin-bottom:48px; }
+}
