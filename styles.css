@@ -1669,3 +1669,35 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .archive-room-copy h3 { font-size:13px; }
 }
 .prague-page .archive-loading.is-loading { background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('./public/images/mission/analog-archive.png') center / cover no-repeat #000; }
+
+/* The fuller Projects heading stays small, centered and balanced. */
+.projects-content > h1 { max-width:780px; margin-left:auto; margin-right:auto; font-size:16px; line-height:1.7; text-wrap:balance; }
+@media(max-width:800px) { .projects-content > h1 { font-size:14px; } }
+
+/* Shared 2026–2100 mark: grey at rest, one blue tick during loading. */
+.date-ruler { --ruler-size:16px; --ruler-stroke:2px; display:inline-flex; align-items:center; justify-content:center; gap:.55em; width:max-content; max-width:100%; min-height:1.6em; background:transparent; color:#939393; font:400 var(--ruler-size)/1 var(--mono); letter-spacing:.08em; vertical-align:middle; }
+.date-ruler-year { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.date-ruler-track { position:relative; flex:none; display:flex; justify-content:space-between; width:3.4em; height:1.1em; }
+.date-ruler-tick { display:block; flex:none; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#939393; }
+.date-ruler-indicator { display:none; position:absolute; top:0; left:0; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#008cff; }
+.inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading { --ruler-size:20px; display:inline-flex !important; width:max-content !important; max-width:100%; height:auto !important; min-height:1.6em; overflow:visible; background:transparent !important; transform:none; }
+.date-ruler-loading .date-ruler-indicator { display:block; }
+.date-ruler-loading::after { display:none !important; }
+.photo-inline-loading .inline-loading-progress.date-ruler-loading { --ruler-size:16px; }
+.tile-photo-loading .inline-loading-progress.date-ruler-loading { --ruler-size:6px; --ruler-stroke:1px; gap:.4em; }
+.tile-photo-loading .date-ruler-track { width:3.4em; }
+.projects-date-range .date-ruler { --ruler-size:16px; }
+.archive-room-date-mark { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+.archive-room-date-mark .date-ruler { --ruler-size:14px; }
+.prague-intro .prague-intro-date, .prague-intro .prague-intro-logo-date { display:flex; justify-content:center; }
+@media(max-width:800px) {
+  .projects-date-range .date-ruler { --ruler-size:14px; }
+  .inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading { --ruler-size:18px; }
+  .photo-inline-loading .inline-loading-progress.date-ruler-loading { --ruler-size:15px; }
+  .tile-photo-loading .inline-loading-progress.date-ruler-loading { --ruler-size:6px; }
+}
+
+/* Keep the mark as compact as the original loading bar. */
+.date-ruler, .projects-date-range .date-ruler, .archive-room-date-mark .date-ruler { --ruler-size:8px; --ruler-stroke:1px; gap:.4em; }
+.inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading, .photo-inline-loading .inline-loading-progress.date-ruler-loading { --ruler-size:8px; --ruler-stroke:1px; gap:.4em; }
+.tile-photo-loading .inline-loading-progress.date-ruler-loading { --ruler-size:5.5px; }

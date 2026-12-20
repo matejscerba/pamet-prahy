@@ -467,20 +467,40 @@ function inlinePhotoLoadingMarkup(hidden = false) {
     <span class="inline-loading-progress" aria-hidden="true"><span class="inline-progress-fill"></span></span>
   </div>`;
 }
-function startInlinePhotoLoading(root, duration = 900) {
-  const fill = root.querySelector('.inline-progress-fill');
-  if (!fill || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-  const first = .12 + Math.random() * .2;
-  const second = .5 + Math.random() * .18;
-  return fill.animate([
-    { offset: 0, transform: 'scaleX(0)' },
-    { offset: .18 + Math.random() * .08, transform: `scaleX(${first})` },
-    { offset: .36, transform: `scaleX(${first})` },
-    { offset: .52 + Math.random() * .1, transform: `scaleX(${second})` },
-    { offset: .76, transform: `scaleX(${second})` },
-    { offset: 1, transform: 'scaleX(.92)' },
-  ], { duration, fill: 'forwards', easing: 'ease-in-out' });
+function dateRulerInnerMarkup() {
+  return `<span class="date-ruler-year" aria-hidden="true">2026</span><span class="date-ruler-track" aria-hidden="true">${'<i class="date-ruler-tick"></i>'.repeat(13)}</span><span class="date-ruler-year" aria-hidden="true">2100</span>`;
 }
+function dateRulerMarkup() {
+  return `<span class="date-ruler" role="img" aria-label="2026–2100">${dateRulerInnerMarkup()}</span>`;
+}
+function startInlinePhotoLoading(root, duration = 900) {
+  if(!root)return null;
+  const bars=[...root.querySelectorAll('.inline-loading-progress,.city-loading-progress')];
+  if(!bars.length)return null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animations=[];
+  for(const bar of bars){
+    if(!bar.classList.contains('date-ruler-loading')){
+      bar.classList.add('date-ruler','date-ruler-loading');
+      bar.innerHTML=dateRulerInnerMarkup();
+      bar.setAttribute('aria-hidden','true');
+    }
+    const ticks=[...bar.querySelectorAll('.date-ruler-tick')];
+    ticks.forEach((tick,index)=>{
+      tick.style.backgroundColor='';
+      if(reduced){if(index===ticks.length-1)tick.style.backgroundColor='#008cff';return;}
+      const grey='#939393',blue='#008cff';
+      const frames=[];
+      if(index>0)frames.push({offset:0,backgroundColor:grey,easing:'steps(1,end)'});
+      frames.push({offset:index/ticks.length,backgroundColor:blue,easing:'steps(1,end)'});
+      if(index<ticks.length-1)frames.push({offset:(index+1)/ticks.length,backgroundColor:grey,easing:'steps(1,end)'});
+      frames.push({offset:1,backgroundColor:index===ticks.length-1?blue:grey});
+      animations.push(tick.animate(frames,{duration,fill:'forwards',easing:'linear'}));
+    });
+  }
+  return {cancel(){animations.forEach(animation=>animation.cancel());},finished:Promise.all(animations.map(animation=>animation.finished)).catch(()=>{})};
+}
+
 
 function setupPhotoViewer(layer) {
   const viewer = layer.querySelector('.single-photo-viewer');
@@ -664,11 +684,8 @@ overlay.querySelector('.building-loading-drawing')?.remove();
 const loadingPlace=detailPlace();
 if(loadingPlace && !window.archiveCity){const drawing=new Image();drawing.className='building-loading-drawing';drawing.src=`./public/images/projects/${loadingPlace.id}-animated.svg?v=2`;drawing.alt=loadingPlace.name;overlay.prepend(drawing);}
 overlay.classList.add('is-loading');
-const fill = overlay.querySelector('.inline-progress-fill');
 archiveLoadingProgress?.cancel();
-fill.style.transform = 'scaleX(0)';
 archiveLoadingProgress = startInlinePhotoLoading(overlay, 2800);
-if (!archiveLoadingProgress) fill.style.transform = 'scaleX(.5)';
 
   $('.app-shell').inert = true;
   $('.topbar').inert = true;
@@ -778,6 +795,13 @@ const aerialLayers = [[2026,289],[2025,281],[2024,280],[2023,264],[2022,240],[20
 let aerialLayer = null;
 let pendingAerialLayer = null;
 const aerialLayerCache = new Map();
+let aerialPixelRatio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+function refreshAerialPixelDensity(){
+  const ratio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  if(ratio===aerialPixelRatio)return;
+  aerialPixelRatio=ratio;
+  for(const layer of aerialLayerCache.values())layer.redraw();
+}
 let aerialWarmupTimer = null;
 function selectedAerialCapture() {
   const selectedYear=Number(state.month.slice(0,4));
@@ -836,7 +860,7 @@ function createAerialLayer(year,layerId) {
     const northwest=crs.transformation.untransform(L.point(x*size.x,y*size.y),scale);
     const southeast=crs.transformation.untransform(L.point((x+1)*size.x,(y+1)*size.y),scale);
     const bbox=[northwest.x,southeast.y,southeast.x,northwest.y].join(',');
-    return `${aerialArchive}/export?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=${size.x},${size.y}&format=png32&transparent=true&layers=show:${layerId}&f=image`;
+    return `${aerialArchive}/export?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=${Math.round(size.x*aerialPixelRatio)},${Math.round(size.y*aerialPixelRatio)}&format=png32&transparent=true&layers=show:${layerId}&f=image`;
   };
   next.on('add',()=>{next.getContainer()?.setAttribute('data-aerial-year',String(year));});
   next.on('loading',()=>{next.archiveReady=false;next.archiveLoadedTiles=0;next.getContainer()?.setAttribute('data-aerial-ready','false');});
@@ -892,7 +916,7 @@ async function setupMap() {
 if(window.archiveCity) {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,zIndex:0,attribution:'© OpenStreetMap contributors'}).addTo(state.map);
 } else {
-  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,zIndex:0,attribution:'Esri, Vantor, Earthstar Geographics, GIS User Community'}).addTo(state.map);
+  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,detectRetina:true,zIndex:0,attribution:'Esri, Vantor, Earthstar Geographics, GIS User Community'}).addTo(state.map);
   const source=L.control({position:'bottomleft'});
   source.onAdd=()=>{const label=L.DomUtil.create('div','aerial-fallback-label');label.textContent='Záložní satelitní podklad · datum neurčeno';return label;};source.addTo(state.map);
 }
@@ -913,7 +937,7 @@ $("#detail-back").addEventListener("click", returnToProject);
 $(".topbar-brand").addEventListener("click", (event) => { event.preventDefault(); setCitySection('archive'); returnToMap(); });
 $("#month-back").addEventListener("click", () => nudgeMonth(-1)); $("#month-forward").addEventListener("click", () => nudgeMonth(1));
 $("#map-home").addEventListener("click", () => { state.placeId = null; renderPlaces(); updateMarkerStyles(); state.map.flyTo(archiveCenter, 12, { duration: .65 }); });
-window.addEventListener("resize", () => { renderMonthTrack(false); state.map?.invalidateSize(); });
+window.addEventListener("resize", () => { renderMonthTrack(false); state.map?.invalidateSize(); refreshAerialPixelDensity(); });
 $("#place-detail").addEventListener("click", event => { if (event.target.closest("[data-read-building]")) openBuildingDescription(); });
 $("#place-detail").addEventListener("click", (event) => { const button = event.target.closest("[data-fullscreen-photo]"); if (button) openPhoto(button); });
 $("#photo-lightbox-close").innerHTML = icon("close"); $("#photo-lightbox-close").addEventListener("click", closePhoto);
@@ -1097,8 +1121,8 @@ function renderPragueProjects() {
   root.lang=english?'en':'cs';
   root.replaceChildren();
   const content=document.createElement('div');content.className='projects-content';
-  const heading=document.createElement('h1');heading.textContent=english?'Projects shaping Prague':'Projekty rozvíjející Prahu';content.append(heading);
-  const dates=document.createElement('p');dates.className='projects-date-range';dates.textContent='2026–2100';content.append(dates);
+  const heading=document.createElement('h1');heading.textContent=english?'Architectural and sociological projects shaping Prague':'Architektonické a sociologické projekty rozvíjející Prahu';content.append(heading);
+  const dates=document.createElement('p');dates.className='projects-date-range';dates.innerHTML=dateRulerMarkup();content.append(dates);
   const form=document.createElement('form');form.className='projects-search';form.setAttribute('role','search');
   const label=document.createElement('label');label.className='visually-hidden';label.htmlFor='projects-search-input';label.textContent=english?'Search projects':'Hledat projekt';
   const symbol=document.createElement('span');symbol.className='projects-search-icon';symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
@@ -1185,7 +1209,7 @@ function renderAnalogArchive() {
   root.innerHTML=`<article class="archive-experience">
     <header class="archive-room-entry">
       ${image('negative-bridge',t('Negativ Železničního mostu v temné komoře','A negative of the railway bridge in the darkroom'),true)}
-      <div class="archive-room-entry-copy"><span class="archive-room-code">Paměť Prahy / 2026–2100</span><h1>${t('Archiv','Archive')}</h1><p>${t('Obraz, který zůstává.','An image that remains.')}</p><button class="archive-enter" type="button">${t('Vstoupit do temné komory','Enter the darkroom')} <span aria-hidden="true">↓</span></button></div>
+      <div class="archive-room-entry-copy"><span class="archive-room-code archive-room-date-mark">Paměť Prahy ${dateRulerMarkup()}</span><h1>${t('Archiv','Archive')}</h1><p>${t('Obraz, který zůstává.','An image that remains.')}</p><button class="archive-enter" type="button">${t('Vstoupit do temné komory','Enter the darkroom')} <span aria-hidden="true">↓</span></button></div>
     </header>
     <section class="archive-room-chapter" data-archive-section="0">
       ${scene('grain-focus',t('Kontrola detailu mostu pomocí lupy pod zvětšovákem','Inspecting the bridge detail with a focusing magnifier'),'01 / '+t('Negativ','Negative'),t('Světlo se stává hmotou.','Light becomes matter.'),t('Emulze. Hustota. Zrno.','Emulsion. Density. Grain.'))}
@@ -1427,3 +1451,6 @@ function closeNewsArticle() {
   }
   $('#news-article-dialog').close();
 }
+
+// The intro retains its existing date and loading positions.
+document.querySelectorAll('.prague-intro-date,.prague-intro-logo-date').forEach(element=>{element.innerHTML=dateRulerMarkup();});
