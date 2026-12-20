@@ -1736,3 +1736,17 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 #archive-view .timeline .timeline-arrow svg { width:10px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
 #archive-view .timeline .timeline-controls #month-back, #archive-view .timeline .timeline-controls #month-forward { border-radius:50%; transition:background-color .18s ease,opacity .18s ease; }
 @media(hover:hover) { #archive-view .timeline .timeline-controls button:not(:disabled):hover { background:rgba(255,255,255,.1); } }
+
+/* Reveal the ruler toward the hovered arrow, without enlarging the control. */
+@property --ruler-left-reveal { syntax:'<number>'; inherits:true; initial-value:0; }
+@property --ruler-right-reveal { syntax:'<number>'; inherits:true; initial-value:0; }
+#archive-view .timeline { --ruler-left-reveal:0; --ruler-right-reveal:0; transition:--ruler-left-reveal .28s ease,--ruler-right-reveal .28s ease; }
+#archive-view .timeline .month-viewport { mask-image:linear-gradient(to right,rgba(0,0,0,var(--ruler-left-reveal)),#000 12%,#000 88%,rgba(0,0,0,var(--ruler-right-reveal))); }
+@media(hover:hover) {
+  #archive-view .timeline:has(#month-back:not(:disabled):hover) { --ruler-left-reveal:.85; }
+  #archive-view .timeline:has(#month-forward:not(:disabled):hover) { --ruler-right-reveal:.85; }
+  #archive-view .timeline .timeline-controls #month-back:not(:disabled):hover,
+  #archive-view .timeline .timeline-controls #month-forward:not(:disabled):hover { background:transparent; color:#fff; }
+}
+#archive-view .timeline .timeline-arrow { transition:color .22s ease; }
+@media(prefers-reduced-motion:reduce) { #archive-view .timeline { transition:none; } }
