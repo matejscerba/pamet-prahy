@@ -1558,3 +1558,9 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .projects-content > .projects-search input { width:100%; min-height:42px; padding:0 24px; font-size:11px; text-align:center; }
 .projects-content > .projects-search:focus-within { border-color:#7099cf; box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 0 1px rgba(112,153,207,.12); }
 @media(max-width:800px) { .projects-content > .projects-search { width:min(260px,100%); } }
+
+/* Keep project search available as the collection scrolls underneath. */
+.projects-content > .projects-search { position:sticky; top:12px; z-index:10; }
+.projects-page:not(.project-introduction) { padding-top:0; }
+.projects-page:not(.project-introduction) > .projects-content { padding-top:64px; }
+@media(max-width:800px) { .projects-page:not(.project-introduction) > .projects-content { padding-top:38px; } }
