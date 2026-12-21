@@ -1929,3 +1929,8 @@ body:has(#about-view:not([hidden])) { background:#030508; }
 
 /* Keep the reading surface still; animate light only during the intro. */
 #about-view::before, #about-view::after { animation:none; }
+
+/* Search occupies the same top slot as the map timeline. */
+.projects-page:not(.project-introduction) > .projects-content { padding-top:12px; }
+.projects-content > .projects-search { margin-bottom:56px; }
+@media(max-width:800px) { .projects-page:not(.project-introduction) > .projects-content { padding-top:10px; } .projects-content > .projects-search { top:10px; margin-bottom:40px; } }

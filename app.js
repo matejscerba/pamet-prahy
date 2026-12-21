@@ -1178,7 +1178,7 @@ function renderPragueProjects() {
   const symbol=document.createElement('span');symbol.className='projects-search-icon';symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
   const input=document.createElement('input');input.id='projects-search-input';input.type='search';input.autocomplete='off';input.placeholder=label.textContent;input.value=projectsSearchQuery;input.setAttribute('aria-controls','projects-card-list');
   const status=document.createElement('p');status.className='visually-hidden';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  form.append(label,symbol,input);content.append(form,status);
+  form.append(label,symbol,input);content.prepend(form);content.append(status);
   const list=document.createElement('div');list.className='projects-cards';list.id='projects-card-list';
   const photographed=places.filter(place=>place.history.some(event=>event.kind!=='planned' && event.photos?.length));
   function drawProjects(){
