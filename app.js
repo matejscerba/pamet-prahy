@@ -643,13 +643,19 @@ function openBuildingDescription() {
   dialog.style.paddingBottom = `${Math.max(0,(window.innerHeight-contentHeight)/2)}px`;
 }
 
-function renderBuildingYearNote(place) {
+async function renderBuildingYearNote(place, animate = false) {
   const note = $('#building-year-note');
   if (!note || !place) return;
+  const token=(note._transitionToken || 0)+1;note._transitionToken=token;
+  const motion=animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  note.getAnimations().forEach(animation=>animation.cancel());
+  if(motion){await note.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}).finished.catch(()=>{});if(note._transitionToken!==token || !note.isConnected)return;}
   note.lang = articleLanguage;
   note.setAttribute('aria-label', articleLanguage === 'en' ? 'About this year' : 'O tomto roce');
   note.innerHTML = buildingYearNoteMarkup(place, eventsForMonth(place,state.month));
   note.scrollTop = 0;
+  note.getAnimations().forEach(animation=>animation.cancel());
+  if(motion)note.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'});
 }
 
 function historyMarkup(place) {
@@ -659,7 +665,7 @@ function historyMarkup(place) {
   </section>`;
 }
 async function renderArchiveEvent(place, animate = false) {
-  renderBuildingYearNote(place);
+  renderBuildingYearNote(place, animate);
   const stage = $('#archive-stage');
   if (!stage) return;
   const event = eventsForMonth(place, state.month);
@@ -760,6 +766,7 @@ $('#explore-layout').hidden = true;
     if (openToken !== state.detailOpenToken || state.detailPlaceId !== placeId) return;
     $('#place-detail').classList.add('is-visible');
     if (showLoading) hideArchiveLoading();
+    revealTimeline();
   });
 });
   renderMonthTrack(true); updateMarkerStyles(); if (updateUrl) syncHash();
@@ -1071,12 +1078,19 @@ function renderCityNews() {
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
   prepareJournalEntrance();
 }
+function revealTimeline() {
+  const timeline=document.querySelector('#archive-view .timeline');
+  if(!timeline || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  timeline.getAnimations().forEach(animation=>animation.cancel());
+  timeline.animate([{opacity:0,transform:'translateY(-42px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'cubic-bezier(.16,1,.3,1)'});
+}
 function animateArchiveEntrance() {
   const archive=$('#archive-view'), intro=document.querySelector('#prague-intro');
   if(archive.hidden || document.documentElement.classList.contains('prague-intro-pending') || (intro && !intro.hidden && intro.dataset.phase!=='reveal')) return;
   archive.classList.remove('is-entering');
   void archive.offsetWidth;
   archive.classList.add('is-entering');
+  revealTimeline();
 }
 document.addEventListener('prague-intro-revealing',animateArchiveEntrance);
 document.addEventListener('prague-intro-finished',animateArchiveEntrance);
