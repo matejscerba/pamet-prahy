@@ -1294,14 +1294,14 @@ function renderAnalogArchive() {
   );
   const chapters=[
     {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['../laboratory-film-v1','negative-bridge']},
-    {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['film-drum','film-control','film-bath','film-rinse','film-wash']},
+    {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['film-rinse','film-drum','film-control','film-bath','film-wash']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
   const chapter=chapters.find(item=>item.id===location.hash.split('/')[1]);
   const chapterRecords=chapter?chapter.images.map(name=>records.find(record=>record[0]===name)):[];
   const chapterMenu=`<nav class="analog-section-nav" aria-label="${t('Části archivu','Archive sections')}">${chapters.map(item=>`<a href="#archiv/${item.id}" ${item===chapter?'aria-current="page"':''}>${item.label}</a>`).join('')}</nav>`;
   root.lang=english?'en':'cs';
-  const imagePath=name=>name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
+  const imagePath=name=>name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}${name.startsWith('film-')?'-v2':''}.jpg`;
   if(!chapter){
     root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/zaznam">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
     root.scrollTop=0;prepareImages(root);return;
