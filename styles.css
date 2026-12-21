@@ -1944,3 +1944,7 @@ body:has(#about-view:not([hidden])) { background:#030508; }
 @keyframes project-search-drop { from { opacity:0; transform:translateY(-42px); } to { opacity:1; transform:translateY(0); } }
 @media(max-width:800px) { .projects-content > .projects-search { margin-bottom:84px; } .projects-content > .projects-date-range { margin-bottom:72px; } }
 @media(prefers-reduced-motion:reduce) { .projects-content > .projects-search,.projects-content > :not(.projects-search) { animation:none; } }
+
+/* Keep the Projects heading clear of the cards without a date mark. */
+.projects-content > h1 { margin-bottom:96px; }
+@media(max-width:800px) { .projects-content > h1 { margin-bottom:72px; } }

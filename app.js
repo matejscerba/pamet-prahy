@@ -1172,7 +1172,6 @@ function renderPragueProjects() {
   root.replaceChildren();
   const content=document.createElement('div');content.className='projects-content';
   const heading=document.createElement('h1');heading.textContent=english?'Architectural and sociological projects shaping Prague':'Architektonické a sociologické projekty rozvíjející Prahu';content.append(heading);
-  const dates=document.createElement('p');dates.className='projects-date-range';dates.innerHTML=dateRulerMarkup();content.append(dates);
   const form=document.createElement('form');form.className='projects-search';form.setAttribute('role','search');
   const label=document.createElement('label');label.className='visually-hidden';label.htmlFor='projects-search-input';label.textContent=english?'Search projects':'Hledat projekt';
   const symbol=document.createElement('span');symbol.className='projects-search-icon';symbol.setAttribute('aria-hidden','true');symbol.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
