@@ -1286,7 +1286,7 @@ function renderAnalogArchive() {
   root.lang=english?'en':'cs';
   const imagePath=name=>name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
   if(!chapter){
-    root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}">${chapters.map(item=>`<a href="#archiv/${item.id}">${item.label}</a>`).join('')}</nav></div></section>`;
+    root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/zaznam">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
     root.scrollTop=0;prepareImages(root);return;
   }
   root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
@@ -1346,10 +1346,12 @@ function startMissionEntrance() {
 
 let cityPageLoadingAnimation = null;
 let citySectionRequest = 0;
+let analogPageTransition = null;
 async function setCitySection(section, updateUrl = true, forceLoading = false) {
   missionEntranceCancel?.();missionEntranceCancel=null;
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
   const request = ++citySectionRequest;
+  analogPageTransition?.cancel(); analogPageTransition = null;
   if(section==='archive' && updateUrl && state.detailPlaceId){forceLoading=true;closeDetail({updateUrl:false});}
   const news = section === 'news';
   const about = section === 'about' && Boolean($('#about-view'));
@@ -1394,7 +1396,16 @@ async function setCitySection(section, updateUrl = true, forceLoading = false) {
   } else if (projects) {
     renderPragueProjects();
   } else if (analog) {
+    const root = $('#analog-view');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && root.childElementCount) {
+      analogPageTransition = root.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in',fill:'forwards'});
+      await analogPageTransition.finished.catch(()=>{});
+      if(request !== citySectionRequest)return;
+    }
     renderAnalogArchive();
+    analogPageTransition?.cancel();
+    analogPageTransition = reduced ? null : root.animate([{opacity:0},{opacity:1}],{duration:650,easing:'ease-out'});
   } else if (about) {
     renderPragueAbout();
     if(updateUrl)startMissionEntrance();
