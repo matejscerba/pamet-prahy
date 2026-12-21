@@ -1753,3 +1753,11 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .app-shell:has(.place-detail:not([hidden])) .detail-view-navigation { position:absolute; top:24px; left:var(--timeline-gutter); min-height:36px; padding:0; z-index:21; }
   .detail-view-navigation .detail-back { font-size:12px; min-height:40px; padding:8px 4px; }
 }
+
+/* Mobile map keeps the project strip beneath the map. */
+@media(max-width:800px) {
+  .prague-page .explore-layout { grid-template-rows:minmax(0,1fr) 64px; }
+  .prague-page .explore-layout > .map-panel { grid-row:1; grid-column:1; }
+  .prague-page .explore-layout > .places-panel { grid-row:2; grid-column:1; }
+  .prague-page .app-shell:has(.explore-layout:not([hidden])) { padding-bottom:env(safe-area-inset-bottom,0px); }
+}
