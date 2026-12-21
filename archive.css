@@ -20,3 +20,7 @@
 .analog-opening-title { position:absolute; inset:auto 0 0; padding:60px 28px 26px; background:linear-gradient(transparent,rgba(0,0,0,.5)); }
 .analog-opening-title h1 { margin:0; color:#f0f0f0; font:400 16px/1.6 var(--mono); }
 @media(max-width:800px) { #analog-view .archive-simple { padding:20px 20px 0; } .archive-simple figure { height:60dvh; min-height:320px; } .archive-simple .analog-record-opening figure { height:60dvh; min-height:340px; max-height:600px; } .analog-opening-title { padding:44px 18px 18px; } .analog-opening-title h1 { font-size:14px; } .archive-simple .analog-process-text { padding-inline:4px; } }
+
+/* Center the archive title within the opening photograph. */
+.analog-opening-title { inset:0; display:grid; place-items:center; padding:24px; text-align:center; background:radial-gradient(ellipse at center,rgba(0,0,0,.24),transparent 65%); }
+@media(max-width:800px) { .analog-opening-title { padding:18px; } }
