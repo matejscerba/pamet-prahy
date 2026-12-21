@@ -694,7 +694,7 @@ async function renderArchiveEvent(place, animate = false) {
   if(animate){
     const image=stage.querySelector('img');
     if(image)await preloadPhoto(image.currentSrc || image.src);
-    await new Promise(resolve=>window.setTimeout(resolve,650));
+    await new Promise(resolve=>window.setTimeout(resolve,460));
     if(token===state.archiveRenderToken && stage.isConnected)releaseDescription();
   }
 }
