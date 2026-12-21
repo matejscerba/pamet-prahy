@@ -1896,3 +1896,11 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .mission-entrance::before { content:''; position:absolute; inset:-15%; background:radial-gradient(ellipse at 22% 25%,rgba(63,161,247,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(21,83,165,.2),transparent 44%); filter:blur(40px); pointer-events:none; }
 .mission-entrance-year { position:relative; font:400 clamp(56px,10vw,128px)/1 var(--mono); letter-spacing:.08em; font-variant-numeric:tabular-nums; }
 .mission-intro-active .topbar,.mission-intro-active #about-view .mission-scroll-story { opacity:0; }
+
+/* Use the familiar compact map ruler for the mission entrance. */
+.mission-entrance-timeline { position:relative; width:min(310px,calc(100vw - 48px)); height:68px; padding:5px 38px; border:1px solid #494949; border-radius:42px; background:rgba(18,18,18,.96); box-shadow:0 10px 32px rgba(0,0,0,.24); }
+.mission-entrance-year { position:absolute; top:8px; left:0; right:0; text-align:center; font:400 11px/16px var(--mono); letter-spacing:0; color:#3FA1F7; }
+.mission-entrance-viewport { height:28px; margin-top:24px; overflow:hidden; mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent); }
+.mission-entrance-track { display:flex; gap:7px; height:26px; width:max-content; will-change:transform; }
+.mission-entrance-track i { display:block; flex:0 0 1px; width:1px; height:26px; background:#777; }
+.mission-entrance-pointer { position:absolute; top:27px; left:50%; width:1px; height:30px; background:#3FA1F7; }

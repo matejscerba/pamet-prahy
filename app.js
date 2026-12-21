@@ -1300,7 +1300,13 @@ function startMissionEntrance() {
   if(!root || root.hidden)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay=document.createElement('div');overlay.className='mission-entrance';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','2026–2100');
-  const year=document.createElement('span');year.className='mission-entrance-year';year.setAttribute('aria-hidden','true');year.textContent=reduced?'2100':'2026';overlay.append(year);document.body.append(overlay);
+  const ruler=document.createElement('div');ruler.className='mission-entrance-timeline';ruler.setAttribute('aria-hidden','true');
+  const year=document.createElement('span');year.className='mission-entrance-year';year.textContent=reduced?'2100':'2026';
+  const viewport=document.createElement('div');viewport.className='mission-entrance-viewport';
+  const track=document.createElement('div');track.className='mission-entrance-track';track.innerHTML='<i></i>'.repeat(115);viewport.append(track);
+  const pointer=document.createElement('span');pointer.className='mission-entrance-pointer';ruler.append(year,viewport,pointer);overlay.append(ruler);document.body.append(overlay);
+  const positionRuler=progress=>{track.style.transform=`translateX(${viewport.clientWidth/2-(20+74*progress)*8-.5}px)`;};positionRuler(reduced?1:0);
+
   document.documentElement.classList.add('mission-intro-active');root.inert=true;header.inert=true;
   let cancelled=false,frame=0,timer=0;const animations=[];
   missionEntranceCancel=()=>{cancelled=true;cancelAnimationFrame(frame);clearTimeout(timer);animations.forEach(animation=>animation.cancel());overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;header.inert=false;};
@@ -1311,9 +1317,9 @@ function startMissionEntrance() {
     if(!cancelled)header.inert=false;
   };
   if(reduced){timer=setTimeout(reveal,200);return;}
-  animations.push(year.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:500,easing:'ease-out'}));
+  animations.push(ruler.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'}));
   const started=performance.now();
-  const tick=now=>{if(cancelled)return;const progress=Math.min(1,(now-started)/2200),eased=1-Math.pow(1-progress,2);year.textContent=String(2026+Math.floor(74*eased));if(progress<1)frame=requestAnimationFrame(tick);else{year.textContent='2100';timer=setTimeout(reveal,300);}};
+  const tick=now=>{if(cancelled)return;const progress=Math.min(1,(now-started)/2200),eased=1-Math.pow(1-progress,2);year.textContent=String(2026+Math.floor(74*eased));positionRuler(eased);if(progress<1)frame=requestAnimationFrame(tick);else{year.textContent='2100';timer=setTimeout(reveal,300);}};
   frame=requestAnimationFrame(tick);
 }
 
