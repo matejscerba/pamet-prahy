@@ -1274,7 +1274,7 @@ function renderAnalogArchive() {
   ];
   root.lang=english?'en':'cs';
   const imagePath=name=>name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
-  root.innerHTML=`<article class="archive-experience archive-simple"><h1 class="visually-hidden">${t('Archiv','Archive')}</h1>${records.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/></figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
+  root.innerHTML=`<article class="archive-experience archive-simple">${records.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${t('Analogový archiv','Analog archive')}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
   root.scrollTop=0;prepareImages(root);
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.classList.add('analog-motion');
