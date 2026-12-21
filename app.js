@@ -1275,9 +1275,26 @@ function renderAnalogArchive() {
   records.push(['storage-hands',t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive'),
     'Každý negativ potřebuje obal vhodný pro fotografický materiál a jednoznačné označení. Datum, místo a souvislosti propojují fyzický originál s katalogem. Šetrná manipulace, oddělené ukládání negativů a zvětšenin a stabilní prostředí pomáhají zachovat obraz i možnost dohledat jeho původ.',
     'Every negative needs an enclosure suitable for photographic material and an unambiguous identifier. The date, location and context connect the physical original to its catalogue record. Careful handling, separate storage for negatives and prints, and a stable environment help preserve both the image and its provenance.']);
+  records.push(
+    ['film-drum',t('Rotační buben pro zpracování filmu','A rotary drum for film processing'),
+      'Film se zakládá do světlotěsného bubnu v úplné tmě. Při zpracování se lázně dostávají k citlivé emulzi a rovnoměrný pohyb pomáhá zajistit stejné podmínky po celé ploše negativu.',
+      'Film is loaded into a light-tight drum in complete darkness. During processing, the baths reach the sensitive emulsion, while even movement helps maintain consistent conditions across the negative.'],
+    ['film-control',t('Ovládání filmového procesoru','The film processor controls'),
+      'Teplota, čas a pohyb lázní ovlivňují výsledek vyvolání. Kontrolovaný postup umožňuje zpracovat každý film podle jeho vlastností a použité chemie. Péče o budoucí archivní záznam tak začíná dávno před uložením negativu.',
+      'Temperature, time and the movement of the baths affect development. A controlled process allows each film to be treated according to its properties and the chemistry used. Care for the future archive record begins long before the negative is stored.'],
+    ['film-bath',t('Filmové pásy v kapalině','Film strips in liquid'),
+      'Chemické zpracování proměňuje latentní obraz v trvalý fotografický záznam. U klasického černobílého filmu vývojka vytváří obraz z kovového stříbra a ustalovač odstraní zbývající světlocitlivé soli. Každý materiál vyžaduje odpovídající postup.',
+      'Chemical processing turns the latent image into a physical photographic record. In conventional black-and-white film, developer forms an image of metallic silver and fixer removes the remaining light-sensitive salts. Each material requires an appropriate process.'],
+    ['film-rinse',t('Manipulace s filmem při praní','Handling film during washing'),
+      'Po zpracování je potřeba odstranit zbytky lázní a s mokrou emulzí zacházet šetrně. Film zůstává na cívce, která odděluje jednotlivé závity. Čistota a opatrná manipulace pomáhají předejít poškození obrazu.',
+      'After processing, residual chemicals must be removed and the wet emulsion handled carefully. The reel keeps the turns of film separated. Cleanliness and careful handling help prevent damage to the image.'],
+    ['film-wash',t('Závěrečné praní filmu','The final film wash'),
+      'Důkladné praní je součástí dlouhodobého uchování fotografie. Jeho postup musí odpovídat konkrétnímu filmu a zpracování. Po usušení v čistém prostředí může negativ dostat ochranný obal a místo v archivu; stabilní podmínky pak pomáhají zachovat jej pro další generace.',
+      'Thorough washing is part of the photograph’s long-term preservation. The method must suit the particular film and process. After drying in a clean environment, the negative can be placed in a protective enclosure and stored in the archive, where stable conditions help preserve it for future generations.']
+  );
   const chapters=[
-    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový archiv','Analog archive'),images:['../laboratory-film-v1','negative-bridge']},
-    {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['chemistry','grain-focus','red-light','test-strip','print-wash']},
+    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['../laboratory-film-v1','negative-bridge']},
+    {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['film-drum','film-control','film-bath','film-rinse','film-wash']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
   const chapter=chapters.find(item=>item.id===location.hash.split('/')[1]);
