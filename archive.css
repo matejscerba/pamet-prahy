@@ -1,0 +1,14 @@
+/* Monochrome archive photography and its minimal reading layout. */
+#analog-view .archive-experience img { filter:grayscale(1); }
+/* Archiv: photographs and a single quiet passage of text. */
+#analog-view .archive-simple { background:#080808; }
+.archive-simple .analog-record { margin:0; }
+.archive-simple figure { width:100%; height:82dvh; min-height:480px; max-height:1000px; margin:0; background:#080808; overflow:hidden; }
+.archive-simple figure img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
+.archive-simple .analog-record-opening figure { height:calc(100dvh - 61px); }
+.archive-simple .analog-record-opening img { object-position:50% 35%; }
+.archive-simple .analog-process-text { max-width:824px; margin:0 auto; padding:88px 72px 100px; color:#e7e7e7; }
+.archive-simple .analog-process-text p { margin:0; font:400 13px/2 var(--mono); letter-spacing:.015em; }
+.analog-motion .archive-simple [data-archive-reveal] { transform:none; transition:opacity .7s ease; }
+@media(max-width:800px) { .archive-simple figure { height:70dvh; min-height:360px; max-height:760px; } .archive-simple .analog-record-opening figure { height:calc(100dvh - 104px); } .archive-simple .analog-process-text { padding:56px 24px 64px; } .archive-simple .analog-process-text p { font-size:12px; line-height:1.9; } .archive-simple .analog-record-opening img { object-position:50% 43%; } }
+@media(prefers-reduced-motion:reduce) { .analog-motion .archive-simple [data-archive-reveal] { opacity:1; transition:none; } }
