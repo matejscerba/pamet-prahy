@@ -1948,3 +1948,10 @@ body:has(#about-view:not([hidden])) { background:#030508; }
 /* Keep the Projects heading clear of the cards without a date mark. */
 .projects-content > h1 { margin-bottom:96px; }
 @media(max-width:800px) { .projects-content > h1 { margin-bottom:72px; } }
+
+/* A quieter archival palette, with only a low blue undertone. */
+#about-view, body:has(#about-view:not([hidden])), .mission-entrance { background:#242424; }
+#about-view::before { inset:61px 0 0; transform:none; opacity:1; background:radial-gradient(ellipse 85% 32% at 50% 108%,rgba(63,161,247,.08),transparent 75%); filter:blur(28px); }
+.mission-entrance::before { inset:0 -10% -15%; background:radial-gradient(ellipse 85% 32% at var(--entry-light-center-x,50%) 108%,rgba(63,161,247,.09),transparent 75%); filter:blur(28px); }
+.mission-entrance::after { background:radial-gradient(ellipse 75% 25% at 65% 115%,rgba(63,161,247,.035),transparent 75%); }
+@media(max-width:800px) { #about-view::before { top:104px; } }
