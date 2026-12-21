@@ -1808,3 +1808,6 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #places-list .place-card-title { text-align:right; }
   #places-list .place-card-side { align-items:stretch; }
 }
+
+/* Reveal the map ruler only after the returning header has settled. */
+.city-entering #archive-view .timeline { visibility:hidden; pointer-events:none; }
