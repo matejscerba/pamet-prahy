@@ -1778,3 +1778,12 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .project-stage-copy strong { font-size:11px; font-weight:400; line-height:1.6; }
 @media(max-width:800px) { .project-intro-back { top:18px; left:18px; font-size:11px; } .project-intro-stages { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .project-stage-year,.project-stage-copy { padding-inline:12px; } }
 @media(max-width:360px) { .project-intro-stages { grid-template-columns:1fr; } }
+
+/* Inset stage photographs and restrained tile feedback. */
+.project-stage-link { padding:10px 10px 18px; border:1px solid #252525; border-radius:3px; transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+.project-stage-year,.project-stage-copy { padding-inline:6px; }
+.project-stage-year { font-size:12px; }
+@media(hover:hover) { .project-stage-link:hover { transform:translateY(-3px); border-color:#505050; box-shadow:0 10px 24px rgba(0,0,0,.24); } }
+.project-stage-link:focus-visible { outline:2px solid #3FA1F7; outline-offset:3px; }
+@media(max-width:800px) { .project-stage-link { padding:8px 8px 16px; } .project-stage-year { font-size:11px; } .project-stage-year,.project-stage-copy { padding-inline:4px; } }
+@media(prefers-reduced-motion:reduce) { .project-stage-link { transition:none; } .project-stage-link:hover { transform:none; } }
