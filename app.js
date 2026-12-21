@@ -1237,7 +1237,7 @@ const paragraphs = english ? [
   root.scrollTop=0;
   const scenes=[...stage.children], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame=0;
-  const update=()=>{frame=0;if(!root.isConnected || root.hidden)return;const maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);const progress=root.scrollTop/maxScroll*(scenes.length-1);scenes.forEach((scene,index)=>{const delta=index-progress,distance=Math.abs(delta);scene.style.opacity=String(Math.max(0,1-distance*.82));scene.style.translate='';scene.style.transform=`translateY(${delta*stage.clientHeight*.38}px) rotateX(${-delta*6}deg) translateZ(${-Math.min(distance,2)*15}px)`;scene.style.pointerEvents=distance<.48?'auto':'none';scene.setAttribute('aria-hidden',String(distance>=.48));scene.inert=distance>=.48;});};
+  const update=()=>{frame=0;if(!root.isConnected || root.hidden)return;const maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);const progress=root.scrollTop/maxScroll*(scenes.length-1);scenes.forEach((scene,index)=>{const delta=index-progress,distance=Math.abs(delta);scene.style.opacity=String(Math.max(0,1-distance*.82));scene.style.translate='';scene.style.transform=`translateY(${delta*stage.clientHeight*.35-(index===0?18:0)}px) rotateX(${-delta*6}deg) translateZ(${-Math.min(distance,2)*15}px)`;scene.style.pointerEvents=distance<.48?'auto':'none';scene.setAttribute('aria-hidden',String(distance>=.48));scene.inert=distance>=.48;});};
   const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update);};
   if(!reduced){root.addEventListener('scroll',onScroll,{passive:true});update();}
   root._missionScrollCleanup=()=>{root.removeEventListener('scroll',onScroll);if(frame)cancelAnimationFrame(frame);};
@@ -1294,12 +1294,27 @@ function renderAnalogArchive() {
 
 
 let missionEntranceCancel = null;
+let lastMissionLightVariant = -1;
 function startMissionEntrance() {
   missionEntranceCancel?.();
   const root=document.querySelector('#about-view'), header=document.querySelector('.topbar');
   if(!root || root.hidden)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay=document.createElement('div');overlay.className='mission-entrance';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','2026–2100');
+  const lightVariant=lastMissionLightVariant<0?Math.floor(Math.random()*10):(lastMissionLightVariant+1+Math.floor(Math.random()*9))%10;
+  lastMissionLightVariant=lightVariant;overlay.dataset.lightVariant=String(lightVariant);
+  const lightAngle=lightVariant*Math.PI/5;
+  const lightValues={
+    '--entry-light-from-x':`${Math.cos(lightAngle)*-14}%`,
+    '--entry-light-from-y':`${Math.sin(lightAngle)*-12}%`,
+    '--entry-light-to-x':`${Math.cos(lightAngle+.6)*16}%`,
+    '--entry-light-to-y':`${Math.sin(lightAngle+.6)*14}%`,
+    '--entry-light-turn-from':`${-10+lightVariant*2}deg`,
+    '--entry-light-turn-to':`${14-lightVariant*2}deg`,
+    '--entry-light-center-x':`${18+(lightVariant*11)%65}%`,
+    '--entry-light-center-y':`${20+(lightVariant*7)%55}%`
+  };
+  Object.entries(lightValues).forEach(([name,value])=>overlay.style.setProperty(name,value));
   const ruler=document.createElement('div');ruler.className='mission-entrance-timeline';ruler.setAttribute('aria-hidden','true');
   const year=document.createElement('span');year.className='mission-entrance-year';year.textContent=reduced?'2100':'2026';
   const viewport=document.createElement('div');viewport.className='mission-entrance-viewport';

@@ -1915,3 +1915,11 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 
 /* The mission entrance keeps only the year, ticks and position line. */
 .mission-entrance-timeline { border:0; border-radius:0; background:transparent; box-shadow:none; }
+
+/* Ten coordinated light paths, selected independently of the year timing. */
+.mission-entrance::before { background:radial-gradient(ellipse at var(--entry-light-center-x,18%) var(--entry-light-center-y,28%),rgba(63,161,247,.28),transparent 40%),radial-gradient(ellipse at 78% 68%,rgba(21,83,165,.32),transparent 42%); }
+@keyframes mission-entry-light { from { transform:translate3d(var(--entry-light-from-x,-12%),var(--entry-light-from-y,-10%),0) rotate(var(--entry-light-turn-from,-8deg)); opacity:.5; } to { transform:translate3d(var(--entry-light-to-x,15%),var(--entry-light-to-y,12%),0) rotate(var(--entry-light-turn-to,12deg)); opacity:1; } }
+@keyframes mission-entry-light-second { from { transform:translate3d(var(--entry-light-to-x,12%),var(--entry-light-from-y,8%),0); opacity:.3; } to { transform:translate3d(var(--entry-light-from-x,-16%),var(--entry-light-to-y,-12%),0); opacity:.9; } }
+
+#about-view .mission-scroll-story { min-height:350svh; }
+@media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } }
