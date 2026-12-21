@@ -1904,3 +1904,11 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .mission-entrance-track { display:flex; gap:7px; height:26px; width:max-content; will-change:transform; }
 .mission-entrance-track i { display:block; flex:0 0 1px; width:1px; height:26px; background:#777; }
 .mission-entrance-pointer { position:absolute; top:27px; left:50%; width:1px; height:30px; background:#3FA1F7; }
+
+/* More active light during the intro, settling into the quieter mission haze. */
+.mission-entrance::before { opacity:.9; animation:mission-entry-light 3s ease-in-out infinite alternate; background:radial-gradient(ellipse at 18% 28%,rgba(63,161,247,.28),transparent 40%),radial-gradient(ellipse at 78% 68%,rgba(21,83,165,.32),transparent 42%); }
+.mission-entrance::after { content:''; position:absolute; inset:-20%; pointer-events:none; background:radial-gradient(ellipse at 60% 30%,rgba(63,161,247,.16),transparent 42%); filter:blur(45px); animation:mission-entry-light-second 2.4s ease-in-out infinite alternate; }
+.mission-entrance-timeline { z-index:1; }
+@keyframes mission-entry-light { from { transform:translate3d(-12%,-10%,0) rotate(-8deg); opacity:.5; } to { transform:translate3d(15%,12%,0) rotate(12deg); opacity:1; } }
+@keyframes mission-entry-light-second { from { transform:translate3d(12%,8%,0); opacity:.3; } to { transform:translate3d(-16%,-12%,0); opacity:.9; } }
+@media(prefers-reduced-motion:reduce) { .mission-entrance::before,.mission-entrance::after { animation:none; } }

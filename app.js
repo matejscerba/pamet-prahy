@@ -1305,21 +1305,22 @@ function startMissionEntrance() {
   const viewport=document.createElement('div');viewport.className='mission-entrance-viewport';
   const track=document.createElement('div');track.className='mission-entrance-track';track.innerHTML='<i></i>'.repeat(115);viewport.append(track);
   const pointer=document.createElement('span');pointer.className='mission-entrance-pointer';ruler.append(year,viewport,pointer);overlay.append(ruler);document.body.append(overlay);
-  const positionRuler=progress=>{track.style.transform=`translateX(${viewport.clientWidth/2-(20+74*progress)*8-.5}px)`;};positionRuler(reduced?1:0);
+  const positionRuler=progress=>{track.style.transform=`translateX(${viewport.clientWidth/2-(94-74*progress)*8-.5}px)`;};positionRuler(reduced?1:0);
 
   document.documentElement.classList.add('mission-intro-active');root.inert=true;header.inert=true;
   let cancelled=false,frame=0,timer=0;const animations=[];
   missionEntranceCancel=()=>{cancelled=true;cancelAnimationFrame(frame);clearTimeout(timer);animations.forEach(animation=>animation.cancel());overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;header.inert=false;};
   const reveal=async()=>{
-    const fade=overlay.animate([{opacity:1},{opacity:0}],{duration:reduced?0:450,fill:'forwards',easing:'ease-out'});animations.push(fade);await fade.finished.catch(()=>{});if(cancelled)return;
+    if(!reduced)animations.push(root.querySelector('.mission-scroll-story').animate([{opacity:0},{opacity:1}],{duration:950,delay:80,fill:'both',easing:'ease-in-out'}));
+    const fade=overlay.animate([{opacity:1},{opacity:0}],{duration:reduced?0:850,fill:'forwards',easing:'ease-in-out'});animations.push(fade);await fade.finished.catch(()=>{});if(cancelled)return;
     overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;
-    if(!reduced){animations.push(root.querySelector('.mission-scroll-story').animate([{opacity:0},{opacity:1}],{duration:550,easing:'ease-out'}));const menu=header.animate([{opacity:0},{opacity:1}],{duration:400,delay:250,fill:'backwards',easing:'ease-out'});animations.push(menu);await menu.finished.catch(()=>{});}
+    if(!reduced){const menu=header.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],{duration:480,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'});animations.push(menu);await menu.finished.catch(()=>{});}
     if(!cancelled)header.inert=false;
   };
   if(reduced){timer=setTimeout(reveal,200);return;}
   animations.push(ruler.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'}));
   const started=performance.now();
-  const tick=now=>{if(cancelled)return;const progress=Math.min(1,(now-started)/2200),eased=1-Math.pow(1-progress,2);year.textContent=String(2026+Math.floor(74*eased));positionRuler(eased);if(progress<1)frame=requestAnimationFrame(tick);else{year.textContent='2100';timer=setTimeout(reveal,300);}};
+  const tick=now=>{if(cancelled)return;const progress=Math.min(1,(now-started)/2200),eased=1-Math.pow(1-progress,2);year.textContent=String(2026+Math.floor(74*eased));positionRuler(eased);if(progress<1)frame=requestAnimationFrame(tick);else{year.textContent='2100';timer=setTimeout(reveal,180);}};
   frame=requestAnimationFrame(tick);
 }
 
