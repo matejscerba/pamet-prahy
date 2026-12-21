@@ -24,3 +24,10 @@
 /* Center the archive title within the opening photograph. */
 .analog-opening-title { inset:0; display:grid; place-items:center; padding:24px; text-align:center; background:radial-gradient(ellipse at center,rgba(0,0,0,.24),transparent 65%); }
 @media(max-width:800px) { .analog-opening-title { padding:18px; } }
+
+/* A compact chapter switch, positioned like the map timeline. */
+.analog-section-nav { position:sticky; top:12px; z-index:30; display:flex; align-items:center; width:max-content; max-width:calc(100% - 40px); min-height:44px; margin:12px auto 0; padding:3px 8px; border:1px solid #494949; border-radius:999px; background:rgba(20,20,20,.97); box-shadow:0 8px 24px rgba(0,0,0,.2); }
+.analog-section-nav a { display:flex; align-items:center; justify-content:center; min-height:36px; padding:6px 16px; color:#888; font:10px/1.5 var(--mono); white-space:nowrap; text-decoration:none; transition:color .18s ease; }
+.analog-section-nav a[aria-current],.analog-section-nav a:hover { color:#eee; }
+.analog-section-nav a:focus-visible { outline:1px solid #3FA1F7; outline-offset:-2px; border-radius:20px; }
+@media(max-width:800px) { .analog-section-nav { top:10px; margin-top:10px; padding-inline:4px; max-width:calc(100% - 24px); } .analog-section-nav a { padding-inline:10px; font-size:9px; } }

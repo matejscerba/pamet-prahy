@@ -1272,9 +1272,20 @@ function renderAnalogArchive() {
       'Dobře zpracovaný stříbrný obraz může při vhodné péči přetrvat po generace. Potřebuje ochranný obal, šetrnou manipulaci a chladné, suché, stabilní prostředí. Spolu s místem, datem a popisem uchováváme také digitální kopii, aby bylo možné fotografii prohlížet bez opakované manipulace s originálem.',
       'A well-processed silver image can endure for generations with suitable care. It needs protective enclosures, careful handling and a cool, dry, stable environment. Alongside its location, date and description, a digital copy allows access without repeatedly handling the original.']
   ];
+  records.push(['storage-hands',t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive'),
+    'Každý negativ potřebuje obal vhodný pro fotografický materiál a jednoznačné označení. Datum, místo a souvislosti propojují fyzický originál s katalogem. Šetrná manipulace, oddělené ukládání negativů a zvětšenin a stabilní prostředí pomáhají zachovat obraz i možnost dohledat jeho původ.',
+    'Every negative needs an enclosure suitable for photographic material and an unambiguous identifier. The date, location and context connect the physical original to its catalogue record. Careful handling, separate storage for negatives and prints, and a stable environment help preserve both the image and its provenance.']);
+  const chapters=[
+    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový archiv','Analog archive'),images:['../laboratory-film-v1','negative-bridge']},
+    {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['chemistry','grain-focus','red-light','test-strip','print-wash']},
+    {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
+  ];
+  const chapter=chapters.find(item=>item.id===location.hash.split('/')[1]) || chapters[0];
+  const chapterRecords=chapter.images.map(name=>records.find(record=>record[0]===name));
+  const chapterMenu=`<nav class="analog-section-nav" aria-label="${t('Části archivu','Archive sections')}">${chapters.map(item=>`<a href="#archiv/${item.id}" ${item===chapter?'aria-current="page"':''}>${item.label}</a>`).join('')}</nav>`;
   root.lang=english?'en':'cs';
-  const imagePath=name=>name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
-  root.innerHTML=`<article class="archive-experience archive-simple">${records.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${t('Analogový archiv','Analog archive')}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
+  const imagePath=name=>name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
+  root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
   root.scrollTop=0;prepareImages(root);
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.classList.add('analog-motion');
@@ -1397,7 +1408,7 @@ document.querySelectorAll('[data-city-view]').forEach(button => button.addEventL
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);
 $('#news-article-dialog').addEventListener('click',event=>{ if(event.target !== event.currentTarget)return; const box=event.currentTarget.getBoundingClientRect(); if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.currentTarget.close(); });
-function citySectionFromHash() { if (location.hash === '#archiv' && $('#analog-view')) return 'analog'; if ((location.hash === '#projects' || location.hash.startsWith('#project/')) && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
+function citySectionFromHash() { if ((location.hash === '#archiv' || location.hash.startsWith('#archiv/')) && $('#analog-view')) return 'analog'; if ((location.hash === '#projects' || location.hash.startsWith('#project/')) && $('#projects-view')) return 'projects'; return location.hash === '#about' && $('#about-view') ? 'about' : isJournalHash() ? 'news' : 'archive'; }
 window.addEventListener('hashchange',()=>setCitySection(citySectionFromHash(),false));
 if (citySectionFromHash() !== 'archive') setCitySection(citySectionFromHash(),false);
 
