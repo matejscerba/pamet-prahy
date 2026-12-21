@@ -1761,3 +1761,6 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .prague-page .explore-layout > .places-panel { grid-row:2; grid-column:1; }
   .prague-page .app-shell:has(.explore-layout:not([hidden])) { padding-bottom:env(safe-area-inset-bottom,0px); }
 }
+@media(max-width:800px) {
+  .prague-page .app-shell:has(.explore-layout:not([hidden])) { height:calc(100dvh - 104px); min-height:0; max-height:calc(100dvh - 104px); flex:1 1 0; overflow:hidden; }
+}
