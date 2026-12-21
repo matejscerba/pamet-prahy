@@ -1795,3 +1795,16 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   .prague-page .explore-layout > .places-panel { position:absolute; left:0; right:0; bottom:12px; height:64px; z-index:600; }
   .prague-page .explore-layout > .places-panel .places-scroll { height:64px; }
 }
+
+/* Give the phone card strip more presence and a soft separation from the map. */
+@media(max-width:800px) {
+  .prague-page .explore-layout > .places-panel,
+  .prague-page .explore-layout > .places-panel .places-scroll { height:80px; }
+  .prague-page .explore-layout > .places-panel { isolation:isolate; }
+  .prague-page .explore-layout > .places-panel::before { content:''; position:absolute; inset:-40px -12px -12px; z-index:-1; pointer-events:none; background:linear-gradient(to bottom,transparent,rgba(36,36,36,.78) 42%,#242424 100%); }
+  #places-list .place-card { height:80px; min-height:80px; }
+  #places-list .place-card-main { grid-template-columns:72px minmax(0,1fr); gap:8px; padding:4px 8px; }
+  #places-list .place-image-wrap { width:72px; height:72px; }
+  #places-list .place-card-title { text-align:right; }
+  #places-list .place-card-side { align-items:stretch; }
+}
