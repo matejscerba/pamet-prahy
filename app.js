@@ -643,19 +643,21 @@ function openBuildingDescription() {
   dialog.style.paddingBottom = `${Math.max(0,(window.innerHeight-contentHeight)/2)}px`;
 }
 
-async function renderBuildingYearNote(place, animate = false) {
+async function renderBuildingYearNote(place, animate = false, imageReady = Promise.resolve()) {
   const note = $('#building-year-note');
   if (!note || !place) return;
   const token=(note._transitionToken || 0)+1;note._transitionToken=token;
   const motion=animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   note.getAnimations().forEach(animation=>animation.cancel());
   if(motion){await note.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}).finished.catch(()=>{});if(note._transitionToken!==token || !note.isConnected)return;}
+  await imageReady;
+  if(note._transitionToken!==token || !note.isConnected)return;
   note.lang = articleLanguage;
   note.setAttribute('aria-label', articleLanguage === 'en' ? 'About this year' : 'O tomto roce');
   note.innerHTML = buildingYearNoteMarkup(place, eventsForMonth(place,state.month));
   note.scrollTop = 0;
   note.getAnimations().forEach(animation=>animation.cancel());
-  if(motion)note.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'});
+  if(motion)note.animate([{opacity:0},{opacity:1}],{duration:650,easing:'ease-out'});
 }
 
 function historyMarkup(place) {
@@ -665,7 +667,9 @@ function historyMarkup(place) {
   </section>`;
 }
 async function renderArchiveEvent(place, animate = false) {
-  renderBuildingYearNote(place, animate);
+  let releaseDescription;
+  const imageReady=animate?new Promise(resolve=>{releaseDescription=resolve;}):Promise.resolve();
+  renderBuildingYearNote(place, animate, imageReady);
   const stage = $('#archive-stage');
   if (!stage) return;
   const event = eventsForMonth(place, state.month);
@@ -687,6 +691,12 @@ async function renderArchiveEvent(place, animate = false) {
   stage.innerHTML = archiveLayerMarkup(event);
   prepareImages(stage);
   setupPhotoViewer(stage);
+  if(animate){
+    const image=stage.querySelector('img');
+    if(image)await preloadPhoto(image.currentSrc || image.src);
+    await new Promise(resolve=>window.setTimeout(resolve,650));
+    if(token===state.archiveRenderToken && stage.isConnected)releaseDescription();
+  }
 }
 function syncHash() {
   const next = state.detailPlaceId ? `#place/${state.detailPlaceId}` : "#archive";
