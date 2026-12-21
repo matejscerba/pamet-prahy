@@ -1293,9 +1293,34 @@ function renderAnalogArchive() {
 }
 
 
+let missionEntranceCancel = null;
+function startMissionEntrance() {
+  missionEntranceCancel?.();
+  const root=document.querySelector('#about-view'), header=document.querySelector('.topbar');
+  if(!root || root.hidden)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const overlay=document.createElement('div');overlay.className='mission-entrance';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','2026–2100');
+  const year=document.createElement('span');year.className='mission-entrance-year';year.setAttribute('aria-hidden','true');year.textContent=reduced?'2100':'2026';overlay.append(year);document.body.append(overlay);
+  document.documentElement.classList.add('mission-intro-active');root.inert=true;header.inert=true;
+  let cancelled=false,frame=0,timer=0;const animations=[];
+  missionEntranceCancel=()=>{cancelled=true;cancelAnimationFrame(frame);clearTimeout(timer);animations.forEach(animation=>animation.cancel());overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;header.inert=false;};
+  const reveal=async()=>{
+    const fade=overlay.animate([{opacity:1},{opacity:0}],{duration:reduced?0:450,fill:'forwards',easing:'ease-out'});animations.push(fade);await fade.finished.catch(()=>{});if(cancelled)return;
+    overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;
+    if(!reduced){animations.push(root.querySelector('.mission-scroll-story').animate([{opacity:0},{opacity:1}],{duration:550,easing:'ease-out'}));const menu=header.animate([{opacity:0},{opacity:1}],{duration:400,delay:250,fill:'backwards',easing:'ease-out'});animations.push(menu);await menu.finished.catch(()=>{});}
+    if(!cancelled)header.inert=false;
+  };
+  if(reduced){timer=setTimeout(reveal,200);return;}
+  animations.push(year.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:500,easing:'ease-out'}));
+  const started=performance.now();
+  const tick=now=>{if(cancelled)return;const progress=Math.min(1,(now-started)/2200),eased=1-Math.pow(1-progress,2);year.textContent=String(2026+Math.floor(74*eased));if(progress<1)frame=requestAnimationFrame(tick);else{year.textContent='2100';timer=setTimeout(reveal,300);}};
+  frame=requestAnimationFrame(tick);
+}
+
 let cityPageLoadingAnimation = null;
 let citySectionRequest = 0;
 async function setCitySection(section, updateUrl = true, forceLoading = false) {
+  missionEntranceCancel?.();missionEntranceCancel=null;
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
   const request = ++citySectionRequest;
   if(section==='archive' && updateUrl && state.detailPlaceId){forceLoading=true;closeDetail({updateUrl:false});}
@@ -1345,6 +1370,7 @@ async function setCitySection(section, updateUrl = true, forceLoading = false) {
     renderAnalogArchive();
   } else if (about) {
     renderPragueAbout();
+    if(updateUrl)startMissionEntrance();
   } else {
     renderMonthTrack(false); state.map?.invalidateSize();
     if (!state.detailPlaceId) { renderPlaces(true); updateMarkerStyles(true); }

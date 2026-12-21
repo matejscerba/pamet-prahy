@@ -1890,3 +1890,9 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 @keyframes back-control-fade { from { opacity:0; } to { opacity:1; } }
 .project-content-ready .project-introduction-content > .project-intro-back { animation:back-control-fade .3s .75s ease-out both; }
 @media(prefers-reduced-motion:reduce) { .project-content-ready .project-introduction-content > .project-intro-back { animation:none; opacity:1; } }
+
+/* Full-screen journey into the mission, followed by its navigation. */
+.mission-entrance { position:fixed; inset:0; z-index:20000; display:grid; place-items:center; background:#030508; color:#f0f3f6; touch-action:none; overflow:hidden; }
+.mission-entrance::before { content:''; position:absolute; inset:-15%; background:radial-gradient(ellipse at 22% 25%,rgba(63,161,247,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(21,83,165,.2),transparent 44%); filter:blur(40px); pointer-events:none; }
+.mission-entrance-year { position:relative; font:400 clamp(56px,10vw,128px)/1 var(--mono); letter-spacing:.08em; font-variant-numeric:tabular-nums; }
+.mission-intro-active .topbar,.mission-intro-active #about-view .mission-scroll-story { opacity:0; }
