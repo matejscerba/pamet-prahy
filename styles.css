@@ -1934,3 +1934,13 @@ body:has(#about-view:not([hidden])) { background:#030508; }
 .projects-page:not(.project-introduction) > .projects-content { padding-top:12px; }
 .projects-content > .projects-search { margin-bottom:56px; }
 @media(max-width:800px) { .projects-page:not(.project-introduction) > .projects-content { padding-top:10px; } .projects-content > .projects-search { top:10px; margin-bottom:40px; } }
+
+/* Search drops from the menu; the introduction has more breathing room. */
+.projects-page:not([hidden]) .projects-content { animation:none; }
+.projects-content > .projects-search { animation:project-search-drop .48s cubic-bezier(.16,1,.3,1) both; margin-bottom:104px; }
+.projects-content > :not(.projects-search) { animation:news-arrive .65s .08s cubic-bezier(.16,1,.3,1) both; }
+.projects-content > h1 { margin-bottom:18px; }
+.projects-content > .projects-date-range { margin-bottom:96px; }
+@keyframes project-search-drop { from { opacity:0; transform:translateY(-42px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:800px) { .projects-content > .projects-search { margin-bottom:84px; } .projects-content > .projects-date-range { margin-bottom:72px; } }
+@media(prefers-reduced-motion:reduce) { .projects-content > .projects-search,.projects-content > :not(.projects-search) { animation:none; } }
