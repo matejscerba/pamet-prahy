@@ -1242,55 +1242,46 @@ const paragraphs = english ? [
   root._missionScrollCleanup=()=>{root.removeEventListener('scroll',onScroll);if(frame)cancelAnimationFrame(frame);};
 }
 function renderAnalogArchive() {
-  const root=$('#analog-view'); if(!root)return;
-  root._archiveObserver?.disconnect();
-  root._archiveEvents?.abort();
+  const root=$('#analog-view');if(!root)return;
+  root._archiveObserver?.disconnect();root._archiveEvents?.abort();root.classList.remove('analog-motion');
   const english=articleLanguage==='en';
   const t=(cs,en)=>english?en:cs;
-  const esc=archiveEscape;
-  const asset=name=>`./public/images/analog/process/${name}.jpg`;
-  const image=(name,alt,eager=false)=>`<img src="${asset(name)}" alt="${esc(alt)}" loading="${eager?'eager':'lazy'}" decoding="async" ${eager?'fetchpriority="high"':''}/>`;
-  const scene=(name,alt,number,title,subtitle)=>`<figure class="archive-room-scene" data-archive-reveal>${image(name,alt)}<figcaption><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></figcaption></figure>`;
+  const records=[
+    ['../laboratory-film-v1',t('Fotografická laboratoř','The photographic laboratory'),
+      'Fotografie v archivu vzniká působením světla a následným chemickým zpracováním. Negativ a zvětšenina jsou fyzické předměty, jejichž uchování začíná už v laboratoři: přesným postupem, čistotou a důkladným zpracováním materiálu.',
+      'The photographs in the archive are made through light and chemical processing. Negatives and prints are physical objects, and their preservation begins in the laboratory: with a controlled process, cleanliness and thorough processing of the material.'],
+    ['negative-bridge',t('Negativ Železničního mostu','A negative of the railway bridge'),
+      'Světlo při expozici vytvoří ve světlocitlivé emulzi latentní obraz. Vyvolání ho zviditelní a ustálení odstraní nevyvolané halogenidy stříbra. Obraz klasického černobílého negativu tvoří kovové stříbro, které zůstává součástí materiálu.',
+      'Exposure creates a latent image in the light-sensitive emulsion. Development makes it visible, and fixing removes undeveloped silver halides. In a conventional black-and-white negative, the image consists of metallic silver held within the material.'],
+    ['grain-focus',t('Zaostřování negativu pod zvětšovákem','Focusing the negative under the enlarger'),
+      'Ve zvětšováku prochází světlo negativem a objektivem na fotografický papír. Lupou zaostřujeme na zrno negativu, aby se jeho jemná kresba přenesla do zvětšeniny. Nový obraz vzniká další expozicí citlivého materiálu, nikoli nanášením inkoustu.',
+      'In the enlarger, light passes through the negative and lens onto photographic paper. A magnifier helps focus on the negative’s grain so its fine detail carries into the print. This new image is made by exposing another light-sensitive material, rather than applying ink.'],
+    ['red-light',t('Expozice fotografického papíru v temné komoře','Exposing photographic paper in the darkroom'),
+      'Fotografický papír dostává přesně odměřenou dávku světla. Jeho množství a kontrast ovlivňují kresbu ve světlech i stínech. Ochranné osvětlení musí odpovídat použitému papíru; běžný panchromatický film naopak vyžaduje při zakládání úplnou tmu.',
+      'The photographic paper receives a measured exposure to light. Exposure and contrast shape the detail in highlights and shadows. Safelight illumination must be compatible with the paper; ordinary panchromatic film, by contrast, must be loaded in complete darkness.'],
+    ['test-strip',t('Zkušební proužek fotografie mostu','A test strip of the bridge photograph'),
+      'Zkušební proužek porovnává několik expozic na malém kusu papíru. Umožňuje najít správnou hustotu obrazu dříve, než vznikne celá zvětšenina. Každý hotový list tak vychází z konkrétního negativu a rozhodnutí člověka v temné komoře.',
+      'A test strip compares several exposures on a small piece of paper. It helps establish the image density before making a full print. Each finished sheet therefore reflects both the individual negative and decisions made by the person in the darkroom.'],
+    ['chemistry',t('Příprava fotografické lázně','Preparing a photographic bath'),
+      'Vývojka zviditelňuje exponovaný obraz. Přerušovací lázeň ukončuje vyvolávání a ustalovač odstraňuje zbývající světlocitlivé soli. Správné časy, teploty a stav lázní jsou důležité pro podobu fotografie i její budoucí stabilitu.',
+      'Developer reveals the exposed image. A stop bath ends development, and fixer removes the remaining light-sensitive salts. Correct times, temperatures and the condition of the processing baths matter both to the image and to its future stability.'],
+    ['print-wash',t('Praní fotografické zvětšeniny','Washing the photographic print'),
+      'Po ustálení následuje důkladné praní, které odstraňuje zbytky zpracovatelských lázní. Nedostatečně vypraný materiál může časem měnit barvu nebo degradovat. Postup praní a sušení proto přizpůsobujeme konkrétnímu filmu či papíru.',
+      'Thorough washing after fixing removes residual processing chemicals. Inadequately washed material can discolour or deteriorate over time. Washing and drying must therefore suit the particular film or paper.'],
+    ['finished-print',t('Hotová fotografická zvětšenina Železničního mostu','The completed photographic print of the railway bridge'),
+      'Dobře zpracovaný stříbrný obraz může při vhodné péči přetrvat po generace. Potřebuje ochranný obal, šetrnou manipulaci a chladné, suché, stabilní prostředí. Spolu s místem, datem a popisem uchováváme také digitální kopii, aby bylo možné fotografii prohlížet bez opakované manipulace s originálem.',
+      'A well-processed silver image can endure for generations with suitable care. It needs protective enclosures, careful handling and a cool, dry, stable environment. Alongside its location, date and description, a digital copy allows access without repeatedly handling the original.']
+  ];
   root.lang=english?'en':'cs';
-  root.innerHTML=`<article class="archive-experience">
-    <header class="archive-room-entry">
-      ${image('negative-bridge',t('Negativ Železničního mostu v temné komoře','A negative of the railway bridge in the darkroom'),true)}
-      <div class="archive-room-entry-copy"><span class="archive-room-code archive-room-date-mark">Paměť Prahy ${dateRulerMarkup()}</span><h1>${t('Archiv','Archive')}</h1><p>${t('Obraz, který zůstává.','An image that remains.')}</p><button class="archive-enter" type="button">${t('Vstoupit do temné komory','Enter the darkroom')} <span aria-hidden="true">↓</span></button></div>
-    </header>
-    <section class="archive-room-chapter" data-archive-section="0">
-      ${scene('grain-focus',t('Kontrola detailu mostu pomocí lupy pod zvětšovákem','Inspecting the bridge detail with a focusing magnifier'),'01 / '+t('Negativ','Negative'),t('Světlo se stává hmotou.','Light becomes matter.'),t('Emulze. Hustota. Zrno.','Emulsion. Density. Grain.'))}
-      <div class="archive-room-copy" data-archive-reveal><h3>${t('Originál má svůj povrch.','The original has a surface.')}</h3><div><p>${t('Expozice zanechá ve světlocitlivé emulzi latentní obraz. Vyvolání ho zviditelní. U klasického černobílého negativu tvoří obraz kovové stříbro; jeho hustota a zrno nesou jemné rozdíly světla.','Exposure leaves a latent image in a light-sensitive emulsion. Development makes it visible. In a conventional black-and-white negative, metallic silver forms the image; its density and grain carry subtle differences in light.')}</p><p>${t('Originální negativ, pracovní kopie a sken mají různé úlohy. Kontaktní list dovoluje prohlížet záběry pohromadě. Sken zpřístupňuje obraz bez opakované manipulace s originálem. Fotografické kopírování na další citlivý materiál vytváří novou generaci obrazu — nemění však totožnost původního záznamu.','The original negative, working copy and scan serve different purposes. A contact sheet brings frames together for inspection. A scan provides access without repeatedly handling the original. Photographic copying onto another sensitive material creates a new generation of the image; it does not change the identity of the original record.')}</p><div class="archive-technical-line"><span>${t('Originál','Original')}</span><span>${t('Kontaktní kopie','Contact print')}</span><span>${t('Přístupový sken','Access scan')}</span></div></div></div>
-    </section>
-    <section class="archive-room-chapter" data-archive-section="1">
-      ${scene('red-light',t('Práce s fotografickým papírem pod červeným světlem','Working with photographic paper under red light'),'02 / '+t('Světlo','Light'),t('Obraz prochází znovu světlem.','The image passes through light again.'),t('Negativ → objektiv → fotografický papír','Negative → lens → photographic paper'))}
-      <div class="archive-room-copy" data-archive-reveal><h3>${t('Každá zvětšenina je rozhodnutí.','Every print is a decision.')}</h3><div><p>${t('Ve zvětšováku prochází světlo negativem a objektivem na fotografický papír. Zaostření, velikost obrazu a expozice určují podobu zvětšeniny. Zkušební proužek umožňuje porovnat různé expozice dříve, než vznikne celý list.','In the enlarger, light passes through the negative and lens onto photographic paper. Focus, image size and exposure shape the print. A test strip makes it possible to compare exposures before producing a complete sheet.')}</p><p>${t('Červené světlo patří k práci s vhodným černobílým papírem. Běžný panchromatický film se před uzavřením do vývojnice zakládá v úplné tmě.','Red safelight belongs to work with compatible black-and-white paper. Ordinary panchromatic film is loaded into a light-tight tank in complete darkness.')}</p></div></div>
-      <div class="archive-room-diptych" data-archive-reveal><figure>${image('photographic-paper',t('Balení fotografického papíru Ilford','A box of Ilford photographic paper'))}<figcaption>${t('Světlocitlivý papír / 40,6 × 50,8 cm','Light-sensitive paper / 40.6 × 50.8 cm')}</figcaption></figure><figure>${image('test-strip',t('Zkušební proužek fotografie mostu','A test strip of the bridge photograph'))}<figcaption>${t('Zkušební expozice / hledání kresby','Test exposure / finding the tonal detail')}</figcaption></figure></div>
-    </section>
-    <section class="archive-room-chapter" data-archive-section="2">
-      ${scene('chemistry',t('Příprava lázně ve fotografické misce','Preparing a bath in a photographic tray'),'03 / '+t('Lázeň','Bath'),t('Obraz se vynořuje.','The image emerges.'),t('Vývojka → přerušení → ustálení → praní','Developer → stop → fix → wash'))}
-      <div class="archive-room-copy" data-archive-reveal><h3>${t('Chemie, čas a opakování.','Chemistry, time and repetition.')}</h3><div><p>${t('Vývojka zviditelňuje exponovaný obraz. Přerušovací lázeň ukončuje vyvolávání; ustalovač odstraňuje nevyvolané světlocitlivé soli. Následuje praní a sušení. Časy, teploty i postup se řídí konkrétním materiálem a chemií.','Developer reveals the exposed image. A stop bath ends development; fixer removes undeveloped light-sensitive salts. Washing and drying follow. Times, temperatures and procedure depend on the material and chemistry.')}</p><p>${t('Ve vodě už lze sledovat skutečný předmět: papír s povrchem, okraji a obrazem. Zvětšenina není inkoustový výstup ze souboru — vzniká expozicí citlivého materiálu a následným chemickým zpracováním.','In the water, the image is already a physical object: paper with a surface, edges and an image. This print is not an inkjet output from a file; it is made by exposing a sensitive material and chemically processing it.')}</p></div></div>
-      <figure class="archive-room-full-photo" data-archive-reveal>${image('print-wash',t('Fotografie Železničního mostu v prací misce','A photographic print of the railway bridge in a washing tray'))}<figcaption>${t('Železniční most / obraz na fotografickém papíru','Railway bridge / image on photographic paper')}</figcaption></figure>
-    </section>
-    <section class="archive-room-chapter" data-archive-section="3">
-      ${scene('finished-print',t('Hotová černobílá zvětšenina Železničního mostu','The completed black-and-white print of the railway bridge'),'04 / '+t('Paměť','Memory'),t('Zůstat čitelný do roku 2100.','Remain readable in 2100.'),t('Materiál + místo + datum + souvislosti','Material + place + date + context'))}
-      <div class="archive-room-copy" data-archive-reveal><h3>${t('Archiv pokračuje po vyvolání.','The archive continues after development.')}</h3><div><p>${t('Paměť Prahy spojuje fyzické fotografie s místem a časem jejich vzniku. Ochrana materiálu začíná vhodným obalem, šetrnou manipulací a stabilním prostředím. Negativ a zvětšenina potřebují uchování odpovídající svému materiálu; digitální kopie pomáhá omezovat práci s originálem.','Paměť Prahy connects physical photographs with the place and time of their creation. Care starts with suitable enclosures, careful handling and a stable environment. Negatives and prints require storage appropriate to their materials; digital copies help reduce handling of originals.')}</p><p>${t('Rok 2100 je náš horizont. Smyslem archivu je uchovat nejen podobu proměňujícího se města, ale i fyzický záznam, ke kterému se lze vrátit.','The year 2100 is our horizon. The purpose of the archive is to preserve the changing city and a physical record that future generations can return to.')}</p></div></div>
-
-    </section>
-  </article>`;
-  root.scrollTop=0;
-  const events=new AbortController();root._archiveEvents=events;
-  const sections=[...root.querySelectorAll('[data-archive-section]')];
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const goTo=index=>{const target=sections[index];if(target)root.scrollTo({top:root.scrollTop+target.getBoundingClientRect().top-root.getBoundingClientRect().top,behavior:reduced?'instant':'smooth'});};
-  root.querySelector('.archive-enter').addEventListener('click',()=>goTo(0),{signal:events.signal});
-  if('IntersectionObserver' in window && !reduced){
+  const imagePath=name=>name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
+  root.innerHTML=`<article class="archive-experience archive-simple"><h1 class="visually-hidden">${t('Archiv','Archive')}</h1>${records.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/></figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
+  root.scrollTop=0;prepareImages(root);
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.classList.add('analog-motion');
-    const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('archive-is-visible');observer.unobserve(entry.target);}}},{root,threshold:.08});
+    const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('archive-is-visible');observer.unobserve(entry.target);}}},{root,threshold:.12});
     root.querySelectorAll('[data-archive-reveal]').forEach(element=>observer.observe(element));root._archiveObserver=observer;
-  }else root.classList.remove('analog-motion');
-
+  }
 }
-
 
 let missionEntranceCancel = null;
 let lastMissionLightVariant = -1;
