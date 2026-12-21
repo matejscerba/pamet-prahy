@@ -783,6 +783,8 @@ $('#explore-layout').hidden = true;
   if (state.map && !direct) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
 }
 function closeDetail({ updateUrl = true } = {}) {
+  const returningHeader=document.querySelector('.topbar');
+  if(matchMedia('(max-width:800px)').matches){returningHeader.classList.add('detail-returning');window.setTimeout(()=>returningHeader.classList.remove('detail-returning'),420);}
   document.querySelector('.topbar')?.classList.remove('detail-menu-open','detail-header-arriving','detail-menu-closing');
   document.querySelector('#detail-menu-toggle')?.setAttribute('aria-expanded','false');
   if(document.querySelector('#detail-menu-toggle'))document.querySelector('#detail-menu-toggle').textContent='Menu';
@@ -1207,20 +1209,33 @@ function renderPragueAbout() {
   if (!root) return;
   const english = articleLanguage === 'en';
 const paragraphs = english ? [
-  'Prague stands at the threshold of a great transformation. New neighbourhoods, buildings and infrastructure will reshape both the city and the way people live in it. Paměť Prahy exists to record this moment: the Prague we know today, and the city it is becoming.',
-  'We return to the same places and photograph them on film before, during and after change. Alongside major construction, we record the streets, public spaces and everyday details that can quietly disappear as a city grows.',
-  'We are creating this archive for the generations who will know Prague in 2100. Through physical negatives, dates and locations, they will be able to see what stood here, how the city changed and what life looked like along the way. A lasting analog memory of a transformation we have the chance to witness now.'
+  'Between 2026 and 2100, Prague will write one of the defining chapters of its history. New neighbourhoods, architecture and infrastructure will change its scale and character. Just as profoundly, the city will change through the people who live here: their relationships, everyday lives and ways of sharing public space.',
+  'This transformation is also an environmental responsibility. How Prague grows, manages water and energy, moves people and makes room for nature will shape life for generations. We see this century as an opportunity to build a more sustainable, resilient and liveable city. Its progress, tensions and choices deserve a lasting record.',
+  'Paměť Prahy exists to document this century of change. From 2026 to 2100, we return to the same places and photograph them on film before, during and after their transformation.',
+  'The record we leave is physical: analog negatives and photographic prints, carefully described and preserved. Our ambition reaches beyond 2100. With sustained care, this material can remain a witness for centuries, allowing future generations to see the Prague we inherited, the decisions we made and the city we passed on. So that a century of transformation can be remembered through many centuries to come.'
 ] : [
-  'Praha stojí na prahu velké proměny. Nové čtvrti, stavby a infrastruktura změní nejen podobu města, ale i způsob, jakým v něm lidé žijí. Paměť Prahy vzniká, aby zachytila tento okamžik: Prahu, kterou známe dnes, i město, kterým se postupně stává.',
-  'Vracíme se na stejná místa a fotografujeme je na film před proměnou, během ní i po jejím dokončení. Vedle velkých staveb zaznamenáváme ulice, veřejná prostranství a každodenní detaily, které mohou s růstem města nenápadně zmizet.',
-  'Archiv vytváříme pro generace, které budou znát Prahu v roce 2100. Díky fyzickým negativům, datům a místům budou moci vidět, co zde stálo, jak se město měnilo a jak se v něm žilo. Uchováváme analogovou paměť velké proměny, jejíž svědky máme možnost být právě teď.'
+  'Mezi lety 2026 a 2100 Praha napíše jednu z určujících kapitol své historie. Nové čtvrti, architektura a infrastruktura promění její měřítko i charakter. Stejně zásadně ji promění lidé, kteří v ní žijí: jejich vztahy, každodenní život a způsoby, jakými sdílejí veřejný prostor.',
+  'Tato proměna je také ekologickou odpovědností. Způsob, jakým Praha poroste, bude hospodařit s vodou a energií, rozvíjet dopravu a vytvářet prostor pro přírodu, ovlivní život dalších generací. Toto století vnímáme jako příležitost vytvořit udržitelnější, odolnější a příjemnější město. Jeho pokrok, napětí i rozhodnutí si zaslouží trvalý záznam.',
+  'Paměť Prahy vzniká, aby toto století změn dokumentovala. Od roku 2026 do roku 2100 se vracíme na stejná místa a fotografujeme je na film před proměnou, během ní i po jejím dokončení.',
+  'Záznam, který zanecháváme, je fyzický: analogové negativy a fotografické zvětšeniny, pečlivě popsané a uchovávané. Naše ambice sahá za rok 2100. Při soustavné péči může tento materiál zůstat svědkem po celá staletí a umožnit budoucím generacím vidět Prahu, kterou jsme převzali, rozhodnutí, která jsme udělali, i město, které jsme předali dál. Aby století proměny zůstalo v paměti mnoha dalších století.'
 ];
   root.lang = english ? 'en' : 'cs';
+  root._missionScrollCleanup?.();
   root.replaceChildren();
-  const article=document.createElement('article');article.className='about-copy';
-  const heading=document.createElement('h1');heading.textContent='Paměť Prahy';article.append(heading);
-  for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;article.append(p);}
+  const article=document.createElement('article');article.className='about-copy mission-scroll-story';
+  const stage=document.createElement('div');stage.className='mission-reading-stage';article.append(stage);
+  const heading=document.createElement('h1');heading.textContent='2100';stage.append(heading);
+  for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;stage.append(p);}
+  const end=document.createElement('div');end.className='mission-end';
+  const explore=document.createElement('a');explore.href='#projects';explore.textContent=english?'Explore projects →':'Prozkoumat projekty →';end.append(explore);stage.append(end);
   root.append(article);
+  root.scrollTop=0;
+  const scenes=[...stage.children], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frame=0;
+  const update=()=>{frame=0;if(!root.isConnected || root.hidden)return;const maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);const progress=root.scrollTop/maxScroll*(scenes.length-1);scenes.forEach((scene,index)=>{const delta=index-progress,distance=Math.abs(delta);scene.style.opacity=String(Math.max(0,1-distance*.82));scene.style.translate='';scene.style.transform=`translateY(${delta*stage.clientHeight*.38}px) rotateX(${-delta*6}deg) translateZ(${-Math.min(distance,2)*15}px)`;scene.style.pointerEvents=distance<.48?'auto':'none';scene.setAttribute('aria-hidden',String(distance>=.48));scene.inert=distance>=.48;});};
+  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  if(!reduced){root.addEventListener('scroll',onScroll,{passive:true});update();}
+  root._missionScrollCleanup=()=>{root.removeEventListener('scroll',onScroll);if(frame)cancelAnimationFrame(frame);};
 }
 function renderAnalogArchive() {
   const root=$('#analog-view'); if(!root)return;

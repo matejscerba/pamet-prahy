@@ -1491,7 +1491,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .mobile-detail-toolbar { display:none; }
 @media(max-width:800px) {
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar { height:36px; min-height:36px; flex-basis:36px; padding:0; }
-  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar:not(.detail-menu-open):not(.detail-header-arriving):not(.detail-menu-closing) > :not(.mobile-detail-toolbar) { display:none !important; }
+  .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar:not(.detail-menu-open):not(.detail-header-arriving):not(.detail-menu-closing):not(.detail-returning) > :not(.mobile-detail-toolbar) { display:none !important; }
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .mobile-detail-toolbar { position:absolute; inset:0 0 auto; height:36px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:#fff; z-index:5; }
   .mobile-detail-toolbar button { min-height:36px; padding:0; border:0; background:none; color:#626262; font:10px var(--mono); cursor:pointer; }
   .prague-page:has(#archive-view:not([hidden]) .place-detail:not([hidden])) .topbar.detail-menu-open { height:140px; min-height:140px; flex-basis:140px; padding:44px 14px 38px; }
@@ -1811,3 +1811,77 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 
 /* Reveal the map ruler only after the returning header has settled. */
 .city-entering #archive-view .timeline { visibility:hidden; pointer-events:none; }
+
+/* Restore a complete white menu before revealing the returning page. */
+@media(max-width:800px) {
+  .prague-page .topbar.detail-returning { height:104px !important; min-height:104px !important; flex-basis:104px !important; padding:8px 14px 0 !important; transition:none; overflow:hidden; background:#fff; }
+  .prague-page .topbar.detail-returning .mobile-detail-toolbar { display:none !important; }
+  .topbar.detail-returning > :not(.mobile-detail-toolbar) { animation:detail-return-menu .32s ease-out both; }
+}
+@keyframes detail-return-menu { from { opacity:0; translate:0 -8px; } to { opacity:1; translate:0 0; } }
+@media(prefers-reduced-motion:reduce) { .topbar.detail-returning > :not(.mobile-detail-toolbar) { animation:none; } }
+
+/* A quiet blue aurora behind the mission. */
+#about-view { background:#030508; color:#f0f3f6; position:relative; isolation:isolate; }
+#about-view::before { content:''; position:fixed; inset:61px -15vw -12vh; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 22% 25%,rgba(63,161,247,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(21,83,165,.2),transparent 44%),radial-gradient(ellipse at 48% 105%,rgba(63,161,247,.1),transparent 48%); filter:blur(40px); animation:mission-aurora 10s ease-in-out infinite alternate; }
+#about-view::after { content:''; position:fixed; inset:61px 0 0; z-index:-1; pointer-events:none; opacity:.32; background-image:radial-gradient(circle at 18% 24%,#72baff 0 1px,transparent 1.5px),radial-gradient(circle at 74% 66%,#72baff 0 1px,transparent 1.5px),radial-gradient(circle at 42% 83%,#72baff 0 .7px,transparent 1.2px); background-size:240px 290px,370px 330px,190px 420px; animation:mission-points 36s linear infinite alternate; }
+#about-view .about-copy { position:relative; z-index:1; }
+#about-view .about-copy h1, #about-view .about-copy > p { color:#f0f3f6; }
+@keyframes mission-aurora { 0% { transform:translate3d(-9%,-10%,0) rotate(-8deg) scale(1.05); opacity:.65; } 50% { opacity:1; } 100% { transform:translate3d(12%,12%,0) rotate(12deg) scale(1.18); opacity:.8; } }
+@keyframes mission-points { from { background-position:0 0,0 0,0 0; } to { background-position:22px 65px,-28px 45px,12px 80px; } }
+@media(max-width:800px) { #about-view::before, #about-view::after { top:104px; } #about-view::before { filter:blur(28px); } }
+@media(prefers-reduced-motion:reduce) { #about-view::before,#about-view::after { animation:none; } }
+
+#about-view::after { display:none; }
+
+/* The mission uses the archive's Kamera typography. */
+#about-view .about-copy > p { font-family:var(--mono); font-size:13px; line-height:2; letter-spacing:.015em; }
+#about-view .about-copy h1 { text-align:center; }
+@media(max-width:800px) { #about-view .about-copy > p { font-size:12px; line-height:1.9; } }
+
+/* Quiet, scroll-linked reading emphasis; text stays in place. */
+@supports(animation-timeline:view()) {
+  #about-view .about-copy > p { animation:mission-reading linear both; animation-timeline:view(block); animation-range:entry 0% exit 100%; }
+}
+@keyframes mission-reading { 0% { opacity:.3; } 18% { opacity:1; } 78% { opacity:1; } 100% { opacity:.3; } }
+@media(prefers-reduced-motion:reduce) { #about-view .about-copy > p { animation:none; opacity:1; } }
+
+/* Read the mission one passage at a time. */
+#about-view { padding:0 clamp(24px,8vw,120px); }
+#about-view .about-copy h1 { min-height:calc(100svh - 61px); margin:0; display:grid; place-items:center; }
+#about-view .about-copy > p { min-height:calc(85svh - 61px); margin:0; padding:16svh 0; display:flex; align-items:center; }
+@supports(animation-timeline:view()) {
+  #about-view .about-copy h1, #about-view .about-copy > p { animation:mission-passage linear both; animation-timeline:view(block); animation-range:entry 0% exit 100%; }
+}
+@keyframes mission-passage { 0% { opacity:0; } 28% { opacity:1; } 68% { opacity:1; } 100% { opacity:0; } }
+@media(max-width:800px) { #about-view .about-copy h1 { min-height:calc(100svh - 104px); } #about-view .about-copy > p { min-height:calc(85svh - 104px); padding:12svh 0; } }
+@media(prefers-reduced-motion:reduce) { #about-view .about-copy h1,#about-view .about-copy > p { animation:none; opacity:1; } }
+
+/* A pinned reading surface: scrolling changes passages, not their position. */
+#about-view .mission-scroll-story { max-width:none; min-height:420svh; }
+#about-view .mission-reading-stage { position:sticky; top:0; height:calc(100svh - 61px); width:100%; }
+#about-view .mission-reading-stage > h1, #about-view .mission-reading-stage > p { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; width:100%; max-width:680px; min-height:0; margin:0 auto; padding:24px 0; animation:none !important; will-change:opacity; }
+#about-view .mission-reading-stage > p { font:13px/2 var(--mono); color:#f0f3f6; letter-spacing:.015em; }
+@media(max-width:800px) { #about-view .mission-reading-stage { height:calc(100svh - 104px); } #about-view .mission-reading-stage > p { font-size:12px; line-height:1.9; } }
+@media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } #about-view .mission-reading-stage { position:static; height:auto; } #about-view .mission-reading-stage > h1, #about-view .mission-reading-stage > p { position:static; padding:32px 0; opacity:1; } }
+
+@media(max-width:800px) { .projects-content > h1 { font-size:16px; } }
+
+/* A gently turning reading surface with neighbouring passages at the edges. */
+#about-view .mission-reading-stage { perspective:1000px; overflow:hidden; mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent); }
+#about-view .mission-reading-stage > h1,#about-view .mission-reading-stage > p { transform-origin:center; backface-visibility:hidden; will-change:transform,opacity; }
+@media(prefers-reduced-motion:reduce) { #about-view .mission-reading-stage { overflow:visible; mask-image:none; perspective:none; } #about-view .mission-reading-stage > h1,#about-view .mission-reading-stage > p { transform:none; } }
+
+@media(max-width:600px) { .prague-intro .prague-intro-headline { max-width:min(350px,calc(100vw - 32px)); font-size:11px; } }
+
+/* A flatter, closer-spaced balance between drift and fades. */
+#about-view .mission-scroll-story { min-height:310svh; }
+#about-view .mission-reading-stage { perspective:1600px; }
+@media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } }
+
+#about-view .mission-scroll-story { min-height:370svh; }
+#about-view .mission-reading-stage > .mission-end { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transform-origin:center; backface-visibility:hidden; will-change:transform,opacity; }
+.mission-end a { display:inline-flex; align-items:center; min-height:44px; padding:8px; color:#f0f3f6; font:12px/1.6 var(--mono); text-decoration:none; transition:color .2s ease; }
+.mission-end a:hover { color:#3FA1F7; }
+.mission-end a:focus-visible { outline:1px solid #3FA1F7; outline-offset:6px; }
+@media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } #about-view .mission-reading-stage > .mission-end { position:static; padding:32px 0; opacity:1; } }
