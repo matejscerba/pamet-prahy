@@ -1923,3 +1923,6 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 
 #about-view .mission-scroll-story { min-height:350svh; }
 @media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } }
+
+/* The sliding mission menu reveals the same black surface behind it. */
+body:has(#about-view:not([hidden])) { background:#030508; }
