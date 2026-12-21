@@ -1885,3 +1885,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .mission-end a:hover { color:#3FA1F7; }
 .mission-end a:focus-visible { outline:1px solid #3FA1F7; outline-offset:6px; }
 @media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } #about-view .mission-reading-stage > .mission-end { position:static; padding:32px 0; opacity:1; } }
+
+/* Navigation returns quietly after the page content. */
+@keyframes back-control-fade { from { opacity:0; } to { opacity:1; } }
+.project-content-ready .project-introduction-content > .project-intro-back { animation:back-control-fade .3s .75s ease-out both; }
+@media(prefers-reduced-motion:reduce) { .project-content-ready .project-introduction-content > .project-intro-back { animation:none; opacity:1; } }

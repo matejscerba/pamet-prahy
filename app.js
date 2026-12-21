@@ -777,6 +777,7 @@ $('#explore-layout').hidden = true;
     $('#place-detail').classList.add('is-visible');
     if (showLoading) hideArchiveLoading();
     revealTimeline();
+    revealBackControls();
   });
 });
   renderMonthTrack(true); updateMarkerStyles(); if (updateUrl) syncHash();
@@ -1089,6 +1090,10 @@ function renderCityNews() {
   prepareImages(root);
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
   prepareJournalEntrance();
+}
+function revealBackControls() {
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('#detail-back,#mobile-detail-back').forEach(button=>{button.getAnimations().forEach(animation=>animation.cancel());button.animate([{opacity:0},{opacity:1}],{duration:300,delay:600,fill:'backwards',easing:'ease-out'});});
 }
 function revealTimeline() {
   const timeline=document.querySelector('#archive-view .timeline');
