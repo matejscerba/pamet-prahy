@@ -1764,3 +1764,17 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 @media(max-width:800px) {
   .prague-page .app-shell:has(.explore-layout:not([hidden])) { height:calc(100dvh - 104px); min-height:0; max-height:calc(100dvh - 104px); flex:1 1 0; overflow:hidden; }
 }
+
+/* Visual documentation stages. */
+.project-intro-back { position:absolute; top:24px; left:clamp(22px,3vw,56px); margin:0; font-size:12px; }
+.project-intro-stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.project-intro-stages > h2 { grid-column:1/-1; margin:0 0 4px; }
+.project-stage-link { display:flex; flex-direction:column; align-items:stretch; gap:12px; padding:0 0 22px; border:0; background:#111; text-align:left; overflow:hidden; }
+.project-stage-image { display:grid; place-items:center; width:100%; aspect-ratio:1; background:#080808; overflow:hidden; }
+.project-stage-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.project-stage-planned { color:#888; font:11px/1.5 var(--mono); }
+.project-stage-year, .project-stage-copy { padding:0 18px; }
+.project-stage-year { font-size:14px; }
+.project-stage-copy strong { font-size:11px; font-weight:400; line-height:1.6; }
+@media(max-width:800px) { .project-intro-back { top:18px; left:18px; font-size:11px; } .project-intro-stages { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .project-stage-year,.project-stage-copy { padding-inline:12px; } }
+@media(max-width:360px) { .project-intro-stages { grid-template-columns:1fr; } }
