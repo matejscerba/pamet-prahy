@@ -1280,11 +1280,15 @@ function renderAnalogArchive() {
     {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['chemistry','grain-focus','red-light','test-strip','print-wash']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
-  const chapter=chapters.find(item=>item.id===location.hash.split('/')[1]) || chapters[0];
-  const chapterRecords=chapter.images.map(name=>records.find(record=>record[0]===name));
+  const chapter=chapters.find(item=>item.id===location.hash.split('/')[1]);
+  const chapterRecords=chapter?chapter.images.map(name=>records.find(record=>record[0]===name)):[];
   const chapterMenu=`<nav class="analog-section-nav" aria-label="${t('Části archivu','Archive sections')}">${chapters.map(item=>`<a href="#archiv/${item.id}" ${item===chapter?'aria-current="page"':''}>${item.label}</a>`).join('')}</nav>`;
   root.lang=english?'en':'cs';
   const imagePath=name=>name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}.jpg`;
+  if(!chapter){
+    root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}">${chapters.map(item=>`<a href="#archiv/${item.id}">${item.label}</a>`).join('')}</nav></div></section>`;
+    root.scrollTop=0;prepareImages(root);return;
+  }
   root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
   root.scrollTop=0;prepareImages(root);
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -1404,6 +1408,7 @@ async function setCitySection(section, updateUrl = true, forceLoading = false) {
 document.querySelectorAll('[data-city-view]').forEach(button => button.addEventListener('click', () => {
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
   if(button.dataset.cityView==='projects'){projectsSearchQuery='';history.replaceState(null,'','#projects');setCitySection('projects',false);return;}
+  if(button.dataset.cityView==='analog'){history.replaceState(null,'','#archiv');setCitySection('analog',false);return;}
   if (button.getAttribute('aria-pressed') !== 'true') setCitySection(button.dataset.cityView);
 }));
 $('#news-article-dialog').querySelector('.news-article-close').addEventListener('click',closeNewsArticle);

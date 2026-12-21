@@ -31,3 +31,16 @@
 .analog-section-nav a[aria-current],.analog-section-nav a:hover { color:#eee; }
 .analog-section-nav a:focus-visible { outline:1px solid #3FA1F7; outline-offset:-2px; border-radius:20px; }
 @media(max-width:800px) { .analog-section-nav { top:10px; margin-top:10px; padding-inline:4px; max-width:calc(100% - 24px); } .analog-section-nav a { padding-inline:10px; font-size:9px; } }
+
+/* A quiet full-image doorway into the three archive chapters. */
+.archive-landing-shell { position:relative; height:calc(100dvh - 61px); min-height:420px; overflow:hidden; background:#080808; }
+.archive-landing-photo { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
+.archive-landing-shell::after { content:''; position:absolute; inset:0; pointer-events:none; background:rgba(0,0,0,.32); }
+.archive-landing-shell > .analog-section-nav { position:absolute; top:12px; left:50%; transform:translateX(-50%); margin:0; }
+.archive-landing-content { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:90px 24px; text-align:center; }
+.archive-landing-content h1 { margin:0; color:#f0f0f0; font:400 18px/1.6 var(--mono); }
+.archive-landing-links { display:flex; justify-content:center; flex-wrap:wrap; gap:4px 20px; }
+.archive-landing-links a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:6px; color:#ddd; font:11px/1.6 var(--mono); text-decoration:none; transition:color .18s ease; }
+.archive-landing-links a:hover { color:#fff; }
+.archive-landing-links a:focus-visible { outline:1px solid #3FA1F7; outline-offset:3px; }
+@media(max-width:800px) { .archive-landing-shell { height:calc(100dvh - 104px); min-height:400px; } .archive-landing-shell > .analog-section-nav { top:10px; } .archive-landing-content h1 { font-size:16px; } .archive-landing-links { flex-direction:column; gap:0; } .archive-landing-links a { font-size:10px; } }
