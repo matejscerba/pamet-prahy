@@ -1167,13 +1167,13 @@ function renderPragueProjects() {
     list.replaceChildren();
     for(const place of matches){
       const card=document.createElement('article');card.className='place-card';
-      const link=document.createElement('a');link.href=`#project/${encodeURIComponent(place.id)}`;link.className='place-card-main project-card';link.setAttribute('aria-label',`${english?'Open':'Otevřít'} ${place.name}`);
+      const link=document.createElement('a');link.href=`#project/${encodeURIComponent(place.id)}`;link.className='place-card-main project-card';link.setAttribute('aria-label',`${english?'Explore':'Prozkoumat'} ${place.name}`);
       const imageWrap=document.createElement('div');imageWrap.className='place-image-wrap project-drawing-wrap';
       const image=document.createElement('img');image.src=`./public/images/projects/${place.id}.svg?v=3`;image.alt=`${place.name} — ${english?'line drawing':'linková kresba'}`;image.width=240;image.height=240;image.loading='lazy';imageWrap.append(image);
       const side=document.createElement('div');side.className='place-card-side';
       const name=document.createElement('div');name.className='place-card-title';name.textContent=place.name;
       const range=document.createElement('span');range.className='project-capture-range';range.textContent=projectCaptureRange(place);
-      const open=document.createElement('span');open.className='open-history';open.textContent=english?'Open':'Otevřít';side.append(name,range,open);
+      const open=document.createElement('span');open.className='open-history';open.textContent=english?'Explore':'Prozkoumat';side.append(name,range,open);
       link.append(imageWrap,side);card.append(link);list.append(card);
       link.addEventListener('click',event=>{
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
