@@ -1086,7 +1086,7 @@ function renderCityNews() {
     article.image ||= localImages[index === 2 ? Math.min(2, localImages.length - 1) : 0]?.src || './public/images/mission/analog-archive.png';
     article.alt ||= `A photographic record from ${cityTitle}.`;
   });
-  root.innerHTML = `<div class="news-grid">${cityNewsArticles.map(localizedNewsArticle).map((article,index) => `<article class="news-card ${index === 0 ? 'news-card-featured' : ''}"><button class="news-story" type="button" data-news-article="${index}" aria-label="${articleUI('read')}: ${archiveEscape(article.title)}"><div class="news-image"><img src="${archiveEscape(article.image)}" alt="${archiveEscape(article.alt)}" loading="lazy" /></div><div class="news-card-copy"><h2>${article.title}</h2></div></button></article>`).join('')}</div>`;
+  root.innerHTML = `<div class="news-grid">${cityNewsArticles.map(localizedNewsArticle).map((article,index) => `<article class="news-card ${index === 0 ? 'news-card-featured' : ''}"><button class="news-story" type="button" data-news-article="${index}" aria-label="${articleUI('read')}: ${archiveEscape(article.title)}"><div class="news-image"><img src="${archiveEscape(article.image)}" alt="${archiveEscape(article.alt)}" loading="lazy" /></div><div class="news-card-copy"><h2>${article.title}</h2><p class="news-summary">${archiveEscape((article.paragraphs?.[0] || article.summary).length>180?(article.paragraphs?.[0] || article.summary).slice(0,177).replace(/\s+\S*$/,'')+'…':(article.paragraphs?.[0] || article.summary))}</p></div></button></article>`).join('')}</div>`;
   prepareImages(root);
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
   prepareJournalEntrance();
