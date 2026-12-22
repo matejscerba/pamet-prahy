@@ -1212,6 +1212,15 @@ function renderPragueProjects() {
   input.addEventListener('input',()=>{projectsSearchQuery=input.value;drawProjects();});
   content.append(list);root.append(content);drawProjects();
 }
+function createMissionRuler(initialYear='2100') {
+  const ruler=document.createElement('div');ruler.className='mission-entrance-timeline';ruler.setAttribute('aria-hidden','true');
+  const year=document.createElement('span');year.className='mission-entrance-year';year.textContent=initialYear;
+  const viewport=document.createElement('div');viewport.className='mission-entrance-viewport';
+  const track=document.createElement('div');track.className='mission-entrance-track';track.innerHTML='<i></i>'.repeat(115);viewport.append(track);
+  const pointer=document.createElement('span');pointer.className='mission-entrance-pointer';ruler.append(year,viewport,pointer);
+  const position=progress=>{track.style.transform=`translateX(${viewport.clientWidth/2-(94-74*progress)*8-.5}px)`;};
+  return {ruler,year,position};
+}
 function renderPragueAbout() {
   const root = $('#about-view');
   if (!root) return;
@@ -1232,16 +1241,16 @@ const paragraphs = english ? [
   root.replaceChildren();
   const article=document.createElement('article');article.className='about-copy mission-scroll-story';
   const stage=document.createElement('div');stage.className='mission-reading-stage';article.append(stage);
-  const heading=document.createElement('h1');heading.textContent='2100';stage.append(heading);
+  const heading=document.createElement('h1');heading.className='mission-ruler-heading';heading.setAttribute('aria-label','2100');const settledRuler=createMissionRuler();heading.append(settledRuler.ruler);stage.append(heading);
   for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;stage.append(p);}
   const end=document.createElement('div');end.className='mission-end';
   const explore=document.createElement('a');explore.href='#projects';explore.textContent=english?'Explore projects →':'Prozkoumat projekty →';end.append(explore);stage.append(end);
   root.append(article);
   root.scrollTop=0;
   const scenes=[...stage.children], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame=0, previousTime=0, progress=0, target=0, stageHeight=0, maxScroll=1, disposed=false;
+  let frame=0, previousTime=0, progress=1, target=1, stageHeight=0, maxScroll=1, disposed=false;
   const paint=()=>{scenes.forEach((scene,index)=>{
-    const delta=index-progress, distance=Math.abs(delta), opacity=Math.max(0,1-distance*.82);
+    const delta=index-progress, distance=Math.abs(delta), opacity=index===0?Math.max(0,1-(progress-1)*1.5):Math.max(0,1-distance*.82);
     scene.style.opacity=opacity.toFixed(4);
     scene.style.transform=`translate3d(0,${(delta*stageHeight*.35-(index===0?18:0)).toFixed(3)}px,0) rotateX(${(-delta*6).toFixed(3)}deg) translateZ(${(-Math.min(distance,2)*15).toFixed(3)}px)`;
     scene.style.visibility=opacity>0?'visible':'hidden';
@@ -1257,8 +1266,9 @@ const paragraphs = english ? [
     if(progress!==target)frame=requestAnimationFrame(update);else previousTime=0;
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  const onScroll=()=>{target=Math.min(scenes.length-1,Math.max(0,root.scrollTop/maxScroll*(scenes.length-1)));schedule();};
-  const measure=()=>{maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);stageHeight=stage.clientHeight;onScroll();};
+  const onScroll=()=>{target=1+Math.min(scenes.length-2,Math.max(0,root.scrollTop/maxScroll*(scenes.length-2)));schedule();};
+  const measure=()=>{maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);stageHeight=stage.clientHeight;settledRuler.position(1);onScroll();};
+  settledRuler.position(1);
   let resizeObserver;
   if(!reduced){
     measure();progress=target;paint();root.addEventListener('scroll',onScroll,{passive:true});
@@ -1374,19 +1384,21 @@ function startMissionEntrance() {
     '--entry-light-center-y':`${20+(lightVariant*7)%55}%`
   };
   Object.entries(lightValues).forEach(([name,value])=>overlay.style.setProperty(name,value));
-  const ruler=document.createElement('div');ruler.className='mission-entrance-timeline';ruler.setAttribute('aria-hidden','true');
-  const year=document.createElement('span');year.className='mission-entrance-year';year.textContent=reduced?'2100':'2026';
-  const viewport=document.createElement('div');viewport.className='mission-entrance-viewport';
-  const track=document.createElement('div');track.className='mission-entrance-track';track.innerHTML='<i></i>'.repeat(115);viewport.append(track);
-  const pointer=document.createElement('span');pointer.className='mission-entrance-pointer';ruler.append(year,viewport,pointer);overlay.append(ruler);document.body.append(overlay);
-  const positionRuler=progress=>{track.style.transform=`translateX(${viewport.clientWidth/2-(94-74*progress)*8-.5}px)`;};positionRuler(reduced?1:0);
+  const {ruler,year,position:positionRuler}=createMissionRuler(reduced?'2100':'2026');
+  overlay.append(ruler);document.body.append(overlay);positionRuler(reduced?1:0);
 
   document.documentElement.classList.add('mission-intro-active');root.inert=true;header.inert=true;
   let cancelled=false,frame=0,timer=0;const animations=[];
   missionEntranceCancel=()=>{cancelled=true;cancelAnimationFrame(frame);clearTimeout(timer);animations.forEach(animation=>animation.cancel());overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;header.inert=false;};
   const reveal=async()=>{
-    if(!reduced)animations.push(root.querySelector('.mission-scroll-story').animate([{opacity:0},{opacity:1}],{duration:950,delay:80,fill:'both',easing:'ease-in-out'}));
-    const fade=overlay.animate([{opacity:1},{opacity:0}],{duration:reduced?0:850,fill:'forwards',easing:'ease-in-out'});animations.push(fade);await fade.finished.catch(()=>{});if(cancelled)return;
+    const destination=root.querySelector('.mission-ruler-heading .mission-entrance-timeline');
+    const targetRect=destination.getBoundingClientRect(), sourceRect=ruler.getBoundingClientRect();
+    const flight=ruler.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${targetRect.left-sourceRect.left}px,${targetRect.top-sourceRect.top}px,0)`}],{duration:reduced?0:850,fill:'forwards',easing:'cubic-bezier(.22,1,.36,1)'});
+    animations.push(flight);
+    if(!reduced)animations.push(root.querySelector('.mission-scroll-story').animate([{opacity:0},{opacity:1}],{duration:650,delay:200,fill:'both',easing:'ease-in-out'}));
+    overlay.classList.add('is-revealing');
+    const fade=overlay.animate([{backgroundColor:getComputedStyle(overlay).backgroundColor},{backgroundColor:'rgba(36,36,36,0)'}],{duration:reduced?0:850,fill:'forwards',easing:'ease-in-out'});animations.push(fade);
+    await Promise.all([flight.finished.catch(()=>{}),fade.finished.catch(()=>{})]);if(cancelled)return;
     overlay.remove();document.documentElement.classList.remove('mission-intro-active');root.inert=false;
     if(!reduced){const menu=header.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],{duration:480,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'});animations.push(menu);await menu.finished.catch(()=>{});}
     if(!cancelled)header.inert=false;

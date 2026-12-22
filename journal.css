@@ -56,3 +56,8 @@
 .building-description-body p { margin-bottom:30px; line-height:1.95; }
 .building-description-body p:last-child { margin-bottom:0; }
 @media(max-width:800px) { .news-article-close { top:116px; left:24px; } .news-article-dialog { padding-top:104px; } .building-description-header { padding:12px 16px; } .building-description-body { padding:32px 28px 44px; } .building-description-body h2 { margin-bottom:32px; } .building-description-body p { line-height:1.9; margin-bottom:28px; } }
+
+/* Continue the loading ruler into the opening vision passage. */
+.mission-intro-active .mission-ruler-heading { visibility:hidden !important; }
+.mission-entrance.is-revealing::before, .mission-entrance.is-revealing::after { opacity:0 !important; transition:opacity .65s ease; }
+#about-view .mission-ruler-heading .mission-entrance-timeline { flex:none; }
