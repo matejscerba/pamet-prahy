@@ -33,7 +33,7 @@
 .news-article-close:focus-visible svg, .building-description-close:focus-visible svg { stroke-width:2.1; }
 
 /* Full-screen photographs sit on solid black. */
-.photo-lightbox { background:#000; }
+.photo-lightbox { background:#0d0d0d; }
 
 /* A quieter, right-aligned arrangement inside the black map cards. */
 #places-list .place-card { border-radius:12px; }

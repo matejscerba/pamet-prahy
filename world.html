@@ -19,7 +19,7 @@
   window.waaShouldIntro = force === '1' || (force !== '0' && !returning && !location.hash);
   if (window.waaShouldIntro) {
     document.documentElement.classList.add('waa-intro-pending');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#000000');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#0d0d0d');
     window.waaIntroFailsafe = setTimeout(() => {
       document.documentElement.classList.remove('waa-intro-pending','waa-intro-revealing');
       const intro = document.querySelector('#waa-intro'); if (intro) intro.hidden = true;
@@ -29,11 +29,11 @@
   }
 })();
 </script>
-  <link rel="stylesheet" href="./intro.css?v=2" />
+  <link rel="stylesheet" href="./intro.css?v=3" />
   <link rel="preload" as="image" href="./public/images/intro/earth-blue-marble.jpg" fetchpriority="high" />
-  <script src="./intro.js?v=3" defer></script>
+  <script src="./intro.js?v=4" defer></script>
   <title>Choose your city</title>
-  <link rel="stylesheet" href="./cities.css?v=29" />
+  <link rel="stylesheet" href="./cities.css?v=30" />
   <script>function openSavedPlace(){if(location.hash.startsWith('#place/'))location.replace('./praha.html'+location.search+location.hash)}openSavedPlace();window.addEventListener('hashchange',openSavedPlace);</script>
   <link rel="preload" as="image" href="./public/images/mission/analog-archive.png" fetchpriority="low" />
 </head>

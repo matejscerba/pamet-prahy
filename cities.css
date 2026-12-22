@@ -20,7 +20,7 @@
 .city-nav a:hover, .city-nav button:hover { color: #292929; }
 .city-nav button:focus-visible, .city-info button:focus-visible { outline: 1px solid #626262; outline-offset: 5px; }
 .city-info { width: min(500px, calc(100vw - 40px)); padding: 42px; border: 1px solid #ddd; background: #fff; color: #626262; }
-.city-info::backdrop { background: rgb(0 0 0 / 25%); }
+.city-info::backdrop { background: rgb(13 13 13 / 25%); }
 .city-info h2 { margin: 0 0 18px; font-size: 22px; font-weight: 400; }
 .city-info p { font-size: 16px; line-height: 1.5; }
 .city-info-close { position: absolute; right: 16px; top: 10px; border: 0; background: none; color: inherit; font-size: 26px; cursor: pointer; }

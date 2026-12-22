@@ -1,5 +1,5 @@
 /* From an analog photograph of the Earth to the archive's blue circular mark. */
-html.waa-intro-pending, html.waa-intro-pending body { background: #000; }
+html.waa-intro-pending, html.waa-intro-pending body { background: #0d0d0d; }
 html.waa-intro-revealing, html.waa-intro-revealing body { background: #fff; }
 html.waa-intro-pending .directory-identity > *,
 html.waa-intro-pending .directory-city-search,
@@ -7,8 +7,8 @@ html.waa-intro-pending .city-nav,
 html.waa-intro-pending .collections-journal { opacity: 0; }
 .waa-intro { position: fixed; inset: 0; z-index: 10000; isolation: isolate; color: #ddd; }
 .waa-intro[hidden] { display: none; }
-.waa-intro-veil { position: absolute; inset: 0; background: #000; pointer-events: none; }
-.waa-intro-symbol { position: absolute; left: 50%; top: calc(50% - 40px); width: 152px; height: 152px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: #000; opacity: 0; transform: translate(-50%,-50%); cursor: pointer; will-change: transform,opacity; }
+.waa-intro-veil { position: absolute; inset: 0; background: #0d0d0d; pointer-events: none; }
+.waa-intro-symbol { position: absolute; left: 50%; top: calc(50% - 40px); width: 152px; height: 152px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: #0d0d0d; opacity: 0; transform: translate(-50%,-50%); cursor: pointer; will-change: transform,opacity; }
 .waa-intro-symbol:focus-visible { outline: 1px solid #777; outline-offset: 10px; }
 .waa-intro-earth { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; transform: scale(1.06); }
 .waa-intro-mark { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }

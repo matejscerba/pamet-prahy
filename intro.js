@@ -49,7 +49,7 @@
     root.classList.remove('cities-returning');
     root.classList.add('waa-intro-pending');
     document.body.style.overflow = 'hidden';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#000000');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#0d0d0d');
     window.scrollTo({top:0,left:0,behavior:'instant'});
     pageParts.forEach(element=>{if(element)element.inert=true;});
     intro.hidden = false;

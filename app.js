@@ -1,4 +1,4 @@
-const archiveLogo = document.body.classList.contains('prague-page') ? './prague-logo.svg' : './city-logo.svg';
+const archiveLogo = document.body.classList.contains('prague-page') ? './prague-logo.svg?v=2' : './city-logo.svg';
 const localArticleLanguage = window.archiveCity?.lang === 'ca' ? 'es' : (window.archiveCity?.lang || 'cs');
 const articleLanguageStorageKey = `journal-language-${new URLSearchParams(location.search).get('city') || 'prague'}`;
 let articleLanguage = localArticleLanguage;
