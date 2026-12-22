@@ -4,8 +4,8 @@ window.journalArticles = [
     key: 'intro', pragueOnly: true, example: false,
     category: 'Introducing the project', title: 'Introducing Paměť Prahy',
     summary: 'A photographic memory of Prague, made on film and preserved for the years ahead.',
-    image: './public/images/news/intro-portrait.png',
-    alt: 'Portrait accompanying the introduction to Paměť Prahy.',
+    image: './public/images/news/project-introduction-event.jpg',
+    alt: 'An audience watching a presentation about architecture and the city.',
     paragraphs: [
       'Prague changes every day. Buildings take on new uses, familiar streets are reshaped, and places we thought would always be there begin to disappear. Paměť Prahy begins with a simple intention: to make new analog records of the city while its present is still here.',
       'We want to return to the same places over time. A photograph becomes more meaningful beside another made from the same viewpoint years later. Together, they show both the visible transformations and the quieter details of everyday life.',
