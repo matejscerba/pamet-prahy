@@ -480,7 +480,7 @@ function startInlinePhotoLoading(root, duration = 900) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const onPhotograph=root.matches?.('.archive-loading');
   const loadingGrey=onPhotograph?'#ffffff':'#939393';
-  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#3FA1F7';
+  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#F2CD55';
 const animations=[];
 const stepCount=13;
 const weights=Array.from({length:stepCount},()=>.2+Math.random()*.8);
@@ -1242,40 +1242,16 @@ const paragraphs = english ? [
   const article=document.createElement('article');article.className='about-copy mission-scroll-story';
   const stage=document.createElement('div');stage.className='mission-reading-stage';article.append(stage);
   const heading=document.createElement('h1');heading.className='mission-ruler-heading';heading.setAttribute('aria-label','2100');const settledRuler=createMissionRuler();heading.append(settledRuler.ruler);stage.append(heading);
-  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(!english&&index===0)p.style.color='#3FA1F7';stage.append(p);}
+  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(!english&&index===0)p.style.color='#F2CD55';stage.append(p);}
   const end=document.createElement('div');end.className='mission-end';
   const explore=document.createElement('a');explore.href='#projects';explore.textContent=english?'Explore projects →':'Prozkoumat projekty →';end.append(explore);stage.append(end);
   root.append(article);
   root.scrollTop=0;
-  const scenes=[...stage.children], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame=0, previousTime=0, progress=1, target=1, stageHeight=0, stageWidth=0, maxScroll=1, disposed=false;
-  const paint=()=>{scenes.forEach((scene,index)=>{
-    const delta=index===0?-1:index-progress, distance=Math.abs(delta), opacity=index===0?1:Math.max(0,1-distance*.82);
-    scene.style.opacity=opacity.toFixed(4);
-    scene.style.transform=`translate3d(0,${(delta*stageHeight*(index===0?(stageWidth<=600?.235:.20):.35)).toFixed(3)}px,0) rotateX(${(-delta*6).toFixed(3)}deg) translateZ(${(-Math.min(distance,2)*15).toFixed(3)}px)`;
-    scene.style.visibility=opacity>0?'visible':'hidden';
-    const inactive=distance>=.48;
-    if(scene.inert!==inactive){scene.inert=inactive;scene.setAttribute('aria-hidden',String(inactive));scene.style.pointerEvents=inactive?'none':'auto';}
-  });};
-  const update=now=>{
-    frame=0;if(disposed || !root.isConnected || root.hidden){previousTime=0;return;}
-    const elapsed=previousTime?Math.min(64,now-previousTime):16.7;previousTime=now;
-    progress+=(target-progress)*(1-Math.exp(-elapsed/75));
-    if(Math.abs(target-progress)<.0005)progress=target;
-    paint();
-    if(progress!==target)frame=requestAnimationFrame(update);else previousTime=0;
-  };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  const onScroll=()=>{target=1+Math.min(scenes.length-2,Math.max(0,root.scrollTop/maxScroll*(scenes.length-2)));schedule();};
-  const measure=()=>{maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);stageHeight=stage.clientHeight;stageWidth=stage.clientWidth;settledRuler.position(1);onScroll();};
-  settledRuler.position(1);
-  let resizeObserver;
-  if(!reduced){
-    measure();progress=target;paint();root.addEventListener('scroll',onScroll,{passive:true});
-    if('ResizeObserver' in window){resizeObserver=new ResizeObserver(measure);resizeObserver.observe(root);resizeObserver.observe(stage);resizeObserver.observe(article);}
-    else window.addEventListener('resize',measure);
-  }
-  root._missionScrollCleanup=()=>{disposed=true;root.removeEventListener('scroll',onScroll);window.removeEventListener('resize',measure);resizeObserver?.disconnect();if(frame)cancelAnimationFrame(frame);};
+  const positionRuler=()=>settledRuler.position(1);
+  positionRuler();
+  const resizeObserver=new ResizeObserver(positionRuler);
+  resizeObserver.observe(stage);
+  root._missionScrollCleanup=()=>resizeObserver.disconnect();
 }
 function renderAnalogArchive() {
   const root=$('#analog-view');if(!root)return;

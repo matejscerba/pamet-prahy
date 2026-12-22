@@ -7,7 +7,7 @@
 .city-news .news-image img { object-position:50% 40%; }
 .city-news .news-card-copy, .city-news .news-card-featured .news-card-copy { padding:22px 10px 18px; }
 .city-news .news-card h2, .city-news .news-card-featured h2 { font-size:16px; line-height:1.55; margin:0; max-width:none; }
-.city-news .news-story:focus-visible { outline:2px solid #3fa1f7; outline-offset:5px; }
+.city-news .news-story:focus-visible { outline:2px solid #F2CD55; outline-offset:5px; }
 @media (hover:hover) { .city-news .news-story { transition:box-shadow .25s ease; } .city-news .news-story:hover { box-shadow:0 3px 6px rgba(20,20,15,.05),0 14px 28px -16px rgba(20,20,15,.32); } }
 @media(max-width:800px) { .city-news { padding:24px 16px 48px; } .city-news .news-grid { grid-template-columns:1fr; gap:28px; } .city-news .news-story, .city-news .news-card-featured .news-story { padding:8px; } .city-news .news-card-copy, .city-news .news-card-featured .news-card-copy { padding:18px 8px 14px; } .city-news .news-card h2, .city-news .news-card-featured h2 { font-size:15px; } }
 @media(prefers-reduced-motion:reduce) { .city-news .news-story { transition:none; } }
@@ -61,3 +61,18 @@
 .mission-intro-active .mission-ruler-heading { visibility:hidden !important; }
 .mission-entrance.is-revealing::before, .mission-entrance.is-revealing::after { opacity:0 !important; transition:opacity .65s ease; }
 #about-view .mission-ruler-heading .mission-entrance-timeline { flex:none; }
+
+/* The mission is a centered article in the native scrolling flow. */
+#about-view .mission-scroll-story { min-height:0; max-width:680px; margin:0 auto; padding:clamp(100px,16svh,160px) 0 96px; }
+#about-view .mission-reading-stage { position:static; height:auto; perspective:none; overflow:visible; mask-image:none; }
+#about-view .mission-reading-stage > h1,
+#about-view .mission-reading-stage > p,
+#about-view .mission-reading-stage > .mission-end { position:static; inset:auto; min-height:0; height:auto; width:100%; padding:0; opacity:1; visibility:visible; transform:none; will-change:auto; animation:none !important; text-align:center; }
+#about-view .mission-reading-stage > h1 { display:flex; margin:0 auto 64px; }
+#about-view .mission-reading-stage > p { display:block; margin:0 auto 64px; }
+#about-view .mission-reading-stage > .mission-end { display:flex; margin:16px auto 0; }
+@media(max-width:800px) {
+  #about-view .mission-scroll-story { padding-top:100px; padding-bottom:72px; }
+  #about-view .mission-reading-stage > h1 { margin-bottom:88px; }
+  #about-view .mission-reading-stage > p { margin-bottom:56px; }
+}
