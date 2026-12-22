@@ -58,3 +58,5 @@ html:has(#analog-view:not([hidden]) .archive-landing-shell), body:has(#analog-vi
 /* Keep the ambassador portrait complete rather than cropping a landscape frame. */
 .archive-simple [data-analog-record="artist-view"] figure { width:min(100%,600px); height:auto; min-height:0; max-height:none; }
 .archive-simple [data-analog-record="artist-view"] img { height:auto; object-fit:contain; object-position:center; }
+
+.archive-simple .analog-process-text p + p { margin-top:24px; }

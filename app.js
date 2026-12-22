@@ -848,128 +848,74 @@ function moveLightboxPhoto(direction) {
   renderLightboxPhoto();
 }
 function closePhoto() { const box = $("#photo-lightbox"); box.classList.remove("is-open"); window.setTimeout(() => { if (!box.classList.contains("is-open")) box.hidden = true; }, 220); }
-const aerialArchive = "https://gs-pub.praha.eu/arcgis/rest/services/ort/ortofotomapa_archiv/MapServer";
-const aerialLayers = [[2026,289],[2025,281],[2024,280],[2023,264],[2022,240],[2021,224],[2020,204]];
-let aerialLayer = null;
-let pendingAerialLayer = null;
-let aerialTransition = null;
-const aerialLayerCache = new Map();
-let aerialPixelRatio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
-function refreshAerialPixelDensity(){
-  const ratio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
-  if(ratio===aerialPixelRatio)return;
-  aerialPixelRatio=ratio;
-  for(const layer of aerialLayerCache.values())layer.redraw();
+const aerialLayers=(window.pragueMapImagery || []).map(item=>[item.year,item]).sort((a,b)=>b[0]-a[0]);
+let aerialLayer=null, pendingAerialLayer=null, aerialTransition=null;
+let aerialStatus='loading';
+function selectedAerialCapture(){
+  const year=Number(state.month.slice(0,4));
+  return aerialLayers.find(([capture])=>capture<=year) || aerialLayers[aerialLayers.length-1] || [null,null];
 }
-let aerialWarmupTimer = null;
-function selectedAerialCapture() {
-  const selectedYear=Number(state.month.slice(0,4));
-  return aerialLayers.find(([year])=>year<=selectedYear) || aerialLayers[aerialLayers.length-1];
+function updateMapSourceLabel(status=aerialStatus){
+  aerialStatus=status;
+  const label=document.querySelector('.aerial-fallback-label');if(!label)return;
+  const english=articleLanguage==='en';
+  const config=aerialLayer?.imageryConfig || selectedAerialCapture()[1];
+  const date=config?.releaseDate;
+  const release=date?date.split('-').reverse().join('.') : '';
+  label.hidden=false;
+  label.textContent=status==='fallback'?(english?'Current satellite map · archive temporarily unavailable':'Aktuální satelitní mapa · archiv dočasně nedostupný'):
+    status==='loading'?(english?'Loading map':'Načítání mapy'):
+    (english?'Archive map · published ':'Archivní mapa · vydáno ')+release;
+  label.title=english?'Basemap publication date; individual imagery may have been captured earlier.':'Datum vydání mapového podkladu; jednotlivé snímky mohou pocházet z dřívějšího období.';
 }
-function neighboringAerialCaptures(year) {
-  const index=aerialLayers.findIndex(([capture])=>capture===year);
-  return aerialLayers.slice(Math.max(0,index-1),index+2);
-}
-function setAerialFallbackVisible(visible) {
-  const label=document.querySelector('.aerial-fallback-label');
-  if(label)label.hidden=!visible;
-}
-function warmAdjacentAerialLayers() {
-  if(!state.map || state.detailPlaceId || window.archiveCity)return;
-  const [year]=selectedAerialCapture();
-  if(aerialLayer?.captureYear!==year || !aerialLayer.archiveReady)return;
-  const wanted=neighboringAerialCaptures(year);
-  const keep=new Set(wanted.map(([capture])=>capture));
-  for(const [capture,layer] of aerialLayerCache){
-    if(!keep.has(capture) && layer!==pendingAerialLayer){layer.remove();aerialLayerCache.delete(capture);}
-  }
-  for(const [capture,layerId] of wanted){
-    if(capture===year || aerialLayerCache.has(capture))continue;
-    const layer=createAerialLayer(capture,layerId);
-    aerialLayerCache.set(capture,layer);
-    layer.addTo(state.map);
-  }
-}
-function scheduleAerialWarmup() {
-  window.clearTimeout(aerialWarmupTimer);
-  aerialWarmupTimer=window.setTimeout(warmAdjacentAerialLayers,100);
-}
-function presentAerialLayer(next) {
+function presentAerialLayer(next){
   if(state.detailPlaceId || selectedAerialCapture()[0]!==next.captureYear || !next.archiveReady || next.isLoading())return;
-  if(aerialLayer===next){setAerialFallbackVisible(false);scheduleAerialWarmup();return;}
+  if(aerialLayer===next){updateMapSourceLabel('ready');return;}
   aerialTransition?.finish();
   const previous=aerialLayer;
   aerialLayer=next;pendingAerialLayer=null;
-  previous?.setZIndex(2);
-  next.setZIndex(3).setOpacity(1);
+  previous?.setZIndex(2);next.setZIndex(3).setOpacity(1);
   next.getContainer()?.setAttribute('data-aerial-active','true');
-  setAerialFallbackVisible(false);
-  const finish=()=>{
-    previous?.setOpacity(0).setZIndex(1);
-    previous?.getContainer()?.setAttribute('data-aerial-active','false');
-    next.setZIndex(2);aerialTransition=null;scheduleAerialWarmup();
-  };
+  updateMapSourceLabel('ready');
+  const finish=()=>{previous?.remove();next.setZIndex(2);aerialTransition=null;};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
-  const fade=next.getContainer().animate([{opacity:0},{opacity:1}],{duration:800,easing:'ease-in-out'});
-  aerialTransition={finish:()=>{fade.onfinish=null;fade.cancel();finish();}};fade.onfinish=finish;
+  const animation=next.getContainer().animate([{opacity:0},{opacity:1}],{duration:650,easing:'ease-in-out'});
+  aerialTransition={finish:()=>{animation.onfinish=null;animation.cancel();finish();}};
+  animation.onfinish=finish;
 }
-
-function createAerialLayer(year,layerId) {
-  const next=L.tileLayer('',{
-    className:'aerial-tiles',opacity:0,zIndex:1,maxZoom:19,noWrap:true,keepBuffer:1,updateWhenIdle:true,
-    attribution:'<a href="https://geoportalpraha.cz/data-a-sluzby/clanky-a-projekty/ortofoto">© IPR Praha</a>',
+function createAerialLayer(year,config){
+  const next=L.tileLayer(config.url,{
+    className:'aerial-tiles',opacity:0,zIndex:1,maxZoom:20,maxNativeZoom:19,detectRetina:true,
+    noWrap:true,keepBuffer:3,updateWhenIdle:false,updateInterval:150,
+    attribution:'<a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery Wayback</a> · Esri, Maxar, Earthstar Geographics, GIS User Community'
   });
-  next.captureYear=year;
-  next.archiveReady=false;
-  next.archiveLoadedTiles=0;
-  next.getTileUrl=({x,y,z})=>{
-    const crs=L.CRS.EPSG3857,scale=crs.scale(z),size=next.getTileSize();
-    const northwest=crs.transformation.untransform(L.point(x*size.x,y*size.y),scale);
-    const southeast=crs.transformation.untransform(L.point((x+1)*size.x,(y+1)*size.y),scale);
-    const bbox=[northwest.x,southeast.y,southeast.x,northwest.y].join(',');
-    return `${aerialArchive}/export?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=${Math.round(size.x*aerialPixelRatio)},${Math.round(size.y*aerialPixelRatio)}&format=png32&transparent=true&layers=show:${layerId}&f=image`;
-  };
-  next.on('add',()=>{next.getContainer()?.setAttribute('data-aerial-year',String(year));});
+  next.captureYear=year;next.imageryConfig=config;next.archiveReady=false;next.archiveLoadedTiles=0;
+  next.on('add',()=>{next.getContainer()?.setAttribute('data-aerial-year',String(year));next.getContainer()?.setAttribute('data-map-release',config.releaseDate);});
   next.on('loading',()=>{next.archiveReady=false;next.archiveLoadedTiles=0;next.getContainer()?.setAttribute('data-aerial-ready','false');});
-const createTile=next.createTile;
-next.createTile=function(coords,done){const tile=createTile.call(this,coords,done);tile.fetchPriority=year===selectedAerialCapture()[0]?'high':'low';return tile;};
-next.on('tileload',()=>{next.archiveLoadedTiles++;});
+  next.on('tileload',()=>{next.archiveLoadedTiles++;});
   next.on('load',()=>{
     next.archiveReady=next.archiveLoadedTiles>0;
     next.getContainer()?.setAttribute('data-aerial-ready',String(next.archiveReady));
     if(selectedAerialCapture()[0]!==year)return;
     if(next.archiveReady){presentAerialLayer(next);return;}
-    if(pendingAerialLayer===next)pendingAerialLayer=null;
-    // Never leave an older survey visible as though it belonged to the selected year.
-    aerialLayer?.setOpacity(0);
-    aerialLayer?.getContainer()?.setAttribute('data-aerial-active','false');
-    setAerialFallbackVisible(true);
+    if(pendingAerialLayer===next){pendingAerialLayer=null;next.remove();}
+    if(aerialLayer){updateMapSourceLabel('ready');return;}
+    updateMapSourceLabel('fallback');
   });
   return next;
 }
-function updateAerialMap() {
+function updateAerialMap(){
   if(!state.map || state.detailPlaceId || window.archiveCity)return;
-  const [year,layerId]=selectedAerialCapture();
-  let next=aerialLayerCache.get(year);
-  if(next?.archiveReady && !next.isLoading()){
-    presentAerialLayer(next);
-    return next;
-  }
-  if(pendingAerialLayer===next && next)return next;
-  pendingAerialLayer=next || createAerialLayer(year,layerId);
-  next=pendingAerialLayer;
-  if(!aerialLayerCache.has(year)){
-    aerialLayerCache.set(year,next);
-    next.addTo(state.map);
-  }else if(!next.isLoading()){
-    // Retry an unavailable survey when it is selected again.
-    next.redraw();
-  }
-  return next;
+  const [year,config]=selectedAerialCapture();if(!config){updateMapSourceLabel('fallback');return;}
+  if(pendingAerialLayer?.captureYear===year)return pendingAerialLayer;
+  pendingAerialLayer?.remove();pendingAerialLayer=null;
+  if(aerialLayer?.captureYear===year){updateMapSourceLabel('ready');return aerialLayer;}
+  updateMapSourceLabel('loading');
+  const next=createAerialLayer(year,config);pendingAerialLayer=next;next.addTo(state.map);return next;
 }
 
 async function setupMap() {
-  state.map = L.map("map", { zoomControl: false, scrollWheelZoom: true, preferCanvas: true }).setView(archiveCenter, 12);
+  state.map = L.map("map", { zoomControl: false, scrollWheelZoom: true, preferCanvas: true, maxZoom:19 }).setView(archiveCenter, 12);
   state.map.attributionControl.setPosition("bottomleft").setPrefix(false);
   state.map.on("moveend", reorderPlacesForMap);
   state.map.on('movestart',()=>document.querySelectorAll('.map-pin.has-open-hint').forEach(pin=>pin.classList.remove('has-open-hint')));
@@ -980,9 +926,9 @@ async function setupMap() {
 if(window.archiveCity) {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,zIndex:0,attribution:'© OpenStreetMap contributors'}).addTo(state.map);
 } else {
-  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,detectRetina:true,zIndex:0,attribution:'Esri, Vantor, Earthstar Geographics, GIS User Community'}).addTo(state.map);
+  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,detectRetina:true,zIndex:0,attribution:'Esri, Vantor, Earthstar Geographics, GIS User Community'}).addTo(state.map);
   const source=L.control({position:'bottomleft'});
-  source.onAdd=()=>{const label=L.DomUtil.create('div','aerial-fallback-label');label.textContent='Záložní satelitní podklad · datum neurčeno';return label;};source.addTo(state.map);
+  source.onAdd=()=>{const label=L.DomUtil.create('div','aerial-fallback-label');label.textContent=articleLanguage==='en'?'Loading map':'Načítání mapy';return label;};source.addTo(state.map);updateMapSourceLabel();
 }
 
   // Let the visible map load before warming the rest of the photo archive.
@@ -1001,7 +947,7 @@ $("#detail-back").addEventListener("click", returnToProject);
 $(".topbar-brand").addEventListener("click", (event) => { event.preventDefault(); setCitySection('archive'); returnToMap(); });
 $("#month-back").addEventListener("click", () => nudgeMonth(-1)); $("#month-forward").addEventListener("click", () => nudgeMonth(1));
 $("#map-home").addEventListener("click", () => { state.placeId = null; renderPlaces(); updateMarkerStyles(); state.map.flyTo(archiveCenter, 12, { duration: .65 }); });
-window.addEventListener("resize", () => { renderMonthTrack(false); state.map?.invalidateSize(); refreshAerialPixelDensity(); });
+window.addEventListener("resize", () => { renderMonthTrack(false); state.map?.invalidateSize(); });
 $("#place-detail").addEventListener("click", event => { if (event.target.closest("[data-read-building]")) openBuildingDescription(); });
 $("#place-detail").addEventListener("click", (event) => { const button = event.target.closest("[data-fullscreen-photo]"); if (button) openPhoto(button); });
 $("#photo-lightbox-close").innerHTML = icon("close"); $("#photo-lightbox-close").addEventListener("click", closePhoto);
@@ -1014,7 +960,7 @@ document.addEventListener("keydown", (event) => {
   if (!$("#photo-lightbox").hidden && (event.key === "ArrowLeft" || event.key === "ArrowRight")) { event.preventDefault(); moveLightboxPhoto(event.key === "ArrowLeft" ? -1 : 1); return; }
   if (event.key === "Escape" && !$("#photo-lightbox").hidden) closePhoto();
   else if (event.key === "Escape" && state.detailPlaceId) returnToProject();
-  if (!$("#archive-view").hidden && (event.key === "ArrowLeft" || event.key === "ArrowRight") && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) nudgeMonth(event.key === "ArrowLeft" ? -1 : 1);
+  if (!$("#archive-view").hidden && (event.key === "ArrowLeft" || event.key === "ArrowRight") && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName) && !event.target.closest?.("#map")) nudgeMonth(event.key === "ArrowLeft" ? -1 : 1);
 });
 $("#place-search").addEventListener("input", (event) => { state.query = event.target.value; renderPlaces(); updateMarkerStyles(); renderSiteSearch(); });
 $("#place-search").addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); $("#site-search-results").querySelector("button")?.click(); } else if (event.key === "Escape") setHeaderPanel(""); });
@@ -1327,12 +1273,12 @@ function renderAnalogArchive() {
       'Every photograph begins with someone present at a particular place: choosing a viewpoint, measuring the light and making the exposure. This process connects the image to its making. We preserve the photographs together with their context and physical originals, giving future generations a record from which to understand what we actually created in Prague.']
   );
   records.push(['record-camera',t('Filmový fotoaparát, objektivy a fotografické filmy','A film camera, lenses and photographic film'),
-    'Umělá inteligence dokáže během okamžiku vytvářet přesvědčivé obrazy budov i celých měst, která nikdy neexistovala. Samotný obraz proto stále méně vypovídá o tom, co se skutečně odehrálo před fotoaparátem. Paměť Prahy volí analogový film jako fyzický záznam města, které opravdu stavíme a obýváme — jeho proměn, rozhodnutí i stop, jež po sobě zanecháváme.',
-    'Artificial intelligence can rapidly create convincing images of buildings and entire cities that have never existed. An image alone therefore tells us less and less about what actually happened in front of a camera. Paměť Prahy chooses analog film as a physical record of the city we truly build and inhabit — its transformations, our decisions and the traces we leave behind.']);
+    "Fotografick\u00fd film je pro Pam\u011b\u0165 Prahy archivn\u00edm materi\u00e1lem a fyzick\u00fdm sv\u011bdkem skute\u010dn\u00e9ho m\u011bsta. Obraz na n\u011bm vznik\u00e1 p\u016fsoben\u00edm sv\u011btla v konkr\u00e9tn\u00edm m\u00edst\u011b a okam\u017eiku. Negativ uchov\u00e1v\u00e1 hmotnou stopu tohoto setk\u00e1n\u00ed a spolu s \u00fadaji o sv\u00e9m vzniku umo\u017e\u0148uje vracet se k tomu, co p\u0159ed fotoapar\u00e1tem skute\u010dn\u011b st\u00e1lo.\n\nV dob\u011b, kdy lze pomoc\u00ed po\u010d\u00edta\u010d\u016f a um\u011bl\u00e9 inteligence vytv\u00e1\u0159et p\u0159esv\u011bd\u010div\u00e9 obrazy cel\u00fdch neexistuj\u00edc\u00edch m\u011bst, z\u00edsk\u00e1v\u00e1 takov\u00fd origin\u00e1l dal\u0161\u00ed v\u00fdznam. Uchov\u00e1v\u00e1me jej jako dohledateln\u00e9 sv\u011bdectv\u00ed o Praze, kterou stav\u00edme a ob\u00fdv\u00e1me, a o stop\u00e1ch, kter\u00e9 zde zanech\u00e1v\u00e1me.",
+    "For Pam\u011b\u0165 Prahy, photographic film is an archival material and a physical witness to the real city. Its image is formed by light at a particular place and moment. The negative retains a tangible trace of that encounter and, together with records of its making, allows us to return to what actually stood before the camera.\n\nAt a time when computers and artificial intelligence can create convincing images of entire cities that have never existed, such an original takes on further significance. We preserve it as a traceable record of the Prague we build and inhabit and the marks we leave behind."]);
   records.push(
     ['artist-camera',t('Fotograf při práci s filmovým fotoaparátem v Praze','A photographer working with a film camera in Prague'),
-      'Je pro nás zásadní, aby celý fotografický archiv vznikal pohledem umělců. Vybraní umělečtí fotografové do záznamu proměny Prahy vnášejí vlastní citlivost, zkušenost a fotografickou řeč. Vedle podoby architektury tak uchováváme také atmosféru doby a způsob, jakým město prožíváme.',
-      'It is essential to us that the entire photographic archive is created through the eyes of artists. Selected artist photographers bring their own sensitivity, experience and photographic language to the record of Prague’s transformation. Alongside the appearance of its architecture, we preserve the atmosphere of its time and the ways we experience the city.']
+      "Ka\u017ed\u00fd \u010dlov\u011bk vid\u00ed m\u011bsto jinak. V\u0161\u00edm\u00e1 si jin\u00fdch vztah\u016f, reaguje na jin\u00e9 sv\u011btlo a do obrazu prom\u00edt\u00e1 vlastn\u00ed zku\u0161enost, citlivost i p\u0159edstavivost. Pr\u00e1v\u011b tato jedine\u010dnost je pro Pam\u011b\u0165 Prahy z\u00e1sadn\u00ed. Chceme uchovat nejen podobu prom\u011b\u0148uj\u00edc\u00edho se m\u011bsta, ale tak\u00e9 osobn\u00ed pohledy um\u011blc\u016f, kte\u0159\u00ed je zachycuj\u00ed. Jejich rozhodnut\u00ed o m\u00edst\u011b, okam\u017eiku a kompozici d\u00e1vaj\u00ed fotografi\u00edm vlastn\u00ed hlas.\n\nCel\u00fd fotografick\u00fd archiv proto vznik\u00e1 ve spolupr\u00e1ci s vybran\u00fdmi um\u011bleck\u00fdmi fotografy. Ka\u017ed\u00fd sn\u00edmek je sou\u010dasn\u011b sv\u011bdectv\u00edm o Praze i samostatn\u00fdm um\u011bleck\u00fdm d\u00edlem. Vedle toho, co p\u0159ed fotoapar\u00e1tem st\u00e1lo, uchov\u00e1v\u00e1 tak\u00e9 zp\u016fsob, jak\u00fdm to autor vid\u011bl a pro\u017e\u00edval. Pro dal\u0161\u00ed generace tak zachov\u00e1v\u00e1me nejen obraz architektury, ale i um\u011bleckou vizi, atmosf\u00e9ru doby a rozmanitost lidsk\u00e9ho vn\u00edm\u00e1n\u00ed.",
+      "Every person sees the city differently. We notice different relationships, respond to different light and bring our own experience, sensitivity and imagination to an image. This individuality is essential to Pam\u011b\u0165 Prahy. We want to preserve not only the appearance of a changing city, but also the personal perspectives of the artists who record it. Their choices of place, moment and composition give each photograph its own voice.\n\nThe entire photographic archive is therefore created in collaboration with selected artist photographers. Each image is both a record of Prague and an individual work of art. Alongside what stood before the camera, it preserves how its author saw and experienced it. For future generations, we retain not only an image of architecture, but also an artistic vision, the atmosphere of its time and the diversity of human perception."]
   );
   const chapters=[
     {id:'fotografove',label:t('Umělci','Artists'),title:t('Umělci','Artists'),images:['artist-camera']},
@@ -1348,7 +1294,7 @@ function renderAnalogArchive() {
     root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/fotografove">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
     root.scrollTop=0;prepareImages(root);return;
   }
-  root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section data-analog-record="${name}" class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
+  root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section data-analog-record="${name}" class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal>${(english?en:cs).split(/\n\n/).map(paragraph=>`<p>${archiveEscape(paragraph)}</p>`).join('')}</div></section>`).join('')}</article>`;
   root.scrollTop=0;prepareImages(root);
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.classList.add('analog-motion');
@@ -1556,8 +1502,7 @@ document.querySelectorAll('.photo-inline-loading p, .archive-loading > p').forEa
 document.querySelectorAll('.tile-loading-label').forEach(label=>label.textContent=photoText('Načítání fotografie','Sourcing photograph'));
 document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > span:first-child').forEach(label=>label.textContent=photoText('načítání','loading'));
   updateProjectBackLabel();
-  const aerialSourceLabel=document.querySelector('.aerial-fallback-label');
-  if(aerialSourceLabel)aerialSourceLabel.textContent=articleLanguage==='en'?'Satellite backup · capture date unknown':'Záložní satelitní podklad · datum neurčeno';
+  updateMapSourceLabel();
   refreshMapOpenHint();
   document.querySelectorAll('[data-open-place]').forEach(button=>{const label=articleLanguage==='cs'?'Otevřít':'Open';button.querySelector('.map-open-label').textContent=label;const place=places.find(item=>item.id===button.dataset.openPlace);button.setAttribute('aria-label',`${label} ${place?.name || ''}`);});
   $('#news-article-dialog').lang = articleLanguage;
