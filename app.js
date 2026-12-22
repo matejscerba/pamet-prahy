@@ -1367,6 +1367,7 @@ let analogPageTransition = null;
 async function setCitySection(section, updateUrl = true, forceLoading = false) {
   missionEntranceCancel?.();missionEntranceCancel=null;
   if ($('#news-article-dialog').open) $('#news-article-dialog').close();
+  const analogWasVisible = Boolean($('#analog-view') && !$('#analog-view').hidden);
   const request = ++citySectionRequest;
   analogPageTransition?.cancel(); analogPageTransition = null;
   if(section==='archive' && updateUrl && state.detailPlaceId){forceLoading=true;closeDetail({updateUrl:false});}
@@ -1415,7 +1416,7 @@ async function setCitySection(section, updateUrl = true, forceLoading = false) {
   } else if (analog) {
     const root = $('#analog-view');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced && root.childElementCount) {
+    if (!reduced && analogWasVisible && root.childElementCount) {
       analogPageTransition = root.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in',fill:'forwards'});
       await analogPageTransition.finished.catch(()=>{});
       if(request !== citySectionRequest)return;
