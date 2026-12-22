@@ -435,17 +435,28 @@ if(arriving)marker.addTo(state.map);
     const displayEvent = eventsForMonth(place, state.month) || latestEventForMonth(place, state.month) || place.history[0], image = displayEvent?.photos[0]?.src;
     marker.setOpacity(1);
     const src = image || "./public/images/places/vltavska/2033/01.png";
-    if (!marker.getElement()?.querySelector(".map-pin")) marker.setIcon(L.divIcon({ className: "", html: `<button class="map-pin" aria-label="Otevřít ${place.name}" type="button"><img src="${src}" alt=""/><span class="pin-label">${place.name}</span></button>`, iconSize: [68, 68], iconAnchor: [34, 34] }));
+    if (!marker.getElement()?.querySelector(".map-pin")) marker.setIcon(L.divIcon({ className: "", html: `<button class="map-pin" aria-label="Otevřít ${place.name}" type="button"><img src="${src}" alt=""/><span class="pin-label">${place.name}</span><span class="map-photo-open" aria-hidden="true">${articleLanguage==='cs'?'Otevřít':'Open'}</span></button>`, iconSize: [68, 68], iconAnchor: [34, 34] }));
     const pin = marker.getElement()?.querySelector(".map-pin");
     pin?.classList.remove("is-active");
     if (pin) updatePhoto(pin, src, "", animatePhotos);
     if(arriving && animatePhotos && !matchMedia('(prefers-reduced-motion: reduce)').matches)marker.getElement()?.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
   }
 }
+function refreshMapOpenHint() {
+  if(!state.map)return;
+  for(const [id,marker] of state.markers){
+    const pin=marker.getElement()?.querySelector('.map-pin');
+    const place=places.find(item=>item.id===id);
+    const visible=id===state.placeId && !state.detailPlaceId && state.map.getZoom()>=14 && place && state.map.getCenter().distanceTo(L.latLng(place.coordinates))<60;
+    pin?.classList.toggle('has-open-hint',Boolean(visible));
+    const label=pin?.querySelector('.map-photo-open');if(label)label.textContent=articleLanguage==='cs'?'Otevřít':'Open';
+  }
+}
 function selectPlace(placeId, options = {}) {
   state.locateOpenToken = (state.locateOpenToken || 0) + 1;
   state.placeId = state.placeId === placeId && options.toggle ? null : placeId;
   const place = selectedPlace(); renderPlaces(); updateMarkerStyles();
+  refreshMapOpenHint();
   if (place && options.pan) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
   else if (!place && options.pan) state.map.flyTo(archiveCenter, 12, { duration: .65 });
 }
@@ -948,6 +959,8 @@ async function setupMap() {
   state.map = L.map("map", { zoomControl: false, scrollWheelZoom: true, preferCanvas: true }).setView(archiveCenter, 12);
   state.map.attributionControl.setPosition("bottomleft").setPrefix(false);
   state.map.on("moveend", reorderPlacesForMap);
+  state.map.on('movestart',()=>document.querySelectorAll('.map-pin.has-open-hint').forEach(pin=>pin.classList.remove('has-open-hint')));
+  state.map.on('moveend',refreshMapOpenHint);
   const resizeMapPhotographs=()=>{const size=Math.max(80,Math.min(168,96+(state.map.getZoom()-12)*12));document.getElementById('map').style.setProperty('--map-photo-size',`${size}px`);};
   state.map.on('zoomend',resizeMapPhotographs);resizeMapPhotographs();
   const initialAerialLayer = updateAerialMap();
@@ -1528,6 +1541,7 @@ document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > 
   updateProjectBackLabel();
   const aerialSourceLabel=document.querySelector('.aerial-fallback-label');
   if(aerialSourceLabel)aerialSourceLabel.textContent=articleLanguage==='en'?'Satellite backup · capture date unknown':'Záložní satelitní podklad · datum neurčeno';
+  refreshMapOpenHint();
   document.querySelectorAll('[data-open-place]').forEach(button=>{const label=articleLanguage==='cs'?'Otevřít':'Open';button.querySelector('.map-open-label').textContent=label;const place=places.find(item=>item.id===button.dataset.openPlace);button.setAttribute('aria-label',`${label} ${place?.name || ''}`);});
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = articleLanguage === 'cs' ? 'MAGAZÍN' : 'JOURNAL';
