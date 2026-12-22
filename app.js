@@ -1217,14 +1217,14 @@ function renderPragueAbout() {
   if (!root) return;
   const english = articleLanguage === 'en';
 const paragraphs = english ? [
+  'Paměť Prahy is a collection of projects that will contribute to Prague’s greatest architectural, sociological, ecological and economic development by 2100.',
   'Between 2026 and 2100, Prague will write one of the defining chapters of its history. New neighbourhoods, architecture and infrastructure will change its scale and character. Just as profoundly, the city will change through the people who live here: their relationships, everyday lives and ways of sharing public space.',
-  'This transformation is also an environmental responsibility. How Prague grows, manages water and energy, moves people and makes room for nature will shape life for generations. We see this century as an opportunity to build a more sustainable, resilient and liveable city. Its progress, tensions and choices deserve a lasting record.',
-  'Paměť Prahy exists to document this century of change. From 2026 to 2100, we return to the same places and photograph them on film before, during and after their transformation.',
+  'This transformation is also an environmental responsibility. How Prague grows, manages water and energy, develops transport and makes room for nature will shape life for generations. Paměť Prahy exists to document this century of change.',
   'The record we leave is physical: analog negatives and photographic prints, carefully described and preserved. Our ambition reaches beyond 2100. With sustained care, this material can remain a witness for centuries, allowing future generations to see the Prague we inherited, the decisions we made and the city we passed on. So that a century of transformation can be remembered through many centuries to come.'
 ] : [
+  'Paměť Prahy je kolekcí projektů, které se do roku 2100 zasadí o největší architektonický, sociologický, ale také ekologický a ekonomický rozvoj Prahy.',
   'Mezi lety 2026 a 2100 Praha napíše jednu z určujících kapitol své historie. Nové čtvrti, architektura a infrastruktura promění její měřítko i charakter. Stejně zásadně ji promění lidé, kteří v ní žijí: jejich vztahy, každodenní život a způsoby, jakými sdílejí veřejný prostor.',
-  'Tato proměna je také ekologickou odpovědností. Způsob, jakým Praha poroste, bude hospodařit s vodou a energií, rozvíjet dopravu a vytvářet prostor pro přírodu, ovlivní život dalších generací. Toto století vnímáme jako příležitost vytvořit udržitelnější, odolnější a příjemnější město. Jeho pokrok, napětí i rozhodnutí si zaslouží trvalý záznam.',
-  'Paměť Prahy vzniká, aby toto století změn dokumentovala. Od roku 2026 do roku 2100 se vracíme na stejná místa a fotografujeme je na film před proměnou, během ní i po jejím dokončení.',
+  'Tato proměna je také ekologickou odpovědností. Způsob, jakým Praha poroste, bude hospodařit s vodou a energií, rozvíjet dopravu a vytvářet prostor pro přírodu, ovlivní život dalších generací. Paměť Prahy vzniká, aby toto století změn dokumentovala.',
   'Záznam, který zanecháváme, je fyzický: analogové negativy a fotografické zvětšeniny, pečlivě popsané a uchovávané. Naše ambice sahá za rok 2100. Při soustavné péči může tento materiál zůstat svědkem po celá staletí a umožnit budoucím generacím vidět Prahu, kterou jsme převzali, rozhodnutí, která jsme udělali, i město, které jsme předali dál. Aby století proměny zůstalo v paměti mnoha dalších století.'
 ];
   root.lang = english ? 'en' : 'cs';
