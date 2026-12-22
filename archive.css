@@ -44,3 +44,8 @@
 .archive-landing-links a:hover { color:#fff; }
 .archive-landing-links a:focus-visible { outline:1px solid #3FA1F7; outline-offset:3px; }
 @media(max-width:800px) { .archive-landing-shell { height:calc(100dvh - 104px); min-height:400px; } .archive-landing-shell > .analog-section-nav { top:10px; } .archive-landing-content h1 { font-size:16px; } .archive-landing-links { flex-direction:column; gap:0; } .archive-landing-links a { font-size:10px; } }
+
+/* Keep the physical film strip visible as an object, including on phones. */
+.archive-simple [data-analog-record="record-material"] figure { height:auto; min-height:0; max-height:none; aspect-ratio:2/1; background:#fff; }
+.archive-simple [data-analog-record="record-material"] img { object-fit:contain; object-position:center; }
+@media(max-width:800px) { .archive-simple [data-analog-record="record-material"] figure { aspect-ratio:4/3; } }

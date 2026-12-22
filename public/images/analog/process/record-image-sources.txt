@@ -1,0 +1,10 @@
+record-material.jpg
+Source: https://commons.wikimedia.org/wiki/File:Undeveloped_35_mm_film.jpg
+License: CC0 1.0; source author unknown, via rawpixel.
+
+record-meter.jpg
+Photograph by Annie Spratt, 2016.
+Source: https://commons.wikimedia.org/wiki/File:Weston_Master_III_(Unsplash).jpg
+License: CC0 1.0, published on Unsplash before June 2017.
+
+Web copies resized and compressed; displayed in grayscale with CSS. Illustrative reference equipment, not a claim about the archive's own equipment.

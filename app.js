@@ -1292,8 +1292,16 @@ function renderAnalogArchive() {
       'Důkladné praní je součástí dlouhodobého uchování fotografie. Jeho postup musí odpovídat konkrétnímu filmu a zpracování. Po usušení v čistém prostředí může negativ dostat ochranný obal a místo v archivu; stabilní podmínky pak pomáhají zachovat jej pro další generace.',
       'Thorough washing is part of the photograph’s long-term preservation. The method must suit the particular film and process. After drying in a clean environment, the negative can be placed in a protective enclosure and stored in the archive, where stable conditions help preserve it for future generations.']
   );
+  records.push(
+    ['record-material',t('Fotografický film s perforovaným pásem','Photographic film with a perforated strip'),
+      'Analogový záznam začíná fyzickým materiálem. Na pružné podložce filmu leží světlocitlivá emulze, ve které expozice vytváří latentní obraz. Kinofilm se posouvá mezi jednotlivými snímky pomocí perforace; jiné formáty používají svitky nebo samostatné listy.',
+      'An analog record begins with a physical material. A light-sensitive emulsion lies on the flexible film base, where exposure creates a latent image. Perforations allow 35 mm film to advance between frames; other formats use rolls or individual sheets.'],
+    ['record-meter',t('Expozimetr Weston Master III','A Weston Master III exposure meter'),
+      'Ještě před stisknutím spouště rozhodujeme, kolik světla dopadne na film. Expozimetr pomáhá určit vhodnou kombinaci clony a expozičního času podle citlivosti materiálu. Fotografie tak vzniká spojením měření, vlastností filmu a rozhodnutí člověka za fotoaparátem.',
+      'Before releasing the shutter, we decide how much light will reach the film. An exposure meter helps choose an aperture and shutter speed for the material’s sensitivity. A photograph brings together measurement, the film’s properties and decisions made by the person behind the camera.']
+  );
   const chapters=[
-    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['../laboratory-film-v1','negative-bridge']},
+    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['record-material','record-meter']},
     {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['film-rinse','film-drum','film-control','film-bath','film-wash']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
@@ -1306,7 +1314,7 @@ function renderAnalogArchive() {
     root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/zaznam">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
     root.scrollTop=0;prepareImages(root);return;
   }
-  root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
+  root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section data-analog-record="${name}" class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
   root.scrollTop=0;prepareImages(root);
   if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.classList.add('analog-motion');
