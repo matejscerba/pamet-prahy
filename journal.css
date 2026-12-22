@@ -124,3 +124,10 @@
 @media(max-width:800px){.metro-stage-captions { gap:12px; }.metro-stage-captions p{font-size:9px;}.metro-stage-study figcaption{font-size:9px;}}
 
 .projects-cards .open-history { left:auto; right:0; text-align:right; justify-items:end; }
+
+/* Planned stations show only the documentation phases and their status. */
+.metro-planned-stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.metro-documentation-phase { border-top:1px solid #343434; padding:20px 0; }
+.metro-documentation-phase h3 { margin:0 0 12px; color:#ddd; font:400 11px/1.6 var(--mono); }
+.metro-documentation-phase p { margin:0; color:#999; font:400 10px/1.6 var(--mono); }
+@media(max-width:800px){.metro-planned-stages{gap:16px;}}

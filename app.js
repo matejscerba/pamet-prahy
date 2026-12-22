@@ -1145,7 +1145,7 @@ window.addEventListener('pageshow',()=>animateArchiveEntrance());
 let projectsSearchQuery = '';
 function projectCaptureRange(place) {
   const years=place.history.filter(event=>event.photos?.length).map(event=>String(event.year)).sort();
-  return years.length ? `${articleLanguage==='en'?'From':'Od'} ${years[0]}` : (place.metroStation?(articleLanguage==='en'?'Project profile':'Přehled projektu'):'');
+  return years.length ? `${articleLanguage==='en'?'From':'Od'} ${years[0]}` : (place.metroStation?(articleLanguage==='en'?'Planned':'Plánováno'):'');
 }
 function renderProjectIntroduction() {
   const root=$('#projects-view'), place=places.find(p=>p.id===decodeURIComponent(location.hash.slice(9)));
@@ -1158,13 +1158,10 @@ function renderProjectIntroduction() {
   root.classList.add('project-introduction');root.classList.remove('project-content-ready');root.lang=articleLanguage;
   const stages=en?['Baseline documentation','Following the transformation','Architecture and public life']:['Výchozí dokumentace','Sledování proměny','Architektura a veřejný život'];
   root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=2" width="300" height="300" alt="${place.name}"/><div><h1>${archiveEscape(place.name)}</h1><p class="project-intro-years">${projectCaptureRange(place)}</p><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2>${place.history.map((event,i)=>{const photo=event.photos?.[0];return `<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-image">${photo?`<img src="${archiveEscape(photo.src)}" alt="${archiveEscape(place.name)} · ${event.year}" loading="lazy"/>`:`<span class="project-stage-planned">${en?'Planned':'Plánováno'}</span>`}</span><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong></span></button>`;}).join('')}</section></article>`;
-  if(place.metroStation){
-    const source=document.createElement('a');source.className='metro-project-source';source.href=place.source;source.target='_blank';source.rel='noopener';source.textContent=en?'DPP · Station project information ↗':'DPP · Informace o projektu stanice ↗';
-    root.querySelector('.project-intro-heading > div').append(source);
-    if(!place.history.length){
-      const stages=root.querySelector('.project-intro-stages');stages.classList.add('metro-planned-stages');
-      stages.innerHTML=`<h2>${en?'Stages of transformation':'Etapy proměny'}</h2><figure class="metro-stage-study"><img src="./public/images/projects/metro-d-stage-study.jpg" alt="${en?'Conceptual illustration of ground investigation, tunnel excavation and a completed metro station':'Ilustrační pohled na průzkum podloží, ražbu a dokončenou stanici metra'}" loading="lazy"/><figcaption>${en?'AI-generated conceptual study. It illustrates a general construction process, not the approved design or photographic record of this station.':'Ilustrační studie vytvořená pomocí AI. Ukazuje obecný postup výstavby, nikoli schválenou podobu nebo fotografický záznam této stanice.'}</figcaption></figure><div class="metro-stage-captions"><p>${en?'Investigation and preparation':'Průzkum a příprava'}</p><p>${en?'Excavation and construction':'Ražba a výstavba'}</p><p>${en?'Station and public life':'Stanice a veřejný život'}</p></div>`;
-    }
+  if(place.metroStation && !place.history.length){
+    root.querySelectorAll('.project-intro-heading > div > p:not(.project-intro-years)').forEach(element=>element.remove());
+    const phases=root.querySelector('.project-intro-stages');phases.classList.add('metro-planned-stages');
+    phases.innerHTML=`<h2>${en?'Documentation phases':'Etapy dokumentace'}</h2>${Array.from({length:3},(_,index)=>`<div class="metro-documentation-phase"><h3>${en?'Phase':'Fáze'} ${index+1}</h3><p>${en?'Planned':'Plánováno'}</p></div>`).join('')}`;
   }
   root.querySelectorAll('.project-stage-image img').forEach(image=>image.addEventListener('error',()=>{const label=document.createElement('span');label.className='project-stage-planned';label.textContent=en?'Planned':'Plánováno';image.replaceWith(label);},{once:true}));
   root.querySelector('.project-intro-back').addEventListener('click',()=>{history.replaceState(null,'','#projects');renderPragueProjects();});
