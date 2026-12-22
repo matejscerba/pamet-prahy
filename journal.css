@@ -158,3 +158,21 @@
   .projects-cards .place-card:hover, .projects-cards .place-card:focus-within { transform:none; }
   .projects-cards .place-card-main:hover .place-image-wrap img { transform:none; }
 }
+
+/* Quiet, photographic interaction: small tonal changes without spring motion. */
+.projects-content > .projects-search { animation:none; box-shadow:none; transition:border-color .45s ease,background-color .45s ease; }
+.projects-content > .projects-search:focus-within { border-color:#8f8569; background:#171717; box-shadow:none; }
+.projects-content > :not(.projects-search) { animation:none; }
+.projects-cards .place-card { transition:transform .5s ease,border-color .5s ease,box-shadow .5s ease; }
+.projects-cards .place-card:hover,.projects-cards .place-card:focus-within { transform:translateY(-1px); border-color:#343434; box-shadow:0 4px 12px rgba(13,13,13,.12); }
+.project-stage-link { transition:border-color .5s ease,box-shadow .5s ease; }
+.project-stage-link:hover { transform:none; border-color:#3a3a3a; box-shadow:0 3px 10px rgba(13,13,13,.12); }
+.city-news .news-story { transition:box-shadow .5s ease; }
+.city-news .news-story:hover { box-shadow:0 2px 6px rgba(20,20,15,.06); }
+.news-story:hover .news-read-more span,.project-link:hover .project-arrow,.archive-enter:hover span { transform:none; }
+.city-news .news-card.journal-reveal-pending { transform:none; transition:opacity .7s ease; }
+.analog-motion [data-archive-reveal] { transform:none; transition:opacity .8s ease; }
+@media(prefers-reduced-motion:reduce) {
+ .projects-cards .place-card,.project-stage-link,.city-news .news-story,.projects-content > .projects-search { transition:none; }
+ .projects-cards .place-card:hover,.projects-cards .place-card:focus-within { transform:none; }
+}
