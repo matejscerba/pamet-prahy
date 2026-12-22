@@ -974,8 +974,8 @@ async function setupMap() {
   state.map.on("moveend", reorderPlacesForMap);
   state.map.on('movestart',()=>document.querySelectorAll('.map-pin.has-open-hint').forEach(pin=>pin.classList.remove('has-open-hint')));
   state.map.on('moveend',refreshMapOpenHint);
-  const resizeMapPhotographs=()=>{const size=Math.max(80,Math.min(120,96+(state.map.getZoom()-12)*12));document.getElementById('map').style.setProperty('--map-photo-size',`${size}px`);};
-  state.map.on('zoomend',resizeMapPhotographs);resizeMapPhotographs();
+  const resizeMapPhotographs=()=>{const phone=matchMedia('(max-width:800px)').matches;const size=Math.max(80,Math.min(phone?120:240,96+(state.map.getZoom()-12)*(phone?12:42)));document.getElementById('map').style.setProperty('--map-photo-size',`${size}px`);};
+  state.map.on('zoomend',resizeMapPhotographs);window.addEventListener('resize',resizeMapPhotographs,{passive:true});resizeMapPhotographs();
   const initialAerialLayer = updateAerialMap();
 if(window.archiveCity) {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,zIndex:0,attribution:'© OpenStreetMap contributors'}).addTo(state.map);
