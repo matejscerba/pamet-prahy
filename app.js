@@ -1242,7 +1242,7 @@ const paragraphs = english ? [
   const article=document.createElement('article');article.className='about-copy mission-scroll-story';
   const stage=document.createElement('div');stage.className='mission-reading-stage';article.append(stage);
   const heading=document.createElement('h1');heading.className='mission-ruler-heading';heading.setAttribute('aria-label','2100');const settledRuler=createMissionRuler();heading.append(settledRuler.ruler);stage.append(heading);
-  for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;stage.append(p);}
+  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(!english&&index===0)p.style.color='#3FA1F7';stage.append(p);}
   const end=document.createElement('div');end.className='mission-end';
   const explore=document.createElement('a');explore.href='#projects';explore.textContent=english?'Explore projects →':'Prozkoumat projekty →';end.append(explore);stage.append(end);
   root.append(article);
@@ -1250,7 +1250,7 @@ const paragraphs = english ? [
   const scenes=[...stage.children], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame=0, previousTime=0, progress=1, target=1, stageHeight=0, stageWidth=0, maxScroll=1, disposed=false;
   const paint=()=>{scenes.forEach((scene,index)=>{
-    const delta=index-progress, distance=Math.abs(delta), opacity=index===0?Math.max(0,1-(progress-1)*1.5):Math.max(0,1-distance*.82);
+    const delta=index===0?-1:index-progress, distance=Math.abs(delta), opacity=index===0?1:Math.max(0,1-distance*.82);
     scene.style.opacity=opacity.toFixed(4);
     scene.style.transform=`translate3d(0,${(delta*stageHeight*(index===0?(stageWidth<=600?.235:.20):.35)).toFixed(3)}px,0) rotateX(${(-delta*6).toFixed(3)}deg) translateZ(${(-Math.min(distance,2)*15).toFixed(3)}px)`;
     scene.style.visibility=opacity>0?'visible':'hidden';
@@ -1635,3 +1635,23 @@ function closeNewsArticle() {
 
 // The intro retains its existing date and loading positions.
 document.querySelectorAll('.prague-intro-date,.prague-intro-logo-date').forEach(element=>{element.innerHTML=dateRulerMarkup();});
+
+// Keep Czech single-letter words and English articles with their following word.
+function keepReadingWordsTogether(node) {
+  const fix=text=>{
+    const parent=text.parentElement;
+    if(!parent || !parent.closest('p,h1,h2,h3,h4,blockquote,figcaption,li') || parent.closest('script,style,textarea,input,button,nav,[contenteditable="true"]'))return;
+    const updated=text.data.replace(/\b(a|i|k|o|s|u|v|z|an|the)[ \t]+(?=\S)/giu,'$1\u00a0');
+    if(updated!==text.data)text.data=updated;
+  };
+  if(node.nodeType===Node.TEXT_NODE){fix(node);return;}
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode())fix(walker.currentNode);
+}
+keepReadingWordsTogether(document.body);
+new MutationObserver(records=>{
+  for(const record of records){
+    if(record.type==='characterData')keepReadingWordsTogether(record.target);
+    else for(const node of record.addedNodes)keepReadingWordsTogether(node);
+  }
+}).observe(document.body,{subtree:true,childList:true,characterData:true});
