@@ -1252,7 +1252,7 @@ const paragraphs = english ? [
   const paint=()=>{scenes.forEach((scene,index)=>{
     const delta=index-progress, distance=Math.abs(delta), opacity=index===0?Math.max(0,1-(progress-1)*1.5):Math.max(0,1-distance*.82);
     scene.style.opacity=opacity.toFixed(4);
-    scene.style.transform=`translate3d(0,${(delta*stageHeight*.35-(index===0?18:0)).toFixed(3)}px,0) rotateX(${(-delta*6).toFixed(3)}deg) translateZ(${(-Math.min(distance,2)*15).toFixed(3)}px)`;
+    scene.style.transform=`translate3d(0,${(delta*stageHeight*(index===0?.20:.35)).toFixed(3)}px,0) rotateX(${(-delta*6).toFixed(3)}deg) translateZ(${(-Math.min(distance,2)*15).toFixed(3)}px)`;
     scene.style.visibility=opacity>0?'visible':'hidden';
     const inactive=distance>=.48;
     if(scene.inert!==inactive){scene.inert=inactive;scene.setAttribute('aria-hidden',String(inactive));scene.style.pointerEvents=inactive?'none':'auto';}
