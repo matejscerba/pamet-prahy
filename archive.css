@@ -54,3 +54,7 @@
 #analog-view:has(.archive-landing-shell) { position:relative; overflow:hidden; overscroll-behavior:none; touch-action:pinch-zoom; }
 #analog-view .archive-landing-shell { position:absolute; inset:0; height:auto; min-height:0; overscroll-behavior:none; }
 html:has(#analog-view:not([hidden]) .archive-landing-shell), body:has(#analog-view:not([hidden]) .archive-landing-shell) { overflow:hidden; overscroll-behavior:none; }
+
+/* Keep the ambassador portrait complete rather than cropping a landscape frame. */
+.archive-simple [data-analog-record="artist-view"] figure { width:min(100%,600px); height:auto; min-height:0; max-height:none; }
+.archive-simple [data-analog-record="artist-view"] img { height:auto; object-fit:contain; object-position:center; }

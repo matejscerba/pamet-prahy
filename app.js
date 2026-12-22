@@ -843,6 +843,7 @@ const aerialArchive = "https://gs-pub.praha.eu/arcgis/rest/services/ort/ortofoto
 const aerialLayers = [[2026,289],[2025,281],[2024,280],[2023,264],[2022,240],[2021,224],[2020,204]];
 let aerialLayer = null;
 let pendingAerialLayer = null;
+let aerialTransition = null;
 const aerialLayerCache = new Map();
 let aerialPixelRatio=Math.max(1,Math.min(3,window.devicePixelRatio||1));
 function refreshAerialPixelDensity(){
@@ -885,17 +886,25 @@ function scheduleAerialWarmup() {
   aerialWarmupTimer=window.setTimeout(warmAdjacentAerialLayers,100);
 }
 function presentAerialLayer(next) {
-  if(state.detailPlaceId || selectedAerialCapture()[0]!==next.captureYear || !next.archiveReady)return;
+  if(state.detailPlaceId || selectedAerialCapture()[0]!==next.captureYear || !next.archiveReady || next.isLoading())return;
+  if(aerialLayer===next){setAerialFallbackVisible(false);scheduleAerialWarmup();return;}
+  aerialTransition?.finish();
   const previous=aerialLayer;
-  previous?.setOpacity(0).setZIndex(1);
-  previous?.getContainer()?.setAttribute('data-aerial-active','false');
-  aerialLayer=next;
-  pendingAerialLayer=null;
-  next.setZIndex(2).setOpacity(1);
+  aerialLayer=next;pendingAerialLayer=null;
+  previous?.setZIndex(2);
+  next.setZIndex(3).setOpacity(1);
   next.getContainer()?.setAttribute('data-aerial-active','true');
   setAerialFallbackVisible(false);
-  scheduleAerialWarmup();
+  const finish=()=>{
+    previous?.setOpacity(0).setZIndex(1);
+    previous?.getContainer()?.setAttribute('data-aerial-active','false');
+    next.setZIndex(2);aerialTransition=null;scheduleAerialWarmup();
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  const fade=next.getContainer().animate([{opacity:0},{opacity:1}],{duration:800,easing:'ease-in-out'});
+  aerialTransition={finish:()=>{fade.onfinish=null;fade.cancel();finish();}};fade.onfinish=finish;
 }
+
 function createAerialLayer(year,layerId) {
   const next=L.tileLayer('',{
     className:'aerial-tiles',opacity:0,zIndex:1,maxZoom:19,noWrap:true,keepBuffer:1,updateWhenIdle:true,
@@ -915,12 +924,7 @@ function createAerialLayer(year,layerId) {
   next.on('loading',()=>{next.archiveReady=false;next.archiveLoadedTiles=0;next.getContainer()?.setAttribute('data-aerial-ready','false');});
 const createTile=next.createTile;
 next.createTile=function(coords,done){const tile=createTile.call(this,coords,done);tile.fetchPriority=year===selectedAerialCapture()[0]?'high':'low';return tile;};
-next.on('tileload',()=>{
-  next.archiveLoadedTiles++;
-  next.archiveReady=true;
-  next.getContainer()?.setAttribute('data-aerial-ready','true');
-  if(selectedAerialCapture()[0]===year && aerialLayer!==next)presentAerialLayer(next);
-});
+next.on('tileload',()=>{next.archiveLoadedTiles++;});
   next.on('load',()=>{
     next.archiveReady=next.archiveLoadedTiles>0;
     next.getContainer()?.setAttribute('data-aerial-ready',String(next.archiveReady));
@@ -938,7 +942,7 @@ function updateAerialMap() {
   if(!state.map || state.detailPlaceId || window.archiveCity)return;
   const [year,layerId]=selectedAerialCapture();
   let next=aerialLayerCache.get(year);
-  if(next?.archiveReady){
+  if(next?.archiveReady && !next.isLoading()){
     presentAerialLayer(next);
     return next;
   }
@@ -1312,10 +1316,10 @@ function renderAnalogArchive() {
     'Umělá inteligence dokáže během okamžiku vytvářet přesvědčivé obrazy budov i celých měst, která nikdy neexistovala. Samotný obraz proto stále méně vypovídá o tom, co se skutečně odehrálo před fotoaparátem. Paměť Prahy volí analogový film jako fyzický záznam města, které opravdu stavíme a obýváme — jeho proměn, rozhodnutí i stop, jež po sobě zanecháváme.',
     'Artificial intelligence can rapidly create convincing images of buildings and entire cities that have never existed. An image alone therefore tells us less and less about what actually happened in front of a camera. Paměť Prahy chooses analog film as a physical record of the city we truly build and inhabit — its transformations, our decisions and the traces we leave behind.']);
   records.push(
-    ['artist-camera',t('Filmový fotoaparát a objektivy uměleckého fotografa','A film camera and lenses used by an artist photographer'),
+    ['artist-camera',t('Fotograf při práci s filmovým fotoaparátem v Praze','A photographer working with a film camera in Prague'),
       'Je pro nás zásadní, aby celý fotografický archiv vznikal pohledem umělců. Vybraní umělečtí fotografové do záznamu proměny Prahy vnášejí vlastní citlivost, zkušenost a fotografickou řeč. Vedle podoby architektury tak uchováváme také atmosféru doby a způsob, jakým město prožíváme. Ambasadorem výběru umělců pro Paměť Prahy je Vojtěch Veškrna.',
       'It is essential to us that the entire photographic archive is created through the eyes of artists. Selected artist photographers bring their own sensitivity, experience and photographic language to the record of Prague’s transformation. Alongside the appearance of its architecture, we preserve the atmosphere of its time and the ways we experience the city. Vojtěch Veškrna is the ambassador for the selection of artists for Paměť Prahy.'],
-    ['artist-view',t('Fotografický negativ Železničního mostu','A photographic negative of the railway bridge'),
+    ['artist-view',t('Vojtěch Veškrna, ambasador výběru umělců','Vojtěch Veškrna, ambassador for artist selection'),
       'Každý autor rozhoduje, kam se postaví, co zahrne do obrazu a kdy stiskne spoušť. Tyto volby dávají dokumentu lidskou perspektivu. V archivu proto uchováváme fotografii spolu se jménem autora, místem, datem a souvislostmi jejího vzniku. Jednotlivé pohledy se tak skládají v mnohovrstevnatou paměť Prahy.',
       'Each photographer chooses where to stand, what to include and when to release the shutter. These decisions give the document a human perspective. We therefore preserve each photograph with its author’s name, location, date and the circumstances of its making. Together, these individual viewpoints form a layered memory of Prague.']
   );
@@ -1328,7 +1332,7 @@ function renderAnalogArchive() {
   const chapterRecords=chapter?chapter.images.map(name=>records.find(record=>record[0]===name)):[];
   const chapterMenu=`<nav class="analog-section-nav" aria-label="${t('Části archivu','Archive sections')}">${chapters.map(item=>`<a href="#archiv/${item.id}" ${item===chapter?'aria-current="page"':''}>${item.label}</a>`).join('')}</nav>`;
   root.lang=english?'en':'cs';
-  const imagePath=name=>name==='artist-camera'?'./public/images/analog/process/record-camera.jpg':name==='artist-view'?'./public/images/analog/process/negative-bridge.jpg':name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}${name.startsWith('film-')?'-v2':''}.jpg`;
+  const imagePath=name=>name==='artist-camera'?'./public/images/analog/process/artist-on-location.jpg':name==='artist-view'?'./public/images/team/vojtech-veskrna.jpg':name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}${name.startsWith('film-')?'-v2':''}.jpg`;
   if(!chapter){
     root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/fotografove">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
     root.scrollTop=0;prepareImages(root);return;
