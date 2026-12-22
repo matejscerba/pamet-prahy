@@ -1300,8 +1300,11 @@ function renderAnalogArchive() {
       'Ještě před stisknutím spouště rozhodujeme, kolik světla dopadne na film. Expozimetr pomáhá určit vhodnou kombinaci clony a expozičního času podle citlivosti materiálu. Fotografie tak vzniká spojením měření, vlastností filmu a rozhodnutí člověka za fotoaparátem.',
       'Before releasing the shutter, we decide how much light will reach the film. An exposure meter helps choose an aperture and shutter speed for the material’s sensitivity. A photograph brings together measurement, the film’s properties and decisions made by the person behind the camera.']
   );
+  records.push(['record-camera',t('Filmový fotoaparát, objektivy a fotografické filmy','A film camera, lenses and photographic film'),
+    'Obraz vzniká světlem, které objektiv promítá na citlivou vrstvu filmu. Volba objektivu, clony, času a materiálu určuje, jak se místo zapíše do negativu. Fotoaparát a film tvoří nástroje fyzického záznamu, který po zpracování zůstává samostatným originálem.',
+    'The lens projects light onto the film’s sensitive layer to form an image. The choice of lens, aperture, shutter speed and material shapes how a place is recorded on the negative. Camera and film create a physical record that remains an individual original after processing.']);
   const chapters=[
-    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['record-material','record-meter']},
+    {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['record-camera','record-material','record-meter']},
     {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['film-rinse','film-drum','film-control','film-bath','film-wash']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
