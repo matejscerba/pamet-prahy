@@ -31,3 +31,6 @@
 /* Plain close crosses in article and building-description popups. */
 .news-article-close, .news-article-close:focus, .news-article-close:focus-visible, .building-description-close, .building-description-close:focus, .building-description-close:focus-visible { border:0; border-radius:0; outline:none; box-shadow:none; background:transparent; -webkit-tap-highlight-color:transparent; }
 .news-article-close:focus-visible svg, .building-description-close:focus-visible svg { stroke-width:2.1; }
+
+/* Full-screen photographs sit on solid black. */
+.photo-lightbox { background:#000; }
