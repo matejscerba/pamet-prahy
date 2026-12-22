@@ -81,3 +81,21 @@
 #map .map-photo-open { position:absolute; top:calc(100% + 9px); left:50%; transform:translateX(-50%); white-space:nowrap; font:400 9px/1.5 var(--mono); letter-spacing:.02em; color:#f0f3f6; text-shadow:0 1px 5px #0d0d0d,0 0 3px #0d0d0d; opacity:0; pointer-events:none; transition:opacity .3s ease; }
 #map .map-pin.has-open-hint:not(.is-photo-loading) .map-photo-open { opacity:1; transition-delay:.18s; }
 @media(prefers-reduced-motion:reduce) { #map .map-photo-open { transition:none; } }
+
+/* Compact search floats beneath the menu, matching Projects. */
+.topbar[data-panel="search"] .topbar-search { position:absolute; top:calc(100% + 10px); left:50%; right:auto; width:min(320px,calc(100vw - 32px)); max-width:none; padding:0; transform:translateX(-50%); background:transparent; border:0; animation:compact-header-search .3s ease both; }
+.topbar-search .header-search-icon { position:absolute; top:15px; left:16px; width:14px; height:14px; color:#999; pointer-events:none; }
+.header-search-icon svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; }
+.topbar-search input { display:block; width:100%; height:44px; margin:0; padding:0 36px; border:1px solid #4b4b4b; border-radius:999px; background:#141414; box-shadow:0 8px 24px rgba(13,13,13,.2); color:#ededed; font:400 11px/1.5 var(--mono); letter-spacing:0; text-align:center; color-scheme:dark; }
+.topbar-search input::placeholder { color:#999; }
+.topbar-search input:focus { border-color:#F2CD55; outline:none; }
+.topbar-search .site-search-results { margin:8px 0 0; max-height:min(340px,50dvh); padding:12px 16px; border:1px solid #4b4b4b; border-radius:16px; background:#141414; box-shadow:0 8px 24px rgba(13,13,13,.24); color:#ddd; }
+.topbar-search .site-search-results section + section { margin-top:14px; }
+.topbar-search .site-search-results h3 { margin-bottom:4px; font:400 9px/1.5 var(--mono); letter-spacing:0; color:#999; }
+.topbar-search .site-search-results button { min-height:40px; padding:8px 0; gap:12px; border-color:#343434; color:#ddd; font:400 10px/1.6 var(--mono); }
+.topbar-search .site-search-results button:hover { color:#F2CD55; }
+.topbar-search .site-search-results button:focus-visible { outline:1px solid #F2CD55; outline-offset:3px; }
+.topbar-search .search-no-results { margin:0; font:400 11px/1.6 var(--mono); }
+@keyframes compact-header-search { from { opacity:0; translate:0 -8px; } to { opacity:1; translate:0 0; } }
+@media(max-width:800px) { .topbar-search input { font-size:16px; } }
+@media(prefers-reduced-motion:reduce) { .topbar[data-panel="search"] .topbar-search { animation:none; } }

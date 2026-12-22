@@ -1259,7 +1259,7 @@ const paragraphs = english ? [
   const article=document.createElement('article');article.className='about-copy mission-scroll-story';
   const stage=document.createElement('div');stage.className='mission-reading-stage';article.append(stage);
   const heading=document.createElement('h1');heading.className='mission-ruler-heading';heading.setAttribute('aria-label','2100');const settledRuler=createMissionRuler();heading.append(settledRuler.ruler);stage.append(heading);
-  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(!english&&index===0)p.style.color='#F2CD55';stage.append(p);}
+  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(index===0)p.style.color='#F2CD55';stage.append(p);}
   const end=document.createElement('div');end.className='mission-end';
   const explore=document.createElement('a');explore.href='#projects';explore.textContent=english?'Explore projects →':'Prozkoumat projekty →';end.append(explore);stage.append(end);
   root.append(article);
@@ -1317,14 +1317,11 @@ function renderAnalogArchive() {
     'Artificial intelligence can rapidly create convincing images of buildings and entire cities that have never existed. An image alone therefore tells us less and less about what actually happened in front of a camera. Paměť Prahy chooses analog film as a physical record of the city we truly build and inhabit — its transformations, our decisions and the traces we leave behind.']);
   records.push(
     ['artist-camera',t('Fotograf při práci s filmovým fotoaparátem v Praze','A photographer working with a film camera in Prague'),
-      'Je pro nás zásadní, aby celý fotografický archiv vznikal pohledem umělců. Vybraní umělečtí fotografové do záznamu proměny Prahy vnášejí vlastní citlivost, zkušenost a fotografickou řeč. Vedle podoby architektury tak uchováváme také atmosféru doby a způsob, jakým město prožíváme. Ambasadorem výběru umělců pro Paměť Prahy je Vojtěch Veškrna.',
-      'It is essential to us that the entire photographic archive is created through the eyes of artists. Selected artist photographers bring their own sensitivity, experience and photographic language to the record of Prague’s transformation. Alongside the appearance of its architecture, we preserve the atmosphere of its time and the ways we experience the city. Vojtěch Veškrna is the ambassador for the selection of artists for Paměť Prahy.'],
-    ['artist-view',t('Vojtěch Veškrna, ambasador výběru umělců','Vojtěch Veškrna, ambassador for artist selection'),
-      'Každý autor rozhoduje, kam se postaví, co zahrne do obrazu a kdy stiskne spoušť. Tyto volby dávají dokumentu lidskou perspektivu. V archivu proto uchováváme fotografii spolu se jménem autora, místem, datem a souvislostmi jejího vzniku. Jednotlivé pohledy se tak skládají v mnohovrstevnatou paměť Prahy.',
-      'Each photographer chooses where to stand, what to include and when to release the shutter. These decisions give the document a human perspective. We therefore preserve each photograph with its author’s name, location, date and the circumstances of its making. Together, these individual viewpoints form a layered memory of Prague.']
+      'Je pro nás zásadní, aby celý fotografický archiv vznikal pohledem umělců. Vybraní umělečtí fotografové do záznamu proměny Prahy vnášejí vlastní citlivost, zkušenost a fotografickou řeč. Vedle podoby architektury tak uchováváme také atmosféru doby a způsob, jakým město prožíváme.',
+      'It is essential to us that the entire photographic archive is created through the eyes of artists. Selected artist photographers bring their own sensitivity, experience and photographic language to the record of Prague’s transformation. Alongside the appearance of its architecture, we preserve the atmosphere of its time and the ways we experience the city.']
   );
   const chapters=[
-    {id:'fotografove',label:t('Umělečtí fotografové','Artist photographers'),title:t('Umělečtí fotografové','Artist photographers'),images:['artist-camera','artist-view']},
+    {id:'fotografove',label:t('Umělci','Artists'),title:t('Umělci','Artists'),images:['artist-camera']},
     {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['record-camera','record-material','record-meter']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
