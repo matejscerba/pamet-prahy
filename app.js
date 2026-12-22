@@ -1537,7 +1537,9 @@ document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > 
   $('.nav-search-toggle').setAttribute('aria-label',articleUI('search'));
   $('#place-search').placeholder = articleUI('placeholder');
   document.querySelector('label[for="place-search"]').textContent = articleUI('placeholder');
-  $('.news-article-close').setAttribute('aria-label',articleUI('close'));
+  const magazineBackLabel=articleLanguage==='cs'?'Zpět na magazín':'Back to magazine';
+  $('.news-article-close').setAttribute('aria-label',magazineBackLabel);
+  $('.news-article-back-label').textContent=magazineBackLabel;
   const labels = {cs:'CZ',de:'DE',hu:'HU',pl:'PL',en:'EN',fr:'FR',nl:'NL',ga:'IE',da:'DK',sv:'SE',nb:'NO',fi:'FI',is:'IS',it:'IT',es:'ES',pt:'PT',el:'GR'};
   const names = {cs:'Čeština',de:'Deutsch',hu:'Magyar',pl:'Polski',en:'English',fr:'Français',nl:'Nederlands',ga:'Gaeilge',da:'Dansk',sv:'Svenska',nb:'Norsk',fi:'Suomi',is:'Íslenska',it:'Italiano',es:'Español',pt:'Português',el:'Ελληνικά'};
   const localButton = document.querySelector('[data-article-language="local"]');
