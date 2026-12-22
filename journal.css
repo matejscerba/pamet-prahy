@@ -122,3 +122,5 @@
 .metro-stage-captions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:20px; }
 .metro-stage-captions p { margin:0; font:11px/1.7 var(--mono); color:#ddd; }
 @media(max-width:800px){.metro-stage-captions { gap:12px; }.metro-stage-captions p{font-size:9px;}.metro-stage-study figcaption{font-size:9px;}}
+
+.projects-cards .open-history { left:auto; right:0; text-align:right; justify-items:end; }
