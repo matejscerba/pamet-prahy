@@ -34,3 +34,12 @@
 
 /* Full-screen photographs sit on solid black. */
 .photo-lightbox { background:#000; }
+
+/* A quieter, right-aligned arrangement inside the black map cards. */
+#places-list .place-card { border-radius:12px; }
+#places-list .place-card-side { align-items:stretch; text-align:right; }
+#places-list .place-card-title { text-align:right; }
+#places-list .open-history { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:0; background:transparent; text-align:right; }
+#places-list .open-history:hover { background:transparent; }
+#places-list .open-history svg { flex:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:800px) { #places-list .open-history { width:44px; height:32px; min-height:32px; } #places-list .map-open-label { display:none; } #places-list .place-card-main { padding:4px 12px 4px 8px; } }

@@ -357,7 +357,7 @@ const container = $("#places-list"), visible = placesByMapDistance(filteredPlace
       <div class="place-card-main" data-select-place="${place.id}" tabindex="0" aria-label="Zobrazit ${place.name} na mapě">
         <div class="place-image-wrap ${window.archiveCity ? '' : 'map-project-drawing'}"><img src="${window.archiveCity ? photos[0].src : `./public/images/projects/${place.id}.svg?v=3`}" alt="${window.archiveCity ? photos[0].alt : place.name}" loading="lazy"/></div>
         <div class="place-card-side"><div class="place-card-title">${place.name}</div>${window.archiveCity ? `<p class="archive-record-kind">${displayEvent.kind === "planned" ? `Planned documentation · ${displayEvent.year}` : `Photograph · ${displayEvent.year}`}</p>` : ""}
-          <button class="open-history" data-open-place="${place.id}">${articleLanguage === 'cs' ? 'Otevřít' : 'Open'}</button>
+          <button class="open-history" data-open-place="${place.id}" aria-label="${articleLanguage==='cs'?'Otevřít':'Open'} ${archiveEscape(place.name)}"><span class="map-open-label">${articleLanguage === 'cs' ? 'Otevřít' : 'Open'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
         </div>
       </div></article>`;
   }).join("") || '<p class="empty-search">No places match your search.</p>';
@@ -1527,7 +1527,7 @@ document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > 
   updateProjectBackLabel();
   const aerialSourceLabel=document.querySelector('.aerial-fallback-label');
   if(aerialSourceLabel)aerialSourceLabel.textContent=articleLanguage==='en'?'Satellite backup · capture date unknown':'Záložní satelitní podklad · datum neurčeno';
-  document.querySelectorAll('[data-open-place]').forEach(button=>{button.textContent=articleLanguage==='cs'?'Otevřít':'Open';});
+  document.querySelectorAll('[data-open-place]').forEach(button=>{const label=articleLanguage==='cs'?'Otevřít':'Open';button.querySelector('.map-open-label').textContent=label;const place=places.find(item=>item.id===button.dataset.openPlace);button.setAttribute('aria-label',`${label} ${place?.name || ''}`);});
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = articleLanguage === 'cs' ? 'MAGAZÍN' : 'JOURNAL';
   document.querySelector('[data-city-view="archive"]').textContent = articleLanguage==='cs'?'MAPA':'MAP';
