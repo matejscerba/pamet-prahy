@@ -7,7 +7,7 @@
 .city-news .news-image img { object-position:50% 40%; }
 .city-news .news-card-copy, .city-news .news-card-featured .news-card-copy { padding:22px 10px 18px; }
 .city-news .news-card h2, .city-news .news-card-featured h2 { font-size:16px; line-height:1.55; margin:0; max-width:none; }
-.city-news .news-story:focus-visible { outline:2px solid #F2CD55; outline-offset:5px; }
+.city-news .news-story:focus-visible { outline:2px solid #C8B477; outline-offset:5px; }
 @media (hover:hover) { .city-news .news-story { transition:box-shadow .25s ease; } .city-news .news-story:hover { box-shadow:0 3px 6px rgba(20,20,15,.05),0 14px 28px -16px rgba(20,20,15,.32); } }
 @media(max-width:800px) { .city-news { padding:24px 16px 48px; } .city-news .news-grid { grid-template-columns:1fr; gap:28px; } .city-news .news-story, .city-news .news-card-featured .news-story { padding:8px; } .city-news .news-card-copy, .city-news .news-card-featured .news-card-copy { padding:18px 8px 14px; } .city-news .news-card h2, .city-news .news-card-featured h2 { font-size:15px; } }
 @media(prefers-reduced-motion:reduce) { .city-news .news-story { transition:none; } }
@@ -88,14 +88,26 @@
 .header-search-icon svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; }
 .topbar-search input { display:block; width:100%; height:44px; margin:0; padding:0 36px; border:1px solid #4b4b4b; border-radius:999px; background:#141414; box-shadow:0 8px 24px rgba(13,13,13,.2); color:#ededed; font:400 11px/1.5 var(--mono); letter-spacing:0; text-align:center; color-scheme:dark; }
 .topbar-search input::placeholder { color:#999; }
-.topbar-search input:focus { border-color:#F2CD55; outline:none; }
+.topbar-search input:focus { border-color:#C8B477; outline:none; }
 .topbar-search .site-search-results { margin:8px 0 0; max-height:min(340px,50dvh); padding:12px 16px; border:1px solid #4b4b4b; border-radius:16px; background:#141414; box-shadow:0 8px 24px rgba(13,13,13,.24); color:#ddd; }
 .topbar-search .site-search-results section + section { margin-top:14px; }
 .topbar-search .site-search-results h3 { margin-bottom:4px; font:400 9px/1.5 var(--mono); letter-spacing:0; color:#999; }
 .topbar-search .site-search-results button { min-height:40px; padding:8px 0; gap:12px; border-color:#343434; color:#ddd; font:400 10px/1.6 var(--mono); }
-.topbar-search .site-search-results button:hover { color:#F2CD55; }
-.topbar-search .site-search-results button:focus-visible { outline:1px solid #F2CD55; outline-offset:3px; }
+.topbar-search .site-search-results button:hover { color:#C8B477; }
+.topbar-search .site-search-results button:focus-visible { outline:1px solid #C8B477; outline-offset:3px; }
 .topbar-search .search-no-results { margin:0; font:400 11px/1.6 var(--mono); }
 @keyframes compact-header-search { from { opacity:0; translate:0 -8px; } to { opacity:1; translate:0 0; } }
 @media(max-width:800px) { .topbar-search input { font-size:16px; } }
 @media(prefers-reduced-motion:reduce) { .topbar[data-panel="search"] .topbar-search { animation:none; } }
+
+/* Projects use a small text action within the full clickable card. */
+.projects-cards .open-history, .projects-cards .open-history:hover { width:auto; height:22px; min-height:22px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; font-size:9px; }
+
+/* Keep global search away from the navigation and the date ruler. */
+.topbar[data-panel="search"] .topbar-search { position:fixed; top:50dvh; left:50%; right:auto; width:min(320px,calc(100vw - 40px)); transform:translate(-50%,-50%); }
+.topbar-search .site-search-results { max-height:min(320px,45dvh); }
+@media(max-width:800px) {
+  .topbar-search input { font-size:16px; width:133.333333%; height:58.666667px; transform:scale(.75); transform-origin:top left; margin-bottom:-14.666667px; padding-inline:48px; }
+}
+
+.topbar-search .header-search-icon { z-index:1; }

@@ -491,7 +491,7 @@ function startInlinePhotoLoading(root, duration = 900) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const onPhotograph=root.matches?.('.archive-loading');
   const loadingGrey=onPhotograph?'#ffffff':'#939393';
-  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#F2CD55';
+  const loadingBlue=getComputedStyle(document.documentElement).getPropertyValue('--timeline-accent').trim() || '#C8B477';
 const animations=[];
 const stepCount=13;
 const weights=Array.from({length:stepCount},()=>.2+Math.random()*.8);
@@ -1259,7 +1259,7 @@ const paragraphs = english ? [
   const article=document.createElement('article');article.className='about-copy mission-scroll-story';
   const stage=document.createElement('div');stage.className='mission-reading-stage';article.append(stage);
   const heading=document.createElement('h1');heading.className='mission-ruler-heading';heading.setAttribute('aria-label','2100');const settledRuler=createMissionRuler();heading.append(settledRuler.ruler);stage.append(heading);
-  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(index===0)p.style.color='#F2CD55';stage.append(p);}
+  for(const [index,text] of paragraphs.entries()){const p=document.createElement('p');p.textContent=text;if(index===0)p.style.color='#C8B477';stage.append(p);}
   const end=document.createElement('div');end.className='mission-end';
   const explore=document.createElement('a');explore.href='#projects';explore.textContent=english?'Explore projects →':'Prozkoumat projekty →';end.append(explore);stage.append(end);
   root.append(article);

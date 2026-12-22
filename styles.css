@@ -1329,8 +1329,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
   #archive-view .timeline .timeline-arrow { font-size:18px; }
   .app-shell:has(.place-detail:not([hidden])) { padding-bottom:92px; }
 }
-#archive-view .timeline .active-month { color:#F2CD55; }
-#archive-view .timeline .timeline-pointer { background:#F2CD55; }
+#archive-view .timeline .active-month { color:#C8B477; }
+#archive-view .timeline .timeline-pointer { background:#C8B477; }
 @media(max-width:800px) { .prague-page .explore-layout { flex:1 1 0; min-height:0; } }
 .prague-page .city-loading > img, .prague-page .archive-loading > img:not(.building-loading-drawing) { width:136px; height:auto; }
 #archive-view .timeline { bottom:max(34px,env(safe-area-inset-bottom)); }
@@ -1556,7 +1556,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .projects-content > .projects-search { position:relative; width:min(320px,100%); height:44px; padding:0 12px; border:1px solid #4b4b4b; border-radius:999px; background:#141414; box-shadow:0 8px 24px rgba(13,13,13,.2); gap:0; transition:border-color .2s ease,box-shadow .2s ease; }
 .projects-content > .projects-search .projects-search-icon { position:absolute; left:16px; width:14px; height:14px; pointer-events:none; }
 .projects-content > .projects-search input { width:100%; min-height:42px; padding:0 24px; font-size:11px; text-align:center; }
-.projects-content > .projects-search:focus-within { border-color:#F2CD55; box-shadow:0 8px 24px rgba(13,13,13,.2),0 0 0 1px rgba(206,179,93,.12); }
+.projects-content > .projects-search:focus-within { border-color:#C8B477; box-shadow:0 8px 24px rgba(13,13,13,.2),0 0 0 1px rgba(178,160,103,.12); }
 @media(max-width:800px) { .projects-content > .projects-search { width:min(260px,100%); } }
 
 /* Keep project search available as the collection scrolls underneath. */
@@ -1679,7 +1679,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .date-ruler-year { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .date-ruler-track { position:relative; flex:none; display:flex; justify-content:space-between; width:3.4em; height:1.1em; }
 .date-ruler-tick { display:block; flex:none; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#939393; }
-.date-ruler-indicator { display:none; position:absolute; top:0; left:0; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#F2CD55; }
+.date-ruler-indicator { display:none; position:absolute; top:0; left:0; width:var(--ruler-stroke); height:100%; border-radius:2px; background:#C8B477; }
 .inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading { --ruler-size:20px; display:inline-flex !important; width:max-content !important; max-width:100%; height:auto !important; min-height:1.6em; overflow:visible; background:transparent !important; transform:none; }
 .date-ruler-loading .date-ruler-indicator { display:block; }
 .date-ruler-loading::after { display:none !important; }
@@ -1716,7 +1716,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .inline-loading-progress.date-ruler-loading, .city-loading-progress.date-ruler-loading,
 .photo-inline-loading .inline-loading-progress.date-ruler-loading { gap:.5em; }
 .date-ruler-track { height:1em; }
-:root { --timeline-accent:#F2CD55; }
+:root { --timeline-accent:#C8B477; }
 #archive-view .timeline .active-month { color:var(--timeline-accent); }
 #archive-view .timeline .timeline-pointer { background:var(--timeline-accent); }
 @media(max-width:800px) { .city-view-switch button { white-space:nowrap; } }
@@ -1784,7 +1784,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .project-stage-year,.project-stage-copy { padding-inline:6px; }
 .project-stage-year { font-size:12px; }
 @media(hover:hover) { .project-stage-link:hover { transform:translateY(-3px); border-color:#505050; box-shadow:0 10px 24px rgba(13,13,13,.24); } }
-.project-stage-link:focus-visible { outline:2px solid #F2CD55; outline-offset:3px; }
+.project-stage-link:focus-visible { outline:2px solid #C8B477; outline-offset:3px; }
 @media(max-width:800px) { .project-stage-link { padding:8px 8px 16px; } .project-stage-year { font-size:11px; } .project-stage-year,.project-stage-copy { padding-inline:4px; } }
 @media(prefers-reduced-motion:reduce) { .project-stage-link { transition:none; } .project-stage-link:hover { transform:none; } }
 
@@ -1823,8 +1823,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 
 /* A quiet blue aurora behind the mission. */
 #about-view { background:#030508; color:#f0f3f6; position:relative; isolation:isolate; }
-#about-view::before { content:''; position:fixed; inset:61px -15vw -12vh; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 22% 25%,rgba(242,205,85,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(171,132,34,.2),transparent 44%),radial-gradient(ellipse at 48% 105%,rgba(242,205,85,.1),transparent 48%); filter:blur(40px); animation:mission-aurora 10s ease-in-out infinite alternate; }
-#about-view::after { content:''; position:fixed; inset:61px 0 0; z-index:-1; pointer-events:none; opacity:.32; background-image:radial-gradient(circle at 18% 24%,#F7DE88 0 1px,transparent 1.5px),radial-gradient(circle at 74% 66%,#F7DE88 0 1px,transparent 1.5px),radial-gradient(circle at 42% 83%,#F7DE88 0 .7px,transparent 1.2px); background-size:240px 290px,370px 330px,190px 420px; animation:mission-points 36s linear infinite alternate; }
+#about-view::before { content:''; position:fixed; inset:61px -15vw -12vh; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 22% 25%,rgba(200,180,119,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(142,121,69,.2),transparent 44%),radial-gradient(ellipse at 48% 105%,rgba(200,180,119,.1),transparent 48%); filter:blur(40px); animation:mission-aurora 10s ease-in-out infinite alternate; }
+#about-view::after { content:''; position:fixed; inset:61px 0 0; z-index:-1; pointer-events:none; opacity:.32; background-image:radial-gradient(circle at 18% 24%,#D6C694 0 1px,transparent 1.5px),radial-gradient(circle at 74% 66%,#D6C694 0 1px,transparent 1.5px),radial-gradient(circle at 42% 83%,#D6C694 0 .7px,transparent 1.2px); background-size:240px 290px,370px 330px,190px 420px; animation:mission-points 36s linear infinite alternate; }
 #about-view .about-copy { position:relative; z-index:1; }
 #about-view .about-copy h1, #about-view .about-copy > p { color:#f0f3f6; }
 @keyframes mission-aurora { 0% { transform:translate3d(-9%,-10%,0) rotate(-8deg) scale(1.05); opacity:.65; } 50% { opacity:1; } 100% { transform:translate3d(12%,12%,0) rotate(12deg) scale(1.18); opacity:.8; } }
@@ -1882,8 +1882,8 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 #about-view .mission-scroll-story { min-height:370svh; }
 #about-view .mission-reading-stage > .mission-end { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transform-origin:center; backface-visibility:hidden; will-change:transform,opacity; }
 .mission-end a { display:inline-flex; align-items:center; min-height:44px; padding:8px; color:#f0f3f6; font:12px/1.6 var(--mono); text-decoration:none; transition:color .2s ease; }
-.mission-end a:hover { color:#F2CD55; }
-.mission-end a:focus-visible { outline:1px solid #F2CD55; outline-offset:6px; }
+.mission-end a:hover { color:#C8B477; }
+.mission-end a:focus-visible { outline:1px solid #C8B477; outline-offset:6px; }
 @media(prefers-reduced-motion:reduce) { #about-view .mission-scroll-story { min-height:0; } #about-view .mission-reading-stage > .mission-end { position:static; padding:32px 0; opacity:1; } }
 
 /* Navigation returns quietly after the page content. */
@@ -1893,21 +1893,21 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 
 /* Full-screen journey into the mission, followed by its navigation. */
 .mission-entrance { position:fixed; inset:0; z-index:20000; display:grid; place-items:center; background:#030508; color:#f0f3f6; touch-action:none; overflow:hidden; }
-.mission-entrance::before { content:''; position:absolute; inset:-15%; background:radial-gradient(ellipse at 22% 25%,rgba(242,205,85,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(171,132,34,.2),transparent 44%); filter:blur(40px); pointer-events:none; }
+.mission-entrance::before { content:''; position:absolute; inset:-15%; background:radial-gradient(ellipse at 22% 25%,rgba(200,180,119,.15),transparent 40%),radial-gradient(ellipse at 72% 58%,rgba(142,121,69,.2),transparent 44%); filter:blur(40px); pointer-events:none; }
 .mission-entrance-year { position:relative; font:400 clamp(56px,10vw,128px)/1 var(--mono); letter-spacing:.08em; font-variant-numeric:tabular-nums; }
 .mission-intro-active .topbar,.mission-intro-active #about-view .mission-scroll-story { opacity:0; }
 
 /* Use the familiar compact map ruler for the mission entrance. */
 .mission-entrance-timeline { position:relative; width:min(310px,calc(100vw - 48px)); height:68px; padding:5px 38px; border:1px solid #494949; border-radius:42px; background:rgba(18,18,18,.96); box-shadow:0 10px 32px rgba(13,13,13,.24); }
-.mission-entrance-year { position:absolute; top:8px; left:0; right:0; text-align:center; font:400 11px/16px var(--mono); letter-spacing:0; color:#F2CD55; }
+.mission-entrance-year { position:absolute; top:8px; left:0; right:0; text-align:center; font:400 11px/16px var(--mono); letter-spacing:0; color:#C8B477; }
 .mission-entrance-viewport { height:28px; margin-top:24px; overflow:hidden; mask-image:linear-gradient(to right,transparent,#0d0d0d 12%,#0d0d0d 88%,transparent); }
 .mission-entrance-track { display:flex; gap:7px; height:26px; width:max-content; will-change:transform; }
 .mission-entrance-track i { display:block; flex:0 0 1px; width:1px; height:26px; background:#777; }
-.mission-entrance-pointer { position:absolute; top:27px; left:50%; width:1px; height:30px; background:#F2CD55; }
+.mission-entrance-pointer { position:absolute; top:27px; left:50%; width:1px; height:30px; background:#C8B477; }
 
 /* More active light during the intro, settling into the quieter mission haze. */
-.mission-entrance::before { opacity:.9; animation:mission-entry-light 3s ease-in-out infinite alternate; background:radial-gradient(ellipse at 18% 28%,rgba(242,205,85,.28),transparent 40%),radial-gradient(ellipse at 78% 68%,rgba(171,132,34,.32),transparent 42%); }
-.mission-entrance::after { content:''; position:absolute; inset:-20%; pointer-events:none; background:radial-gradient(ellipse at 60% 30%,rgba(242,205,85,.16),transparent 42%); filter:blur(45px); animation:mission-entry-light-second 2.4s ease-in-out infinite alternate; }
+.mission-entrance::before { opacity:.9; animation:mission-entry-light 3s ease-in-out infinite alternate; background:radial-gradient(ellipse at 18% 28%,rgba(200,180,119,.28),transparent 40%),radial-gradient(ellipse at 78% 68%,rgba(142,121,69,.32),transparent 42%); }
+.mission-entrance::after { content:''; position:absolute; inset:-20%; pointer-events:none; background:radial-gradient(ellipse at 60% 30%,rgba(200,180,119,.16),transparent 42%); filter:blur(45px); animation:mission-entry-light-second 2.4s ease-in-out infinite alternate; }
 .mission-entrance-timeline { z-index:1; }
 @keyframes mission-entry-light { from { transform:translate3d(-12%,-10%,0) rotate(-8deg); opacity:.5; } to { transform:translate3d(15%,12%,0) rotate(12deg); opacity:1; } }
 @keyframes mission-entry-light-second { from { transform:translate3d(12%,8%,0); opacity:.3; } to { transform:translate3d(-16%,-12%,0); opacity:.9; } }
@@ -1917,7 +1917,7 @@ body:has(.place-detail:not([hidden])), .app-shell:has(.place-detail:not([hidden]
 .mission-entrance-timeline { border:0; border-radius:0; background:transparent; box-shadow:none; }
 
 /* Ten coordinated light paths, selected independently of the year timing. */
-.mission-entrance::before { background:radial-gradient(ellipse at var(--entry-light-center-x,18%) var(--entry-light-center-y,28%),rgba(242,205,85,.28),transparent 40%),radial-gradient(ellipse at 78% 68%,rgba(171,132,34,.32),transparent 42%); }
+.mission-entrance::before { background:radial-gradient(ellipse at var(--entry-light-center-x,18%) var(--entry-light-center-y,28%),rgba(200,180,119,.28),transparent 40%),radial-gradient(ellipse at 78% 68%,rgba(142,121,69,.32),transparent 42%); }
 @keyframes mission-entry-light { from { transform:translate3d(var(--entry-light-from-x,-12%),var(--entry-light-from-y,-10%),0) rotate(var(--entry-light-turn-from,-8deg)); opacity:.5; } to { transform:translate3d(var(--entry-light-to-x,15%),var(--entry-light-to-y,12%),0) rotate(var(--entry-light-turn-to,12deg)); opacity:1; } }
 @keyframes mission-entry-light-second { from { transform:translate3d(var(--entry-light-to-x,12%),var(--entry-light-from-y,8%),0); opacity:.3; } to { transform:translate3d(var(--entry-light-from-x,-16%),var(--entry-light-to-y,-12%),0); opacity:.9; } }
 
@@ -1951,9 +1951,9 @@ body:has(#about-view:not([hidden])) { background:#030508; }
 
 /* A quieter archival palette, with only a low blue undertone. */
 #about-view, body:has(#about-view:not([hidden])), .mission-entrance { background:#242424; }
-#about-view::before { inset:61px 0 0; transform:none; opacity:1; background:radial-gradient(ellipse 85% 32% at 50% 108%,rgba(242,205,85,.08),transparent 75%); filter:blur(28px); }
-.mission-entrance::before { inset:0 -10% -15%; background:radial-gradient(ellipse 85% 32% at var(--entry-light-center-x,50%) 108%,rgba(242,205,85,.09),transparent 75%); filter:blur(28px); }
-.mission-entrance::after { background:radial-gradient(ellipse 75% 25% at 65% 115%,rgba(242,205,85,.035),transparent 75%); }
+#about-view::before { inset:61px 0 0; transform:none; opacity:1; background:radial-gradient(ellipse 85% 32% at 50% 108%,rgba(200,180,119,.08),transparent 75%); filter:blur(28px); }
+.mission-entrance::before { inset:0 -10% -15%; background:radial-gradient(ellipse 85% 32% at var(--entry-light-center-x,50%) 108%,rgba(200,180,119,.09),transparent 75%); filter:blur(28px); }
+.mission-entrance::after { background:radial-gradient(ellipse 75% 25% at 65% 115%,rgba(200,180,119,.035),transparent 75%); }
 @media(max-width:800px) { #about-view::before { top:104px; } }
 
 
