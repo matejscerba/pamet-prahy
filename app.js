@@ -1527,7 +1527,7 @@ document.querySelectorAll('.archive-page-loading-label, .prague-intro-loading > 
   $('#news-article-dialog').lang = articleLanguage;
   document.querySelector('[data-city-view="news"]').textContent = articleLanguage === 'cs' ? 'MAGAZÍN' : 'JOURNAL';
   document.querySelector('[data-city-view="archive"]').textContent = articleLanguage==='cs'?'MAPA':'MAP';
-  const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'MISSION 2100',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'MISE 2100',analog:'ARCHIV'};
+  const pragueLabels=articleLanguage==='en'?{projects:'PROJECTS',about:'VISION 2100',analog:'ARCHIVE'}:{projects:'PROJEKTY',about:'VIZE 2100',analog:'ARCHIV'};
   for(const [view,label] of Object.entries(pragueLabels)){const button=document.querySelector(`[data-city-view="${view}"]`);if(button)button.textContent=label;}
   $('.nav-search-toggle').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
   $('.nav-search-toggle').setAttribute('aria-label',articleUI('search'));
