@@ -111,3 +111,14 @@
 }
 
 .topbar-search .header-search-icon { z-index:1; }
+
+.metro-project-source { display:inline-block; margin-top:12px; color:#aaa; font:10px/1.7 var(--mono); text-decoration:none; }
+.metro-project-source:hover { color:#C8B477; }
+.metro-planned-stages { display:block; }
+.metro-planned-stages > h2 { margin-bottom:28px; }
+.metro-stage-study { margin:0; }
+.metro-stage-study img { display:block; width:100%; height:auto; border:1px solid #494949; }
+.metro-stage-study figcaption { max-width:680px; margin:14px 0 0; color:#999; font:10px/1.8 var(--mono); }
+.metro-stage-captions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:20px; }
+.metro-stage-captions p { margin:0; font:11px/1.7 var(--mono); color:#ddd; }
+@media(max-width:800px){.metro-stage-captions { gap:12px; }.metro-stage-captions p{font-size:9px;}.metro-stage-study figcaption{font-size:9px;}}

@@ -38,6 +38,15 @@ const places = window.archiveCity ? (window.archiveCity.places || []) : [
   { id: "rail-bridge", name: "Železniční most", subtitle: "Výtoň · Praha 2", category: "Doprava", coordinates: [50.0677, 14.4141], description: "Fotografie železničního mostu a jeho okolí v různých letech.", history: photoHistory("zeleznicni-most", [{ value: 2026, count: 9, extension: "jpg" }, { value: 2029, count: 2 }, { value: 2030, count: 3 }, { value: 2032, count: 4 }], "Železniční most") },
 ];
 
+// Station projects are independent profiles; photographed histories remain separate.
+if(!window.archiveCity){
+  for(const station of window.pragueMetroStations || []){
+    const existing=places.find(place=>place.id===station.id);
+    if(existing)Object.assign(existing,station);
+    else places.push({...station,history:[]});
+  }
+}
+
 const firstArchiveYear = window.archiveCity && places.length ? Math.min(2020, ...places.flatMap(place => place.history.map(event => Number(event.year)))) : 2020;
 const monthStart = new Date(Date.UTC(firstArchiveYear, 0, 1));
 const monthEnd = new Date(Date.UTC(2036, 11, 1));
@@ -983,7 +992,7 @@ if(window.archiveCity) {
     preloadAllPhotos();
   });
   L.control.zoom({ position: "bottomright" }).addTo(state.map);
-  for (const place of places) { const marker = L.marker(place.coordinates).addTo(state.map); marker.on("click", () => openDetail(place.id)); state.markers.set(place.id, marker); }
+  for (const place of places.filter(item=>item.coordinates)) { const marker = L.marker(place.coordinates).addTo(state.map); marker.on("click", () => openDetail(place.id)); state.markers.set(place.id, marker); }
   updateMarkerStyles(!document.documentElement.classList.contains('city-entering')); setTimeout(() => state.map.invalidateSize(), 80);
 }
 
@@ -1136,19 +1145,27 @@ window.addEventListener('pageshow',()=>animateArchiveEntrance());
 let projectsSearchQuery = '';
 function projectCaptureRange(place) {
   const years=place.history.filter(event=>event.photos?.length).map(event=>String(event.year)).sort();
-  return years.length ? `${articleLanguage==='en'?'From':'Od'} ${years[0]}` : '';
+  return years.length ? `${articleLanguage==='en'?'From':'Od'} ${years[0]}` : (place.metroStation?(articleLanguage==='en'?'Project profile':'Přehled projektu'):'');
 }
 function renderProjectIntroduction() {
   const root=$('#projects-view'), place=places.find(p=>p.id===decodeURIComponent(location.hash.slice(9)));
   if(!root || !place)return;
   const en=articleLanguage==='en';
-  const firstNote=window.pragueProjectNotes?.[place.id]?.[String(place.history[0].year)];
+  const firstNote=window.pragueProjectNotes?.[place.id]?.[String(place.history[0]?.year)];
   const paragraphs=firstNote?.[en?5:4] || [];
-  const overview=paragraphs[1] || place.description;
-  const context=paragraphs[2] || (en?'We return to the same viewpoints to follow change over time.':'Vracíme se ke stejným pohledům a sledujeme proměnu v čase.');
+  const overview=place.metroStation?(en?place.descriptionEn:place.description):(paragraphs[1] || place.description);
+  const context=(place.metroStation?(en?place.contextEn:place.context):paragraphs[2]) || (en?'We return to the same viewpoints to follow change over time.':'Vracíme se ke stejným pohledům a sledujeme proměnu v čase.');
   root.classList.add('project-introduction');root.classList.remove('project-content-ready');root.lang=articleLanguage;
   const stages=en?['Baseline documentation','Following the transformation','Architecture and public life']:['Výchozí dokumentace','Sledování proměny','Architektura a veřejný život'];
   root.innerHTML=`<article class="project-introduction-content"><button type="button" class="project-intro-back">${en?'All projects':'Všechny projekty'}</button><div class="project-intro-heading"><img src="./public/images/projects/${place.id}-animated.svg?v=2" width="300" height="300" alt="${place.name}"/><div><h1>${archiveEscape(place.name)}</h1><p class="project-intro-years">${projectCaptureRange(place)}</p><p>${archiveEscape(overview)}</p><p>${archiveEscape(context)}</p></div></div><section class="project-intro-stages"><h2>${en?'Documentation stages':'Etapy dokumentace'}</h2>${place.history.map((event,i)=>{const photo=event.photos?.[0];return `<button type="button" class="project-stage-link" data-project-year="${event.month}"><span class="project-stage-image">${photo?`<img src="${archiveEscape(photo.src)}" alt="${archiveEscape(place.name)} · ${event.year}" loading="lazy"/>`:`<span class="project-stage-planned">${en?'Planned':'Plánováno'}</span>`}</span><span class="project-stage-year">${event.year}</span><span class="project-stage-copy"><strong>${archiveEscape(window.pragueProjectNotes?.[place.id]?.[String(event.year)]?.[en?2:0] || stages[i] || stages[2])}</strong></span></button>`;}).join('')}</section></article>`;
+  if(place.metroStation){
+    const source=document.createElement('a');source.className='metro-project-source';source.href=place.source;source.target='_blank';source.rel='noopener';source.textContent=en?'DPP · Station project information ↗':'DPP · Informace o projektu stanice ↗';
+    root.querySelector('.project-intro-heading > div').append(source);
+    if(!place.history.length){
+      const stages=root.querySelector('.project-intro-stages');stages.classList.add('metro-planned-stages');
+      stages.innerHTML=`<h2>${en?'Stages of transformation':'Etapy proměny'}</h2><figure class="metro-stage-study"><img src="./public/images/projects/metro-d-stage-study.jpg" alt="${en?'Conceptual illustration of ground investigation, tunnel excavation and a completed metro station':'Ilustrační pohled na průzkum podloží, ražbu a dokončenou stanici metra'}" loading="lazy"/><figcaption>${en?'AI-generated conceptual study. It illustrates a general construction process, not the approved design or photographic record of this station.':'Ilustrační studie vytvořená pomocí AI. Ukazuje obecný postup výstavby, nikoli schválenou podobu nebo fotografický záznam této stanice.'}</figcaption></figure><div class="metro-stage-captions"><p>${en?'Investigation and preparation':'Průzkum a příprava'}</p><p>${en?'Excavation and construction':'Ražba a výstavba'}</p><p>${en?'Station and public life':'Stanice a veřejný život'}</p></div>`;
+    }
+  }
   root.querySelectorAll('.project-stage-image img').forEach(image=>image.addEventListener('error',()=>{const label=document.createElement('span');label.className='project-stage-planned';label.textContent=en?'Planned':'Plánováno';image.replaceWith(label);},{once:true}));
   root.querySelector('.project-intro-back').addEventListener('click',()=>{history.replaceState(null,'','#projects');renderPragueProjects();});
   root.querySelectorAll('[data-project-year]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.projectYear;openDetail(place.id,{direct:true});}));
@@ -1200,10 +1217,10 @@ function renderPragueProjects() {
   const status=document.createElement('p');status.className='visually-hidden';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   form.append(label,symbol,input);content.prepend(form);content.append(status);
   const list=document.createElement('div');list.className='projects-cards';list.id='projects-card-list';
-  const photographed=places.filter(place=>place.history.some(event=>event.kind!=='planned' && event.photos?.length));
+  const photographed=places.filter(place=>place.metroStation || place.history.some(event=>event.kind!=='planned' && event.photos?.length));
   function drawProjects(){
     const query=normalizeText(projectsSearchQuery.trim());
-    const matches=photographed.filter(place=>!query || normalizeText(`${place.name} ${place.subtitle || ''} ${place.category || ''}`).includes(query));
+    const matches=photographed.filter(place=>!query || normalizeText(`${place.name} ${place.aliases || ''} ${place.subtitle || ''} ${place.category || ''}`).includes(query));
     list.replaceChildren();
     for(const place of matches){
       const card=document.createElement('article');card.className='place-card';
@@ -1503,12 +1520,14 @@ function renderSiteSearch() {
   if (!query) { results.hidden = true; results.replaceChildren(); return; }
   const articles = cityNewsArticles.map((article,index)=>({article:localizedNewsArticle(article),index})).filter(({article})=>normalizeText([article.title,article.summary,article.category,...article.paragraphs].join(' ')).includes(query));
   const matches = filteredPlaces();
-  results.innerHTML = `${articles.length ? `<section><h3>${articleUI('articles')}</h3>${articles.map(({article,index})=>`<button type="button" data-search-article="${index}"><span>${archiveEscape(article.title)}</span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}${matches.length ? `<section><h3>${articleUI('archive')}</h3>${matches.map(place=>`<button type="button" data-search-place="${archiveEscape(place.id)}"><span>${archiveEscape(place.name)}</span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}${!articles.length && !matches.length ? `<p class="search-no-results">${articleUI('noResults')}</p>` : ''}`;
+  const projectMatches=places.filter(place=>place.metroStation&&!place.history.length&&normalizeText(`${place.name} ${place.aliases || ''} ${place.subtitle}`).includes(query));
+  results.innerHTML = `${articles.length ? `<section><h3>${articleUI('articles')}</h3>${articles.map(({article,index})=>`<button type="button" data-search-article="${index}"><span>${archiveEscape(article.title)}</span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}${matches.length ? `<section><h3>${articleUI('archive')}</h3>${matches.map(place=>`<button type="button" data-search-place="${archiveEscape(place.id)}"><span>${archiveEscape(place.name)}</span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}${projectMatches.length?`<section><h3>${articleLanguage==='en'?'Projects':'Projekty'}</h3>${projectMatches.map(place=>`<button type="button" data-search-project="${archiveEscape(place.id)}"><span>${archiveEscape(place.name)}</span><span aria-hidden="true">→</span></button>`).join('')}</section>`:''}${!articles.length && !matches.length && !projectMatches.length ? `<p class="search-no-results">${articleUI('noResults')}</p>` : ''}`;
   results.hidden = false;
   const finishSearch = () => { state.query = ''; $('#place-search').value = ''; setHeaderPanel(''); };
   results.querySelectorAll('[data-search-article]').forEach(button=>button.addEventListener('click',async()=>{
     const index=Number(button.dataset.searchArticle); finishSearch(); await setCitySection('news'); openNewsArticle(index);
   }));
+  results.querySelectorAll('[data-search-project]').forEach(button=>button.addEventListener('click',async()=>{const id=button.dataset.searchProject;finishSearch();await setCitySection('projects');history.replaceState(null,'',`#project/${encodeURIComponent(id)}`);renderProjectIntroduction();}));
   results.querySelectorAll('[data-search-place]').forEach(button=>button.addEventListener('click',async()=>{
     const id=button.dataset.searchPlace; finishSearch(); await setCitySection('archive'); selectPlace(id,{pan:true});
   }));
