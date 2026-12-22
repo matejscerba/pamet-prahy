@@ -1077,6 +1077,10 @@ function prepareJournalEntrance() {
 document.addEventListener('prague-intro-finished', prepareJournalEntrance);
 document.addEventListener('prague-intro-revealing', prepareJournalEntrance);
 window.addEventListener('pageshow', event => { if (event.persisted) prepareJournalEntrance(); });
+function articleReadingMinutes(article) {
+  const words=[article.title,article.summary,...(article.paragraphs || [])].join(' ').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1,Math.ceil(words/200));
+}
 function renderCityNews() {
   const root = $('#news-view');
   if (root.children.length) return;
@@ -1086,7 +1090,7 @@ function renderCityNews() {
     article.image ||= localImages[index === 2 ? Math.min(2, localImages.length - 1) : 0]?.src || './public/images/mission/analog-archive.png';
     article.alt ||= `A photographic record from ${cityTitle}.`;
   });
-  root.innerHTML = `<div class="news-grid">${cityNewsArticles.map(localizedNewsArticle).map((article,index) => `<article class="news-card ${index === 0 ? 'news-card-featured' : ''}"><button class="news-story" type="button" data-news-article="${index}" aria-label="${articleUI('read')}: ${archiveEscape(article.title)}"><div class="news-image"><img src="${archiveEscape(article.image)}" alt="${archiveEscape(article.alt)}" loading="lazy" /></div><div class="news-card-copy"><h2>${article.title}</h2><p class="news-summary">${archiveEscape((article.paragraphs?.[0] || article.summary).length>180?(article.paragraphs?.[0] || article.summary).slice(0,177).replace(/\s+\S*$/,'')+'…':(article.paragraphs?.[0] || article.summary))}</p></div></button></article>`).join('')}</div>`;
+  root.innerHTML = `<div class="news-grid">${cityNewsArticles.map(localizedNewsArticle).map((article,index) => `<article class="news-card ${index === 0 ? 'news-card-featured' : ''}"><button class="news-story" type="button" data-news-article="${index}" aria-label="${articleUI('read')}: ${archiveEscape(article.title)}"><div class="news-image"><img src="${archiveEscape(article.image)}" alt="${archiveEscape(article.alt)}" loading="lazy" /></div><div class="news-card-copy"><h2>${article.title}</h2><p class="news-summary">${archiveEscape((article.paragraphs?.[0] || article.summary).length>180?(article.paragraphs?.[0] || article.summary).slice(0,177).replace(/\s+\S*$/,'')+'…':(article.paragraphs?.[0] || article.summary))}</p><div class="news-card-meta"><span class="news-read-more">${articleLanguage==='en'?'Open article':'Otevřít článek'} <span aria-hidden="true">→</span></span><span class="news-reading-time">${articleReadingMinutes(article)} ${articleLanguage==='en'?'min read':'min čtení'}</span></div></div></button></article>`).join('')}</div>`;
   prepareImages(root);
   root.querySelectorAll('[data-news-article]').forEach(button => button.addEventListener('click', () => openNewsArticle(Number(button.dataset.newsArticle))));
   prepareJournalEntrance();
