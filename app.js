@@ -1288,23 +1288,6 @@ function renderAnalogArchive() {
     'Každý negativ potřebuje obal vhodný pro fotografický materiál a jednoznačné označení. Datum, místo a souvislosti propojují fyzický originál s katalogem. Šetrná manipulace, oddělené ukládání negativů a zvětšenin a stabilní prostředí pomáhají zachovat obraz i možnost dohledat jeho původ.',
     'Every negative needs an enclosure suitable for photographic material and an unambiguous identifier. The date, location and context connect the physical original to its catalogue record. Careful handling, separate storage for negatives and prints, and a stable environment help preserve both the image and its provenance.']);
   records.push(
-    ['film-drum',t('Rotační buben pro zpracování filmu','A rotary drum for film processing'),
-      'Film se zakládá do světlotěsného bubnu v úplné tmě. Při zpracování se lázně dostávají k citlivé emulzi a rovnoměrný pohyb pomáhá zajistit stejné podmínky po celé ploše negativu.',
-      'Film is loaded into a light-tight drum in complete darkness. During processing, the baths reach the sensitive emulsion, while even movement helps maintain consistent conditions across the negative.'],
-    ['film-control',t('Ovládání filmového procesoru','The film processor controls'),
-      'Teplota, čas a pohyb lázní ovlivňují výsledek vyvolání. Kontrolovaný postup umožňuje zpracovat každý film podle jeho vlastností a použité chemie. Péče o budoucí archivní záznam tak začíná dávno před uložením negativu.',
-      'Temperature, time and the movement of the baths affect development. A controlled process allows each film to be treated according to its properties and the chemistry used. Care for the future archive record begins long before the negative is stored.'],
-    ['film-bath',t('Filmové pásy v kapalině','Film strips in liquid'),
-      'Chemické zpracování proměňuje latentní obraz v trvalý fotografický záznam. U klasického černobílého filmu vývojka vytváří obraz z kovového stříbra a ustalovač odstraní zbývající světlocitlivé soli. Každý materiál vyžaduje odpovídající postup.',
-      'Chemical processing turns the latent image into a physical photographic record. In conventional black-and-white film, developer forms an image of metallic silver and fixer removes the remaining light-sensitive salts. Each material requires an appropriate process.'],
-    ['film-rinse',t('Manipulace s filmem při praní','Handling film during washing'),
-      'Po zpracování je potřeba odstranit zbytky lázní a s mokrou emulzí zacházet šetrně. Film zůstává na cívce, která odděluje jednotlivé závity. Čistota a opatrná manipulace pomáhají předejít poškození obrazu.',
-      'After processing, residual chemicals must be removed and the wet emulsion handled carefully. The reel keeps the turns of film separated. Cleanliness and careful handling help prevent damage to the image.'],
-    ['film-wash',t('Závěrečné praní filmu','The final film wash'),
-      'Důkladné praní je součástí dlouhodobého uchování fotografie. Jeho postup musí odpovídat konkrétnímu filmu a zpracování. Po usušení v čistém prostředí může negativ dostat ochranný obal a místo v archivu; stabilní podmínky pak pomáhají zachovat jej pro další generace.',
-      'Thorough washing is part of the photograph’s long-term preservation. The method must suit the particular film and process. After drying in a clean environment, the negative can be placed in a protective enclosure and stored in the archive, where stable conditions help preserve it for future generations.']
-  );
-  records.push(
     ['record-material',t('Fotografický film s perforovaným pásem','Photographic film with a perforated strip'),
       'Na filmu vzniká obraz přímým působením světla na citlivou emulzi. Vyvolaný negativ zůstává hmotným originálem, ke kterému se lze vracet a který lze znovu zkoumat. Spolu s údaji o místě, čase a autorovi a s doloženým způsobem uchování vytváří oporu pro ověřování původu fotografie i podoby města v daném okamžiku.',
       'On film, light acts directly on a sensitive emulsion to form an image. The developed negative remains a physical original that can be revisited and examined again. Together with records of its location, date and photographer, and a documented history of its care, it provides a basis for verifying the photograph’s provenance and the city’s appearance at that moment.'],
@@ -1315,18 +1298,26 @@ function renderAnalogArchive() {
   records.push(['record-camera',t('Filmový fotoaparát, objektivy a fotografické filmy','A film camera, lenses and photographic film'),
     'Umělá inteligence dokáže během okamžiku vytvářet přesvědčivé obrazy budov i celých měst, která nikdy neexistovala. Samotný obraz proto stále méně vypovídá o tom, co se skutečně odehrálo před fotoaparátem. Paměť Prahy volí analogový film jako fyzický záznam města, které opravdu stavíme a obýváme — jeho proměn, rozhodnutí i stop, jež po sobě zanecháváme.',
     'Artificial intelligence can rapidly create convincing images of buildings and entire cities that have never existed. An image alone therefore tells us less and less about what actually happened in front of a camera. Paměť Prahy chooses analog film as a physical record of the city we truly build and inhabit — its transformations, our decisions and the traces we leave behind.']);
+  records.push(
+    ['artist-camera',t('Filmový fotoaparát a objektivy uměleckého fotografa','A film camera and lenses used by an artist photographer'),
+      'Paměť Prahy vzniká ve spolupráci s vybranými uměleckými fotografy. Proměnu města zachycují autoři s osobitým pohledem, citlivostí k místu a vlastní fotografickou řečí. Jejich úkolem je vytvořit svědectví, které vedle podoby architektury uchová také atmosféru doby a způsob, jakým město prožíváme.',
+      'Paměť Prahy is created in collaboration with selected artist photographers. The city’s transformation is recorded by authors with a distinctive perspective, a sensitivity to place and their own photographic language. Their work preserves not only the appearance of architecture, but also the atmosphere of its time and the ways we experience the city.'],
+    ['artist-view',t('Fotografický negativ Železničního mostu','A photographic negative of the railway bridge'),
+      'Každý autor rozhoduje, kam se postaví, co zahrne do obrazu a kdy stiskne spoušť. Tyto volby dávají dokumentu lidskou perspektivu. V archivu proto uchováváme fotografii spolu se jménem autora, místem, datem a souvislostmi jejího vzniku. Jednotlivé pohledy se tak skládají v mnohovrstevnatou paměť Prahy.',
+      'Each photographer chooses where to stand, what to include and when to release the shutter. These decisions give the document a human perspective. We therefore preserve each photograph with its author’s name, location, date and the circumstances of its making. Together, these individual viewpoints form a layered memory of Prague.']
+  );
   const chapters=[
+    {id:'fotografove',label:t('Umělečtí fotografové','Artist photographers'),title:t('Umělečtí fotografové','Artist photographers'),images:['artist-camera','artist-view']},
     {id:'zaznam',label:t('Analogový záznam','Analog record'),title:t('Analogový záznam','Analog record'),images:['record-camera','record-material','record-meter']},
-    {id:'zpracovani',label:t('Zpracování filmu','Film processing'),title:t('Zpracování filmu','Film processing'),images:['film-rinse','film-drum','film-control','film-bath','film-wash']},
     {id:'archivace',label:t('Archivace','Archiving'),title:t('Archivace','Archiving'),images:['storage-hands','finished-print']}
   ];
   const chapter=chapters.find(item=>item.id===location.hash.split('/')[1]);
   const chapterRecords=chapter?chapter.images.map(name=>records.find(record=>record[0]===name)):[];
   const chapterMenu=`<nav class="analog-section-nav" aria-label="${t('Části archivu','Archive sections')}">${chapters.map(item=>`<a href="#archiv/${item.id}" ${item===chapter?'aria-current="page"':''}>${item.label}</a>`).join('')}</nav>`;
   root.lang=english?'en':'cs';
-  const imagePath=name=>name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}${name.startsWith('film-')?'-v2':''}.jpg`;
+  const imagePath=name=>name==='artist-camera'?'./public/images/analog/process/record-camera.jpg':name==='artist-view'?'./public/images/analog/process/negative-bridge.jpg':name==='storage-hands'?'./public/images/mission/analog-archive.png':name==='../laboratory-film-v1'?'./public/images/analog/laboratory-film-v1.jpg':`./public/images/analog/process/${name}${name.startsWith('film-')?'-v2':''}.jpg`;
   if(!chapter){
-    root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/zaznam">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
+    root.innerHTML=`<section class="archive-experience archive-landing-shell">${chapterMenu}<img class="archive-landing-photo" src="./public/images/mission/analog-archive.png" alt="${t('Ukládání fotografických záznamů do archivu','Placing photographic records in the archive')}" decoding="async" fetchpriority="high"/><div class="archive-landing-content"><h1>${t('Analogový archiv','Analog archive')}</h1><nav class="archive-landing-links" aria-label="${t('Prozkoumat archiv','Explore the archive')}"><a href="#archiv/fotografove">${t('Prozkoumat','Explore')}</a></nav></div></section>`;
     root.scrollTop=0;prepareImages(root);return;
   }
   root.innerHTML=`${chapterMenu}<article class="archive-experience archive-simple">${chapterRecords.map(([name,alt,cs,en],index)=>`<section data-analog-record="${name}" class="analog-record${index===0?' analog-record-opening':''}"><figure><img src="${imagePath(name)}" alt="${archiveEscape(alt)}" loading="${index===0?'eager':'lazy'}" decoding="async" ${index===0?'fetchpriority="high"':''}/>${index===0?`<figcaption class="analog-opening-title"><h1>${archiveEscape(chapter.title)}</h1></figcaption>`:''}</figure><div class="analog-process-text" data-archive-reveal><p>${archiveEscape(english?en:cs)}</p></div></section>`).join('')}</article>`;
@@ -1617,7 +1608,7 @@ function keepReadingWordsTogether(node) {
   const fix=text=>{
     const parent=text.parentElement;
     if(!parent || !parent.closest('p,h1,h2,h3,h4,blockquote,figcaption,li') || parent.closest('script,style,textarea,input,button,nav,[contenteditable="true"]'))return;
-    const updated=text.data.replace(/\b(a|i|k|o|s|u|v|z|an|the)[ \t]+(?=\S)/giu,'$1\u00a0');
+    const updated=text.data.replace(/(?<![\p{L}\p{N}_])(a|i|k|o|s|u|v|z|an|the)[ \t]+(?=\S)/giu,'$1\u00a0');
     if(updated!==text.data)text.data=updated;
   };
   if(node.nodeType===Node.TEXT_NODE){fix(node);return;}
