@@ -1239,11 +1239,33 @@ const paragraphs = english ? [
   root.append(article);
   root.scrollTop=0;
   const scenes=[...stage.children], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame=0;
-  const update=()=>{frame=0;if(!root.isConnected || root.hidden)return;const maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);const progress=root.scrollTop/maxScroll*(scenes.length-1);scenes.forEach((scene,index)=>{const delta=index-progress,distance=Math.abs(delta);scene.style.opacity=String(Math.max(0,1-distance*.82));scene.style.translate='';scene.style.transform=`translateY(${delta*stage.clientHeight*.35-(index===0?18:0)}px) rotateX(${-delta*6}deg) translateZ(${-Math.min(distance,2)*15}px)`;scene.style.pointerEvents=distance<.48?'auto':'none';scene.setAttribute('aria-hidden',String(distance>=.48));scene.inert=distance>=.48;});};
-  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  if(!reduced){root.addEventListener('scroll',onScroll,{passive:true});update();}
-  root._missionScrollCleanup=()=>{root.removeEventListener('scroll',onScroll);if(frame)cancelAnimationFrame(frame);};
+  let frame=0, previousTime=0, progress=0, target=0, stageHeight=0, maxScroll=1, disposed=false;
+  const paint=()=>{scenes.forEach((scene,index)=>{
+    const delta=index-progress, distance=Math.abs(delta), opacity=Math.max(0,1-distance*.82);
+    scene.style.opacity=opacity.toFixed(4);
+    scene.style.transform=`translate3d(0,${(delta*stageHeight*.35-(index===0?18:0)).toFixed(3)}px,0) rotateX(${(-delta*6).toFixed(3)}deg) translateZ(${(-Math.min(distance,2)*15).toFixed(3)}px)`;
+    scene.style.visibility=opacity>0?'visible':'hidden';
+    const inactive=distance>=.48;
+    if(scene.inert!==inactive){scene.inert=inactive;scene.setAttribute('aria-hidden',String(inactive));scene.style.pointerEvents=inactive?'none':'auto';}
+  });};
+  const update=now=>{
+    frame=0;if(disposed || !root.isConnected || root.hidden){previousTime=0;return;}
+    const elapsed=previousTime?Math.min(64,now-previousTime):16.7;previousTime=now;
+    progress+=(target-progress)*(1-Math.exp(-elapsed/75));
+    if(Math.abs(target-progress)<.0005)progress=target;
+    paint();
+    if(progress!==target)frame=requestAnimationFrame(update);else previousTime=0;
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  const onScroll=()=>{target=Math.min(scenes.length-1,Math.max(0,root.scrollTop/maxScroll*(scenes.length-1)));schedule();};
+  const measure=()=>{maxScroll=Math.max(1,root.scrollHeight-root.clientHeight);stageHeight=stage.clientHeight;onScroll();};
+  let resizeObserver;
+  if(!reduced){
+    measure();progress=target;paint();root.addEventListener('scroll',onScroll,{passive:true});
+    if('ResizeObserver' in window){resizeObserver=new ResizeObserver(measure);resizeObserver.observe(root);resizeObserver.observe(stage);resizeObserver.observe(article);}
+    else window.addEventListener('resize',measure);
+  }
+  root._missionScrollCleanup=()=>{disposed=true;root.removeEventListener('scroll',onScroll);window.removeEventListener('resize',measure);resizeObserver?.disconnect();if(frame)cancelAnimationFrame(frame);};
 }
 function renderAnalogArchive() {
   const root=$('#analog-view');if(!root)return;
