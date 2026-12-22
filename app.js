@@ -390,7 +390,7 @@ async function locateThenOpen(placeId) {
   const map = state.map;
   if (map) {
     map.stop();
-    const targetZoom = Math.max(map.getZoom(), 14);
+    const targetZoom = Math.max(map.getZoom(), 15);
     const alreadyLocated = map.getCenter().distanceTo(L.latLng(place.coordinates)) < 2 && map.getZoom() === targetZoom;
     if (!alreadyLocated) {
       await new Promise(resolve => {
@@ -457,7 +457,7 @@ function selectPlace(placeId, options = {}) {
   state.placeId = state.placeId === placeId && options.toggle ? null : placeId;
   const place = selectedPlace(); renderPlaces(); updateMarkerStyles();
   refreshMapOpenHint();
-  if (place && options.pan) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 14), { duration: .65 });
+  if (place && options.pan) state.map.flyTo(place.coordinates, Math.max(state.map.getZoom(), 15), { duration: .65 });
   else if (!place && options.pan) state.map.flyTo(archiveCenter, 12, { duration: .65 });
 }
 function setMonth(month) {
@@ -965,7 +965,7 @@ async function setupMap() {
   state.map.on("moveend", reorderPlacesForMap);
   state.map.on('movestart',()=>document.querySelectorAll('.map-pin.has-open-hint').forEach(pin=>pin.classList.remove('has-open-hint')));
   state.map.on('moveend',refreshMapOpenHint);
-  const resizeMapPhotographs=()=>{const size=Math.max(80,Math.min(168,96+(state.map.getZoom()-12)*12));document.getElementById('map').style.setProperty('--map-photo-size',`${size}px`);};
+  const resizeMapPhotographs=()=>{const size=Math.max(80,Math.min(120,96+(state.map.getZoom()-12)*12));document.getElementById('map').style.setProperty('--map-photo-size',`${size}px`);};
   state.map.on('zoomend',resizeMapPhotographs);resizeMapPhotographs();
   const initialAerialLayer = updateAerialMap();
 if(window.archiveCity) {
