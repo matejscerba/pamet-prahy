@@ -60,3 +60,27 @@ html:has(#analog-view:not([hidden]) .archive-landing-shell), body:has(#analog-vi
 .archive-simple [data-analog-record="artist-view"] img { height:auto; object-fit:contain; object-position:center; }
 
 .archive-simple .analog-process-text p + p { margin-top:24px; }
+
+/* Artists: a concise editorial introduction and an understated portrait index. */
+.artists-page { width:min(100%,1080px); margin:0 auto; padding:76px 32px 100px; }
+.artists-introduction { max-width:700px; margin:0 auto 60px; text-align:left; }
+.artists-introduction h1 { margin:0 0 30px; font:400 25px/1.5 var(--mono); color:#ededed; }
+.artists-introduction p { margin:0; font:400 13px/2 var(--mono); color:#c8c8c8; }
+.artists-selection { margin:0 auto; }
+.artists-placeholder-note { margin:0 0 22px; font:400 10px/1.8 var(--mono); color:#999; }
+.artists-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+.artist-card { min-width:0; }
+.artist-card figure { margin:0; aspect-ratio:4/5; overflow:hidden; background:#242424; }
+.artist-card img { width:100%; height:100%; display:block; object-fit:cover; filter:grayscale(1); }
+.artist-card-caption { padding:18px 0 0; border-top:1px solid #343434; margin-top:14px; }
+.artist-card h2 { margin:0 0 7px; color:#dedede; font:400 12px/1.6 var(--mono); }
+.artist-card-caption span { color:#999; font:400 9px/1.6 var(--mono); }
+@media(max-width:800px) {
+ .artists-page { padding:48px 24px 72px; }
+ .artists-introduction { margin-bottom:40px; }
+ .artists-introduction h1 { font-size:21px; margin-bottom:22px; }
+ .artists-introduction p { font-size:12px; }
+ .artists-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 18px; }
+ .artist-card h2 { font-size:11px; }
+}
+@media(max-width:420px) { .artists-grid { grid-template-columns:1fr; gap:36px; } }
