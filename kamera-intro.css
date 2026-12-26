@@ -2,9 +2,9 @@
 html.kamera-intro-pending{background:#fff}
 html.kamera-intro-pending body{overflow:hidden;background:#fff!important}
 html.kamera-intro-pending #kamera-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#fff;color:#0d0d0d;opacity:1;transition:opacity .65s ease;isolation:isolate}
-.kamera-intro-mark{display:flex;flex-direction:column;align-items:center;gap:26px}
-.kamera-intro-logo{display:block;width:112px;height:auto;max-width:none;animation:kamera-intro-logo-in .4s ease both}
-.kamera-intro-line{width:136px;height:1px;background:#efefed;overflow:hidden}
+.kamera-intro-mark{display:flex;flex-direction:column;align-items:center;gap:36px}
+.kamera-intro-logo{display:block;width:80px;height:auto;max-width:none;animation:kamera-intro-logo-in .4s ease both}
+.kamera-intro-line{width:104px;height:1px;background:#efefed;overflow:hidden}
 .kamera-intro-fill{display:block;width:100%;height:100%;background:#0d0d0d;transform:scaleX(0);transform-origin:left center;transition:transform .55s steps(5,end)}
 html.kamera-intro-pending:not(.kamera-intro-revealing) :is(#header-group,#MainContent,body>footer){visibility:hidden;opacity:0}
 html.kamera-intro-pending #MainContent{animation:none}
@@ -13,9 +13,9 @@ html.kamera-intro-revealing #MainContent{visibility:visible;animation:kamera-sit
 html.kamera-intro-revealing :is(#header-group,body>footer){visibility:visible;animation:kamera-site-unveil .85s .08s ease both}
 @keyframes kamera-intro-logo-in{from{opacity:0}to{opacity:1}}
 @keyframes kamera-site-unveil{from{opacity:0}to{opacity:1}}
-@media(max-width:749px){.kamera-intro-logo{width:96px}.kamera-intro-line{width:120px}.kamera-intro-mark{gap:24px}}
+@media(max-width:749px){.kamera-intro-logo{width:72px}.kamera-intro-line{width:96px}.kamera-intro-mark{gap:32px}}
 @media(prefers-reduced-motion:reduce){.kamera-intro-logo{animation:none}.kamera-intro-fill,html.kamera-intro-pending #kamera-intro{transition:none}html.kamera-intro-revealing :is(#header-group,#MainContent,body>footer){animation:none;opacity:1}}
 
-.kamera-intro-photograph{position:relative;width:136px;height:100px;overflow:hidden;margin-bottom:8px}
-.kamera-intro-photograph img{position:absolute;width:340px;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
-@media(max-width:749px){.kamera-intro-photograph{width:120px;height:88px}.kamera-intro-photograph img{width:300px}}
+.kamera-intro-photograph{position:relative;width:240px;height:176px;overflow:hidden;margin-bottom:12px}
+.kamera-intro-photograph img{position:absolute;width:600px;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media(max-width:749px){.kamera-intro-photograph{width:200px;height:147px}.kamera-intro-photograph img{width:500px}}
