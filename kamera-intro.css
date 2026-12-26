@@ -19,3 +19,6 @@ html.kamera-intro-revealing :is(#header-group,body>footer){visibility:visible;an
 .kamera-intro-photograph{position:relative;width:240px;height:176px;overflow:hidden;margin-bottom:12px}
 .kamera-intro-photograph img{position:absolute;width:600px;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
 @media(max-width:749px){.kamera-intro-photograph{width:200px;height:147px}.kamera-intro-photograph img{width:500px}}
+
+/* Keep the completed reveal from restarting the shared page entrance. */
+html.kamera-intro-complete #MainContent{animation:none}

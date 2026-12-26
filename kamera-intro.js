@@ -8,7 +8,7 @@
  const locked=[...document.body.children].filter(e=>e!==intro&&!['SCRIPT','STYLE','LINK','NOSCRIPT'].includes(e.tagName)).map(e=>[e,e.inert]);
  function finish(){
   if(finished)return;finished=true;
-  root.classList.remove('kamera-intro-pending','kamera-intro-revealing');intro.hidden=true;
+  root.classList.add('kamera-intro-complete');root.classList.remove('kamera-intro-pending','kamera-intro-revealing');intro.hidden=true;
   locked.forEach(([e,previous])=>e.inert=previous);
   clearTimeout(window.kameraIntroFailsafe);document.removeEventListener('keydown',onKey,true);
  }
