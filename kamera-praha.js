@@ -17,16 +17,22 @@
   groups.forEach((g,i)=>g.querySelector('button').setAttribute('aria-label',language==='cs'?(i===0?'Otevřít nabídku Laboratoř':'Otevřít nabídku Kamera Praha'):(i===0?'Open Laboratory menu':'Open Kamera Praha menu')));
  }
  function setGroup(group,open){group.querySelector('.submenu-toggle').setAttribute('aria-expanded',String(open));group.querySelector('.kamera-submenu').hidden=!open;if(!open)delete group.dataset.pinned;}
- function closeGroups(){groups.forEach(g=>setGroup(g,false));}
+ let closeTimer=null;
+ function cancelClose(){clearTimeout(closeTimer);closeTimer=null;}
+ function closeGroups(){cancelClose();groups.forEach(g=>setGroup(g,false));}
  function closeMenu(){menu.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');closeGroups();}
  menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menu.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));if(!open)closeGroups();});
  groups.forEach(group=>{
   const button=group.querySelector('.submenu-toggle');
   button.addEventListener('click',()=>{const open=group.dataset.pinned!=='true';closeGroups();setGroup(group,open);if(open)group.dataset.pinned='true';});
   group.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'&&matchMedia('(min-width:801px)').matches){closeGroups();setGroup(group,true);}});
-  group.addEventListener('pointerleave',()=>{if(matchMedia('(min-width:801px)').matches&&!group.contains(document.activeElement))setGroup(group,false);});
+  
   group.addEventListener('focusout',event=>{if(!group.contains(event.relatedTarget))setGroup(group,false);});
  });
+ const header=document.querySelector('.kamera-header');
+ header.addEventListener('pointerenter',cancelClose);
+ header.addEventListener('pointerleave',()=>{if(matchMedia('(min-width:801px)').matches){cancelClose();closeTimer=setTimeout(()=>{if(!header.contains(document.activeElement))closeGroups();},180);}});
+ menu.querySelectorAll(':scope > a').forEach(link=>link.addEventListener('pointerenter',()=>{if(matchMedia('(min-width:801px)').matches)closeGroups();}));
  document.addEventListener('click',event=>{if(!event.target.closest('.kamera-header'))closeMenu();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'){const active=groups.find(g=>g.contains(document.activeElement));closeMenu();active?.querySelector('.submenu-toggle').focus();}});
  languageButton.addEventListener('click',()=>{language=language==='cs'?'en':'cs';try{localStorage.setItem(storageKey,language);}catch{}translate();});
