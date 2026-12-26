@@ -1,0 +1,17 @@
+#kamera-intro{display:none}
+html.kamera-intro-pending{background:#fff}
+html.kamera-intro-pending body{overflow:hidden;background:#fff!important}
+html.kamera-intro-pending #kamera-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#fff;color:#0d0d0d;opacity:1;transition:opacity .65s ease;isolation:isolate}
+.kamera-intro-mark{display:flex;flex-direction:column;align-items:center;gap:26px}
+.kamera-intro-logo{display:block;width:112px;height:auto;max-width:none;animation:kamera-intro-logo-in .4s ease both}
+.kamera-intro-line{width:136px;height:1px;background:#e6e6e6;overflow:hidden}
+.kamera-intro-fill{display:block;width:100%;height:100%;background:#0d0d0d;transform:scaleX(0);transform-origin:left center;transition:transform .5s ease}
+html.kamera-intro-pending:not(.kamera-intro-revealing) :is(#header-group,#MainContent,body>footer){visibility:hidden;opacity:0}
+html.kamera-intro-pending #MainContent{animation:none}
+html.kamera-intro-revealing #kamera-intro{opacity:0;pointer-events:none}
+html.kamera-intro-revealing #MainContent{visibility:visible;animation:kamera-site-unveil .85s ease both}
+html.kamera-intro-revealing :is(#header-group,body>footer){visibility:visible;animation:kamera-site-unveil .85s .08s ease both}
+@keyframes kamera-intro-logo-in{from{opacity:0}to{opacity:1}}
+@keyframes kamera-site-unveil{from{opacity:0}to{opacity:1}}
+@media(max-width:749px){.kamera-intro-logo{width:96px}.kamera-intro-line{width:120px}.kamera-intro-mark{gap:24px}}
+@media(prefers-reduced-motion:reduce){.kamera-intro-logo{animation:none}.kamera-intro-fill,html.kamera-intro-pending #kamera-intro{transition:none}html.kamera-intro-revealing :is(#header-group,#MainContent,body>footer){animation:none;opacity:1}}
