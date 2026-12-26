@@ -1,0 +1,33 @@
+/* Store composition: full-bleed opening, measured two-column editorial rhythm. */
+.kamera-boutique-page{background:#fff;color:#0d0d0d;font-family:Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.27;padding-bottom:80px}
+.kamera-boutique-page :is(h1,h2,p,figure,dl,dd){margin:0}
+.kamera-boutique-page :is(h1,h2){font-family:inherit;font-size:28px;font-weight:400;line-height:1.14;letter-spacing:0;text-transform:none}
+.kamera-boutique-page a{color:inherit;text-decoration:none}
+.kamera-boutique-page a:hover{text-decoration:underline;text-underline-offset:3px}
+.boutique-hero{height:calc(100svh - var(--header-height,52px));min-height:420px;overflow:hidden}
+.boutique-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.boutique-section{margin-top:80px}
+.boutique-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-inline:12px}
+.boutique-copy{padding-right:56px}
+.boutique-eyebrow{font-size:13.5px;line-height:17.145px;margin-bottom:12px!important}
+.boutique-introduction{font-size:28px;line-height:1.14;font-weight:400;letter-spacing:0}
+.boutique-facts{margin-top:57px!important;margin-bottom:40px!important}
+.boutique-facts>div{display:grid;grid-template-columns:1fr 2fr;margin-top:17px}
+.boutique-facts>div:first-child{margin-top:0}
+.boutique-facts dt{font-weight:400}
+.boutique-photo{position:relative;display:grid;place-items:center;aspect-ratio:4/5;background:#f0f0ee;overflow:hidden}
+.boutique-photo span{font-size:11px;line-height:1.4;color:#73736e;letter-spacing:0}
+.boutique-photo--wide{aspect-ratio:auto;height:100svh;min-height:420px;background:#eaeae7}
+.boutique-services h2{margin-bottom:12px}
+.boutique-services ul{padding-left:40px;margin-block:23.5px 16px;list-style:disc}
+.boutique-services p{font-size:13.5px;line-height:1.27}
+.boutique-directions{display:inline-flex;gap:14px;align-items:center;margin-top:24px;padding-bottom:5px;border-bottom:1px solid currentColor;font-size:13.5px}
+@media(max-width:749px){
+ .boutique-hero{height:calc(100svh - var(--header-height,46px));min-height:400px}
+ .boutique-grid{grid-template-columns:1fr;gap:36px;padding:0}
+ .boutique-copy{padding-inline:12px}
+ .boutique-photo{width:100%;aspect-ratio:4/5}
+ .boutique-photo--wide{height:auto;min-height:0;aspect-ratio:9/16}
+ .boutique-facts{margin-top:57px!important;margin-bottom:40px!important}
+ .boutique-facts>div{grid-template-columns:1fr 2fr}
+}
