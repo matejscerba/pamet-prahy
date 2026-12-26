@@ -8,3 +8,5 @@ Original photography remains served from Kamera Praha public CDN URLs.
 Text is condensed and rewritten in Czech and English for the new layout.
 No Shopify scripts, cart, checkout, account or commerce integration is included.
 Favicon matches the original Kamera K icon.
+
+Navigation corrected to separate static pages, matching the original top-level Club, Laboratory, Leica and Kamera Praha grouping. The original Your privacy item points to ReFilms; the same destination is retained.
