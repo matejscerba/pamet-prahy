@@ -64,3 +64,22 @@ header-actions:not(:has(*)){display:none!important}
  .header__column--left>search-button{display:none!important}
  .header__column--right>search-button{position:static;inset:auto;transform:translateX(44px);width:44px;height:44px}
 }
+
+/* Large portrait journal previews with quiet metadata and plain headlines. */
+.featured-blog-posts .section-resource-list{display:block!important;max-width:none!important;width:100%;padding:80px 12px!important}
+.featured-blog-posts .resource-list{--resource-list-column-gap-desktop:12px!important;--resource-list-column-gap:12px!important;--slide-width-max:none!important;margin-inline:0!important;width:100%!important;max-width:none!important}
+.featured-blog-posts slideshow-slides{gap:12px!important;padding-inline:0!important;scroll-padding-inline:0}
+.featured-blog-posts slideshow-slide{width:calc((100% - 36px)/4)!important;flex:0 0 calc((100% - 36px)/4)!important;max-width:none!important}
+.featured-blog-posts-card{--ratio:4 / 5!important;--gap:12px!important}
+.featured-blog-posts-card__inner{display:block!important}
+.featured-blog-posts-card__image{aspect-ratio:4/5!important;height:auto!important;--ratio:4 / 5!important;overflow:hidden}
+.featured-blog-posts-card__image img{width:100%;height:100%;object-fit:cover}
+.featured-blog-posts-card__content{display:flex!important;flex-direction:column;gap:8px!important;padding-top:12px}
+.featured-blog-posts-card__content :is(h4,h5,.text-block){font-family:Novatica,sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;padding:0!important}
+.featured-blog-posts-card__content .blog-post-details{font-size:14px!important;line-height:1.3!important;color:#777!important;margin:0;padding:0}
+.featured-blog-posts-card__content>.blog-post-details,.featured-blog-posts-card__content>.shopify-block:has(.blog-post-details){order:-1}
+.featured-blog-posts-card__content>.shopify-block:has(.blog-post-card__content-text){display:none}
+@media(max-width:749px){
+ .featured-blog-posts .section-resource-list{padding:48px 12px!important}
+ .featured-blog-posts slideshow-slide{width:82%!important;flex-basis:82%!important}
+}
