@@ -1,0 +1,10 @@
+Kamera Praha static frontend
+
+Original public site: https://kamerapraha.cz/
+Sections: /pages/laboratory, /pages/membership, /pages/leica, /pages/boutique, /pages/artists, /pages/about, /pages/refilms
+Journal: https://kamerapraha.cz/blogs/blog
+
+Original photography remains served from Kamera Praha public CDN URLs.
+Text is condensed and rewritten in Czech and English for the new layout.
+No Shopify scripts, cart, checkout, account or commerce integration is included.
+Favicon matches the original Kamera K icon.
