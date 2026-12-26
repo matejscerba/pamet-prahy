@@ -34,3 +34,15 @@ html.club-entry-complete #header-group.club-header-enter{animation:club-header-d
 
 .club-logo-hero{position:relative;min-height:calc(50svh + 140px - var(--header-height,52px))}.club-hero-lockup{position:absolute;left:50%;top:calc(50svh - var(--header-height,52px));transform:translate(-50%,-36.21px);width:calc(100% - 40px);padding:0;gap:26px}.club-entry-logo{top:50svh}
 @media(max-width:749px){.club-logo-hero{min-height:calc(50svh + 140px - var(--header-height,44px))}.club-hero-lockup{top:calc(50svh - var(--header-height,44px));padding:0;gap:22px}}
+
+/* The logo rises first, followed by title, benefits, and finally the menu. */
+.club-logo-hero{min-height:calc(30svh + 140px - var(--header-height,52px))}
+.club-hero-lockup{top:calc(30svh - var(--header-height,52px))}
+.club-page-logo{transform:translateY(20svh)}
+html.club-entry-complete .club-page-logo{animation:club-logo-rise .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes club-logo-rise{from{transform:translateY(20svh)}to{transform:translateY(0)}}
+html.club-entry-complete .club-title-enter{animation:club-title-arrive .5s ease .8s both;transition:none}
+@keyframes club-title-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+html.club-entry-complete #header-group.club-header-enter{animation:club-header-drop .75s cubic-bezier(.22,1,.36,1) 2.4s both!important}
+@media(max-width:749px){.club-logo-hero{min-height:calc(30svh + 140px - var(--header-height,44px))}.club-hero-lockup{top:calc(30svh - var(--header-height,44px))}}
+@media(prefers-reduced-motion:reduce){.club-page-logo{transform:none}html.club-entry-complete .club-page-logo,html.club-entry-complete .club-title-enter{animation:none}}
