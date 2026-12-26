@@ -27,7 +27,7 @@
  }
  requestAnimationFrame(()=>update(0));
  const hero=document.querySelector('#MainContent img[fetchpriority="high"]')||document.querySelector('#MainContent img');
- const tasks=[readyImage(hero).then(()=>update(60)),readyImage(intro.querySelector('img')).then(()=>update(10)),(document.fonts?.ready||Promise.resolve()).then(()=>update(20))];
+ const tasks=[readyImage(hero).then(()=>update(60)),Promise.all([...intro.querySelectorAll('img')].map(readyImage)).then(()=>update(10)),(document.fonts?.ready||Promise.resolve()).then(()=>update(20))];
  Promise.allSettled(tasks).then(()=>{
   const hold=reduced?0:Math.max(0,1800-(performance.now()-started));
   setTimeout(()=>{

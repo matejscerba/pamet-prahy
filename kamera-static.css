@@ -37,7 +37,7 @@ header-actions>span.header-actions__action{display:inline-flex;align-items:cente
 .static-search-result p{font-size:12px;line-height:1.7;margin-top:8px;opacity:.8}
 .static-search-count{font-size:11px;opacity:.65;margin-bottom:10px}
 #search-modal .predictive-search__footer{display:none!important}
-@media(max-width:749px){.static-language-switch{position:absolute;inset-inline-end:90px;top:0;width:32px!important;min-width:32px!important;height:44px!important;padding:0;z-index:3}}
+@media(max-width:749px){.static-language-switch{position:absolute;inset-inline-end:46px;top:0;width:32px!important;min-width:32px!important;height:44px!important;padding:0;z-index:3}}
 /* Compact navigation and quiet, photographic page entrances. */
 @keyframes kamera-page-appear{from{opacity:0}to{opacity:1}}
 #MainContent{animation:kamera-page-appear .7s ease both}
@@ -48,3 +48,19 @@ header-actions>span.header-actions__action{display:inline-flex;align-items:cente
  #MainContent>.kamera-reveal-pending{opacity:1;transition:none}
 }
 
+
+/* Novatica text family; retain the distinct Kamera wordmark and controls. */
+@font-face{font-family:Novatica;src:url('./BCNovaticaTXT-Regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Novatica;src:url('./BCNovaticaTXT-Medium.otf') format('opentype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:Novatica;src:url('./BCNovaticaTXT-SemiBold.otf') format('opentype');font-style:normal;font-weight:600 900;font-display:swap}
+:root{--font-body--family:Novatica,sans-serif!important;--font-subheading--family:Novatica,sans-serif!important;--font-heading--family:Novatica,sans-serif!important;--font-accent--family:Novatica,sans-serif!important}
+body{font-family:Novatica,sans-serif}
+
+.kamera-image-attribution{font-family:Novatica,sans-serif;font-size:10px;line-height:1.6;text-align:center;padding:24px 20px;color:#777;background:#fff}
+
+header-actions:not(:has(*)){display:none!important}
+
+@media(max-width:749px){
+ .header__column--left>search-button{display:none!important}
+ .header__column--right>search-button{position:static;inset:auto;transform:translateX(44px);width:44px;height:44px}
+}
