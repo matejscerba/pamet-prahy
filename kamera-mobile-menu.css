@@ -29,3 +29,34 @@
 .kamera-mobile-panel>.kamera-mobile-back{left:auto;right:2px}
 
 @media(max-width:749px){header-component :is(a,button,summary){outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}}
+
+/* Smaller main items with submenus expanding directly below their label. */
+.kamera-mobile-list :is(a,button){font-size:16px;line-height:23px;min-height:40px;padding:8px 0}
+.kamera-mobile-submenu{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .22s ease}
+.kamera-mobile-submenu.is-open{grid-template-rows:1fr;opacity:1}
+.kamera-mobile-submenu>div{overflow:hidden;min-height:0}
+.kamera-mobile-child-list{list-style:none;padding:0 0 10px 12px;margin:0}
+.kamera-mobile-child-list a{font-size:14px;line-height:22px;min-height:36px;padding:7px 0;color:#606064}
+.kamera-mobile-parent{position:relative;padding-right:24px!important}
+.kamera-mobile-indicator{position:absolute;right:2px;top:50%;width:10px;height:10px;transform:translateY(-50%)}
+.kamera-mobile-indicator::before,.kamera-mobile-indicator::after{content:"";position:absolute;left:0;top:4.5px;width:10px;height:1px;background:currentColor}
+.kamera-mobile-indicator::after{transform:rotate(90deg);transition:transform .25s ease}
+.kamera-mobile-parent[aria-expanded="true"] .kamera-mobile-indicator::after{transform:rotate(0)}
+@media(prefers-reduced-motion:reduce){.kamera-mobile-submenu,.kamera-mobile-indicator::after{transition:none}}
+
+/* Reveal the left half-width menu by pushing the complete page right. */
+.kamera-page-shell{width:100%;min-width:0}
+@media(max-width:749px){
+ html{overflow-x:clip}
+ .kamera-page-shell{transform:none;transition:transform .45s cubic-bezier(.22,1,.36,1);min-height:100svh}
+ body.kamera-menu-pushed .kamera-page-shell{transform:translateX(50vw)}
+ .kamera-mobile-panel{inset:0 auto 0 0;width:50vw;animation:kamera-menu-side-in .45s cubic-bezier(.22,1,.36,1) both}
+ .kamera-mobile-menu.is-closing .kamera-mobile-panel{animation:kamera-menu-side-out .45s cubic-bezier(.22,1,.36,1) both}
+ .kamera-mobile-navigation{padding:60px 20px 48px 24px}
+ .kamera-mobile-list-enter li{animation-name:kamera-menu-side-item}
+ .kamera-mobile-menu.is-closing .kamera-mobile-list{transform:translateX(-6px)}
+}
+@keyframes kamera-menu-side-in{from{transform:translateX(-100%);clip-path:none}to{transform:translateX(0);clip-path:none}}
+@keyframes kamera-menu-side-out{from{transform:translateX(0);clip-path:none}to{transform:translateX(-100%);clip-path:none}}
+@keyframes kamera-menu-side-item{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.kamera-page-shell{transition:none!important}.kamera-mobile-panel{animation:none!important}}
