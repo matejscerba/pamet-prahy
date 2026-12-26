@@ -104,10 +104,10 @@ header-actions:not(:has(*)){display:none!important}
 @media(max-width:749px){.static-language-switch{top:2px!important}}
 
 @media(min-width:750px){
- header-menu .menu-list{--menu-top-level-font-family:KameraMenu,sans-serif!important;--menu-top-level-font-size-desktop:11px!important;--menu-top-level-font-weight:400!important}
- header-menu .menu-list__link,header-menu .menu-list__link-title{font-family:KameraMenu,sans-serif!important;font-size:11px!important;font-weight:400!important;letter-spacing:0!important}
+ header-menu .menu-list{--menu-top-level-font-family:KameraMenu,sans-serif!important;--menu-top-level-font-size-desktop:11.77px!important;--menu-top-level-font-weight:400!important}
+ header-menu .menu-list__link,header-menu .menu-list__link-title{font-family:KameraMenu,sans-serif!important;font-size:11.77px!important;font-weight:400!important;letter-spacing:0!important}
  header-menu .menu-list__link-title{padding-inline:8px!important}
- header-menu .menu-list__submenu-inner{--menu-parent-font-family:KameraMenu,sans-serif!important;--menu-child-font-family:KameraMenu,sans-serif!important;--menu-parent-font-size:11px!important;--menu-child-font-size:11px!important}
- header-menu .mega-menu__link{font-family:KameraMenu,sans-serif!important;font-size:11px!important;font-weight:400!important;line-height:1.45!important;letter-spacing:0!important;padding-block:3px!important}
+ header-menu .menu-list__submenu-inner{--menu-parent-font-family:KameraMenu,sans-serif!important;--menu-child-font-family:KameraMenu,sans-serif!important;--menu-parent-font-size:11.77px!important;--menu-child-font-size:11.77px!important}
+ header-menu .mega-menu__link{font-family:KameraMenu,sans-serif!important;font-size:11.77px!important;font-weight:400!important;line-height:1.45!important;letter-spacing:0!important;padding-block:3px!important}
  header-menu .mega-menu__link span{font:inherit!important;letter-spacing:inherit!important}
 }
