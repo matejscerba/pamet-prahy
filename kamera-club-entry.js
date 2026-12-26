@@ -9,9 +9,11 @@
  const ready=img=>img.complete?(img.decode?.().catch(()=>{})||Promise.resolve()):new Promise(resolve=>{img.addEventListener('load',()=>{(img.decode?.().catch(()=>{})||Promise.resolve()).then(resolve)},{once:true});img.addEventListener('error',resolve,{once:true})});
  Promise.all([...overlay.querySelectorAll('img')].map(ready)).then(()=>{
   if(finished)return;const usable=images.filter(img=>img.naturalWidth);if(usable.length<2){finish();return}
-  // 24 photographic cuts at eight frames per second, then show the Club page.
-  const sequence=[0,1,2,3,4,1,0,3,2,4,0,2,1,4,3,2,0,4,1,3,0,1,4,2];let frame=0;const start=performance.now();
-  function advance(){if(finished)return;const nextFrame=Math.floor((performance.now()-start)/125);if(nextFrame>=sequence.length){finish();return}frame=nextFrame;images.forEach(img=>img.classList.remove('is-visible'));usable[sequence[frame]%usable.length].classList.add('is-visible');timer=setTimeout(advance,Math.max(1,start+(frame+1)*125-performance.now()))}advance()
+  // Ease the photographic rhythm from fast cuts into longer final holds.
+  const sequence=[0,1,2,3,4,1,0,3,2,4,0,2,1,4,3,2,0,4,1,3];
+  const duration=2200,weights=sequence.map((_,i)=>45+150*(i/(sequence.length-1))**2),scale=duration/weights.reduce((sum,value)=>sum+value,0);
+  let elapsed=0;const boundaries=weights.map(weight=>(elapsed+=weight*scale));const start=performance.now();
+  function advance(){if(finished)return;const elapsedTime=performance.now()-start;if(elapsedTime>=duration){finish();return}let frame=boundaries.findIndex(end=>elapsedTime<end);if(frame<0){finish();return}images.forEach(img=>img.classList.remove('is-visible'));usable[sequence[frame]%usable.length].classList.add('is-visible');timer=setTimeout(advance,Math.max(1,start+boundaries[frame]-performance.now()))}advance()
  });
  window.addEventListener('pagehide',finish,{once:true});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{if(event.matches)finish()});
 })();
