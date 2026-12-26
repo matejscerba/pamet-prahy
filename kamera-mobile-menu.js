@@ -9,7 +9,7 @@
  const label=el=>el.querySelector('.menu-drawer__menu-item-text')?.textContent.trim()||el.textContent.trim();
  function records(){return [...source.children].map(li=>{const direct=li.querySelector(':scope>a'),summary=li.querySelector('details>summary');if(direct)return {title:label(direct),href:direct.getAttribute('href')};if(!summary)return null;return {title:label(summary),children:[...li.querySelectorAll('details>ul a')].map(a=>({title:label(a),href:a.getAttribute('href')})),href:summary.id.includes('laborator')?'./kamera-praha-laboratory.html':'./kamera-praha-boutique.html'};}).filter(Boolean)}
  function render(group=null){
-  activeGroup=group;list.dataset.level=group?'sub':'main';back.hidden=!group;list.replaceChildren();const items=group?[{title:group.title,href:group.href},...group.children]:records();
+  activeGroup=group;list.dataset.level=group?'sub':'main';back.hidden=!group;list.replaceChildren();const items=group?group.children:records();
   items.forEach((item,index)=>{const li=document.createElement('li');li.style.setProperty('--menu-item-index',index);let control;
    if(item.children){control=document.createElement('button');control.type='button';control.setAttribute('aria-haspopup','true');control.addEventListener('click',()=>{render(item);list.querySelector('a,button')?.focus({preventScroll:true})})}
    else{control=document.createElement('a');control.href=item.href;control.addEventListener('click',()=>hide(true))}

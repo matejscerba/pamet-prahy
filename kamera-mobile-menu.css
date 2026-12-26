@@ -19,3 +19,13 @@
 @media(prefers-reduced-motion:reduce){.kamera-mobile-panel,.kamera-mobile-list-enter li{animation:none!important}.kamera-mobile-menu.is-closing .kamera-mobile-list{transition:none}}
 
 .kamera-mobile-list-enter[data-level="sub"] li{animation-name:kamera-menu-subitem}@keyframes kamera-menu-subitem{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* Compact Kamera navigation without touch or focus boxes. */
+.kamera-mobile-menu,.kamera-mobile-menu *{-webkit-tap-highlight-color:transparent;outline:none!important;box-shadow:none!important}
+.kamera-mobile-menu :is(a,button){-webkit-appearance:none;appearance:none;outline:none!important;box-shadow:none!important}
+.kamera-mobile-list :is(a,button){font-family:KameraMenu,sans-serif;font-size:18px;font-weight:400;line-height:24px;letter-spacing:0;min-height:42px;padding:9px 0}
+.kamera-mobile-navigation{padding:60px 24px 48px}
+.kamera-mobile-panel>.kamera-mobile-close{left:2px;right:auto}
+.kamera-mobile-panel>.kamera-mobile-back{left:auto;right:2px}
+
+@media(max-width:749px){header-component :is(a,button,summary){outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}}
