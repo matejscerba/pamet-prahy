@@ -3,11 +3,12 @@
  const pageLogo=document.querySelector('.club-page-logo'),entryLogo=overlay.querySelector('.club-entry-logo');
  function alignLogo(){if(!pageLogo||!entryLogo)return;const rect=pageLogo.getBoundingClientRect();entryLogo.style.left=(rect.left+rect.width/2)+'px';entryLogo.style.top=(rect.top+rect.height/2)+'px';entryLogo.style.width=rect.width+'px'}
  alignLogo();window.addEventListener('resize',alignLogo);
- const cards=[...document.querySelectorAll('[data-carousel-card]')],reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function revealBenefits(){if(root.classList.contains('club-entry-pending'))return;cards.forEach(card=>{const rect=card.getBoundingClientRect();if(rect.top<innerHeight&&rect.bottom>0&&rect.left<innerWidth&&rect.right>0)card.classList.add('club-benefit-visible')})}
+ const cards=[...document.querySelectorAll('[data-carousel-card]')],reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;let revealStarted=0;
+ if(!reduceMotion){document.querySelector('#header-group')?.classList.add('club-header-enter');document.querySelector('.club-community-title')?.classList.add('club-title-enter')}
+ function revealBenefits(){if(root.classList.contains('club-entry-pending'))return;cards.forEach(card=>{const rect=card.getBoundingClientRect();if(rect.top<innerHeight&&rect.bottom>0&&rect.left<innerWidth&&rect.right>0){card.style.setProperty('--club-benefit-delay',((revealStarted&&performance.now()-revealStarted<1000?1000:0)+(cards.indexOf(card)%3)*90)+'ms');card.classList.add('club-benefit-visible')}})}
  if(!reduceMotion){cards.forEach((card,i)=>{card.classList.add('club-benefit-pending');card.style.setProperty('--club-benefit-delay',(i%3)*90+'ms')});const observer=new IntersectionObserver(revealBenefits,{threshold:.05});cards.forEach(card=>observer.observe(card));window.addEventListener('pagehide',()=>observer.disconnect(),{once:true})}
  let finished=false,timer=null;const images=[...overlay.querySelectorAll('.club-entry-photo')],locked=[];
- function finish(){if(finished)return;finished=true;clearTimeout(timer);clearTimeout(window.clubEntryFailsafe);overlay.hidden=true;root.classList.remove('club-entry-pending');locked.forEach(([el,value])=>el.inert=value);document.removeEventListener('keydown',skip,true);window.removeEventListener('resize',alignLogo);requestAnimationFrame(revealBenefits)}
+ function finish(){if(finished)return;finished=true;clearTimeout(timer);clearTimeout(window.clubEntryFailsafe);overlay.hidden=true;revealStarted=performance.now();root.classList.add('club-entry-complete');root.classList.remove('club-entry-pending');locked.forEach(([el,value])=>el.inert=value);document.removeEventListener('keydown',skip,true);window.removeEventListener('resize',alignLogo);requestAnimationFrame(revealBenefits)}
  function skip(event){if(event.key==='Escape')finish()}
  window.finishClubEntry=finish;if(!root.classList.contains('club-entry-pending')){finish();return}
  for(const el of document.body.children)if(el!==overlay&&!['SCRIPT','STYLE','LINK'].includes(el.tagName)){locked.push([el,el.inert]);el.inert=true}
