@@ -1,0 +1,21 @@
+.kamera-mobile-menu{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:transparent!important;color:#1d1d1f;overflow:hidden;font-family:Novatica,sans-serif;box-sizing:border-box}
+.kamera-mobile-menu::backdrop{background:transparent}
+.kamera-mobile-panel{position:absolute;inset:0;background:#fafafc;overflow-y:auto;overscroll-behavior:contain;animation:kamera-menu-expand .4s cubic-bezier(.4,0,.2,1) both}
+.kamera-mobile-menu.is-closing .kamera-mobile-panel{animation:kamera-menu-collapse .3s cubic-bezier(.4,0,.6,1) both}
+.kamera-mobile-navigation{padding:47px 32px 64px 48px}
+.kamera-mobile-list{list-style:none;padding:0;margin:0;display:block}
+.kamera-mobile-list li{margin:0;padding:0;list-style:none}
+.kamera-mobile-list :is(a,button){display:flex;align-items:center;width:100%;min-height:46px;padding:8px 0;margin:0;background:none;border:0;box-shadow:none;border-radius:0;color:#1d1d1f;font:600 28px/30px Novatica,sans-serif;letter-spacing:-.6px;text-align:left;text-decoration:none;text-transform:none;cursor:pointer;box-sizing:border-box;white-space:normal}
+.kamera-mobile-list-enter li{animation:kamera-menu-item .35s ease both;animation-delay:calc(.12s + var(--menu-item-index)*.025s)}
+.kamera-mobile-menu.is-closing .kamera-mobile-list{opacity:0;transform:translateY(-6px);transition:opacity .15s ease,transform .15s ease}
+.kamera-mobile-panel>.kamera-mobile-close,.kamera-mobile-panel>.kamera-mobile-back{position:absolute;top:2px;right:2px;width:44px;height:44px;padding:14px;display:grid;place-items:center;min-height:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;color:#1d1d1f;cursor:pointer;z-index:2}
+.kamera-mobile-panel>.kamera-mobile-back{left:2px;right:auto}
+.kamera-mobile-panel>.kamera-mobile-back[hidden]{display:none}
+.kamera-mobile-panel>button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.kamera-mobile-menu :is(button,a):focus-visible{outline:2px solid #666;outline-offset:3px}
+@keyframes kamera-menu-expand{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes kamera-menu-collapse{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes kamera-menu-item{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.kamera-mobile-panel,.kamera-mobile-list-enter li{animation:none!important}.kamera-mobile-menu.is-closing .kamera-mobile-list{transition:none}}
+
+.kamera-mobile-list-enter[data-level="sub"] li{animation-name:kamera-menu-subitem}@keyframes kamera-menu-subitem{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
