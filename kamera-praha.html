@@ -5,7 +5,7 @@
 >
   <head>
 <style>html.kamera-intro-pending,html.kamera-intro-pending body{background:#fff!important}html.kamera-intro-pending:not(.kamera-intro-revealing) :is(#header-group,#MainContent,body>footer){visibility:hidden}#kamera-intro{display:none}html.kamera-intro-pending #kamera-intro{display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;background:#fff}</style>
-<script>(()=>{let internal=false;try{const from=new URL(document.referrer);internal=from.origin===location.origin&&/\/kamera-praha(?:[-.]|$)/.test(from.pathname);}catch{}if(!internal){document.documentElement.classList.add('kamera-intro-pending');window.kameraIntroFailsafe=setTimeout(()=>{if(window.finishKameraIntro)window.finishKameraIntro();else document.documentElement.classList.remove('kamera-intro-pending','kamera-intro-revealing');},8000);}})();</script>
+<script>(()=>{document.documentElement.classList.add('kamera-intro-pending');window.kameraIntroFailsafe=setTimeout(()=>{if(window.finishKameraIntro)window.finishKameraIntro();else document.documentElement.classList.remove('kamera-intro-pending','kamera-intro-revealing');},8000);})();</script>
 <link rel="stylesheet" href="./kamera-intro.css?v=1"/><script src="./kamera-intro.js?v=2" defer></script>
 <link
         rel="icon"
