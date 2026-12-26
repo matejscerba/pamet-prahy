@@ -1,0 +1,29 @@
+/* Only compatibility rules for the static copy. All visual sizing comes from the preview theme. */
+html{scroll-behavior:smooth}
+header-actions>span.header-actions__action{display:inline-flex;align-items:center;justify-content:center}
+#shopify-preview-bar-iframe,#preview-bar-iframe{display:none!important}
+.static-page-results{padding:20px 0;display:grid;gap:14px}
+.static-page-results a{display:block;color:inherit;text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Asket-inspired breathing room, confined to editorial areas. */
+#MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component))>:is(.section,.section-background),
+#MainContent>.featured-blog-posts>:is(.section,.section-background){
+ --color-background:rgb(255 255 255);--color-background-rgb:255 255 255;
+ --color-foreground:rgb(13 13 13);--color-foreground-rgb:13 13 13;
+ --color-foreground-heading:rgb(13 13 13);--color-foreground-heading-rgb:13 13 13;
+ --color-primary:rgb(13 13 13);--color-primary-rgb:13 13 13;
+ --color-border:rgb(224 224 220);--color-border-rgb:224 224 220;
+ background-color:#fff;color:#0d0d0d;
+}
+#MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component))>.section{--section-min-height:0px!important}
+#MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component)) .section-content-wrapper{
+ --padding-block-start:96px!important;--padding-block-end:96px!important;
+ --padding-inline-start:32px!important;--padding-inline-end:32px!important;
+}
+#MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component)) .group-block{max-width:680px}
+#MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component)) .text-block{max-width:620px}
+#MainContent>.featured-blog-posts .section-resource-list{--padding-block-start:80px!important;--padding-block-end:80px!important}
+@media(max-width:749px){
+ #MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component)) .section-content-wrapper{--padding-block-start:56px!important;--padding-block-end:56px!important;--padding-inline-start:20px!important;--padding-inline-end:20px!important}
+ #MainContent>.featured-blog-posts .section-resource-list{--padding-block-start:48px!important;--padding-block-end:48px!important}
+}

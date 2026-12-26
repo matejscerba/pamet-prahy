@@ -1,12 +1,14 @@
-Kamera Praha static frontend
+Kamera Praha static frontend — user-authored unpublished theme
 
-Original public site: https://kamerapraha.cz/
-Sections: /pages/laboratory, /pages/membership, /pages/leica, /pages/boutique, /pages/artists, /pages/about, /pages/refilms
-Journal: https://kamerapraha.cz/blogs/blog
+Source of truth supplied by the user:
+https://zsesn3dm6mhiy2rn-102014779722.shopifypreview.com
 
-Original photography remains served from Kamera Praha public CDN URLs.
-Text is condensed and rewritten in Czech and English for the new layout.
-No Shopify scripts, cart, checkout, account or commerce integration is included.
-Favicon matches the original Kamera K icon.
+Page markup, visible text, original imagery, typography, header dimensions and presentation styles are preserved from the preview. All main-content text and image counts were compared to the supplied draft.
+Header measured at 1280px: 52px high; 12px menu text; visible K logo 14x19px.
 
-Navigation corrected to separate static pages, matching the original top-level Club, Laboratory, Leica and Kamera Praha grouping. The original Your privacy item points to ReFilms; the same destination is retained.
+Only presentation modules are included. Shopify account, cart, checkout, analytics and editor-preview scripts are excluded. The cart icon is decorative; page search is local. Menu hover stability is handled by the static compatibility script.
+
+A later user request adds Asket-inspired whitespace and light editorial areas, without copying Asket content or branding:
+https://www.asket.com/en-eu
+
+The theme's assets and original photographs are served from Kamera Praha's public CDN. Separate static HTML documents preserve the original navigation and story destinations.
