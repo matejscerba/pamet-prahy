@@ -29,7 +29,7 @@
     for(const [attr,value] of Object.entries(saved)){const translated=translateValue(value);if(el.getAttribute(attr)!==translated)el.setAttribute(attr,translated);}
    });
   }
-  toggle.textContent=language==='cs'?'EN':'CZ';toggle.setAttribute('aria-label',language==='cs'?'Switch to English':'Přepnout do češtiny');
+  toggle.innerHTML='<span class="static-language-option'+(language==='cs'?' is-active':'')+'" aria-hidden="true">CZ</span><span class="static-language-divider" aria-hidden="true">/</span><span class="static-language-option'+(language==='en'?' is-active':'')+'" aria-hidden="true">EN</span>';toggle.setAttribute('aria-label',language==='cs'?'Switch to English':'Přepnout do češtiny');
   const page=index.find(r=>new URL(r.url,location.href).pathname.replace(/\.html$/,'')===location.pathname.replace(/\.html$/,''));
   if(page)document.title=page.title[language]+(page.title[language]==='Kamera Praha'?'':' — Kamera Praha');
   renderSearch();

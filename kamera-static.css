@@ -83,3 +83,14 @@ header-actions:not(:has(*)){display:none!important}
  .featured-blog-posts .section-resource-list{padding:15px 12px!important}
  .featured-blog-posts slideshow-slide{width:82%!important;flex-basis:82%!important}
 }
+
+.static-language-divider,.static-language-option.is-active{display:none}
+@media(max-width:749px){
+ .header__icon--menu{width:64px!important;min-width:64px!important;justify-content:flex-start!important;padding-inline:12px!important}
+ .header__icon--menu>.header-drawer-icon{display:none!important}
+ .header__icon--menu::after{content:"MENU";font-family:KameraMenu,sans-serif;font-size:12px;line-height:1;letter-spacing:0;font-weight:400}
+ .static-language-switch{inset-inline-end:48px;width:66px!important;min-width:66px!important;gap:6px;font-size:11px;line-height:1;white-space:nowrap}
+ .static-language-switch .static-language-option{display:inline;opacity:.4}
+ .static-language-switch .static-language-option.is-active{display:inline;opacity:1}
+ .static-language-divider{display:inline;opacity:.35}
+}
