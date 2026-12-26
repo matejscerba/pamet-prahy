@@ -49,17 +49,17 @@ html.club-entry-complete header-component.club-header-enter{animation:club-heade
 
 /* A quieter rise; the menu waits for the actual reveal animations. */
 .club-page-logo,.club-entry-logo{width:81px}
-.club-logo-hero{min-height:calc(44svh + 140px - var(--header-height,52px))}
-.club-hero-lockup{top:calc(44svh - var(--header-height,52px));transform:translate(-50%,-32.59px);gap:22px}
-.club-page-logo{transform:translateY(6svh)}
+.club-logo-hero{min-height:calc(41svh + 140px - var(--header-height,52px))}
+.club-hero-lockup{top:calc(41svh - var(--header-height,52px));transform:translate(-50%,-32.59px);gap:22px}
+.club-page-logo{transform:translateY(9svh)}
 html.club-entry-complete .club-page-logo{animation:club-logo-rise 1.1s cubic-bezier(.22,1,.36,1) both}
-@keyframes club-logo-rise{from{transform:translateY(6svh)}to{transform:translateY(0)}}
+@keyframes club-logo-rise{from{transform:translateY(9svh)}to{transform:translateY(0)}}
 .club-community-title{font-size:18px!important}
 html.club-entry-complete .club-title-enter{animation:club-title-arrive .8s ease 1.1s both}
 .club-benefit-pending{transition-duration:.9s,1.05s}
 html.club-entry-complete header-component.club-header-enter{animation:none!important;opacity:0;transform:translateY(-100%)}
 html.club-entry-complete.club-menu-ready header-component.club-header-enter{animation:club-header-drop .95s cubic-bezier(.22,1,.36,1) both!important;opacity:1;transform:none}
-@media(max-width:749px){.club-logo-hero{min-height:calc(44svh + 140px - var(--header-height,44px))}.club-hero-lockup{top:calc(44svh - var(--header-height,44px));gap:20px}.club-community-title{font-size:16px!important}}
+@media(max-width:749px){.club-logo-hero{min-height:calc(41svh + 140px - var(--header-height,44px))}.club-hero-lockup{top:calc(41svh - var(--header-height,44px));gap:20px}.club-community-title{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){.club-page-logo{transform:none}html.club-entry-complete .club-page-logo,html.club-entry-complete .club-title-enter,html.club-entry-complete.club-menu-ready header-component.club-header-enter{animation:none!important}.club-benefit-pending{transition:none}}
 
 html.club-entry-complete header-component.club-header-enter{pointer-events:none}html.club-entry-complete.club-menu-ready header-component.club-header-enter{pointer-events:auto}
