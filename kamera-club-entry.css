@@ -65,3 +65,9 @@ html.club-entry-complete.club-menu-ready header-component.club-header-enter{anim
 html.club-entry-complete header-component.club-header-enter{pointer-events:none}html.club-entry-complete.club-menu-ready header-component.club-header-enter{pointer-events:auto}
 
 html:not(.club-menu-ready) header-component.club-header-enter{opacity:0!important;transform:translateY(-100%)!important;transition:none!important}
+
+/* The header slot stays black; only the sliding menu panel paints white. */
+html,body,#MainContent{background:#0d0d0d!important}
+.header-section{background:#0d0d0d!important}
+html.club-entry-complete .club-title-enter{animation:club-title-arrive .8s ease .55s both}
+@media(prefers-reduced-motion:reduce){html.club-entry-complete .club-title-enter{animation:none!important}}
