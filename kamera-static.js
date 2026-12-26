@@ -80,3 +80,17 @@
  });
  header.addEventListener('focusout',event=>{if(!header.contains(event.relatedTarget))menu.deactivate?.({target:menu,type:'blur',relatedTarget:event.relatedTarget});});
 })();
+// Match the archive's slow fades without moving or pinning the content.
+(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const main=document.querySelector('#MainContent');if(!main)return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('kamera-reveal-visible');observer.unobserve(entry.target);}
+ },{threshold:.04,rootMargin:'0px 0px -24px 0px'});
+ for(const section of main.querySelectorAll(':scope>.shopify-section')){
+  if(section.getBoundingClientRect().top<innerHeight*.95)continue;
+  section.classList.add('kamera-reveal-pending');observer.observe(section);
+ }
+ window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+ window.addEventListener('pageshow',event=>{if(event.persisted)main.querySelectorAll('.kamera-reveal-pending').forEach(section=>section.classList.add('kamera-reveal-visible'));});
+})();
