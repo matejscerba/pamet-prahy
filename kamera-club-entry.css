@@ -71,3 +71,8 @@ html,body,#MainContent{background:#0d0d0d!important}
 .header-section{background:#0d0d0d!important}
 html.club-entry-complete .club-title-enter{animation:club-title-arrive .8s ease .55s both}
 @media(prefers-reduced-motion:reduce){html.club-entry-complete .club-title-enter{animation:none!important}}
+
+/* The complete menu slides into view at full opacity, without fading. */
+html:not(.club-menu-ready) header-component.club-header-enter{opacity:1!important;transform:translateY(-100%)!important;transition:none!important}
+@keyframes club-header-drop{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+html.club-entry-complete.club-menu-ready header-component.club-header-enter{opacity:1;transition:none!important}
