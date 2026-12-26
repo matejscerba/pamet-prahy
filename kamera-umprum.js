@@ -1,13 +1,13 @@
 (()=>{
  const links=[...document.querySelectorAll('.umprum-photo a')];if(!links.length)return;
  const gallery=document.createElement('dialog');gallery.className='umprum-gallery';gallery.dataset.i18nIgnore='';
- gallery.innerHTML='<button class="umprum-gallery-close" type="button">×</button><button class="umprum-gallery-prev" type="button">‹</button><figure><img alt=""></figure><button class="umprum-gallery-next" type="button">›</button><p class="umprum-gallery-count" aria-live="polite" aria-atomic="true"></p>';
+ gallery.innerHTML='<button class="umprum-gallery-close" type="button">×</button><button class="umprum-gallery-prev" type="button">‹</button><figure><img alt=""></figure><button class="umprum-gallery-next" type="button">›</button>';
  document.body.append(gallery);
- const image=gallery.querySelector('img'),count=gallery.querySelector('p'),close=gallery.querySelector('.umprum-gallery-close'),prev=gallery.querySelector('.umprum-gallery-prev'),next=gallery.querySelector('.umprum-gallery-next');
+ const image=gallery.querySelector('img'),close=gallery.querySelector('.umprum-gallery-close'),prev=gallery.querySelector('.umprum-gallery-prev'),next=gallery.querySelector('.umprum-gallery-next');
  let current=0,opener=null,overflow='',touchStart=null;
  const english=()=>document.documentElement.lang.startsWith('en');
  function show(index){
-  current=(index+links.length)%links.length;const source=links[current].querySelector('img');image.src=links[current].href;image.alt=source.alt;count.textContent=`${current+1} / ${links.length}`;
+  current=(index+links.length)%links.length;const source=links[current].querySelector('img');image.src=links[current].href;image.alt=source.alt;
   for(const offset of [-1,1]){const preload=new Image();preload.src=links[(current+offset+links.length)%links.length].href;}
  }
  function open(index){
