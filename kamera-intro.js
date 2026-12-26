@@ -29,7 +29,7 @@
  const hero=document.querySelector('#MainContent img[fetchpriority="high"]')||document.querySelector('#MainContent img');
  const tasks=[readyImage(hero).then(()=>update(60)),readyImage(intro.querySelector('img')).then(()=>update(10)),(document.fonts?.ready||Promise.resolve()).then(()=>update(20))];
  Promise.allSettled(tasks).then(()=>{
-  const hold=reduced?0:Math.max(0,800-(performance.now()-started));
+  const hold=reduced?0:Math.max(0,1800-(performance.now()-started));
   setTimeout(()=>{
    if(finished)return;fill.style.transform='scaleX(1)';bar.setAttribute('aria-valuenow','100');
    root.classList.add('kamera-intro-revealing');
