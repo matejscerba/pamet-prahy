@@ -27,3 +27,15 @@ header-actions>span.header-actions__action{display:inline-flex;align-items:cente
  #MainContent>.shopify-section:not(.hero-wrapper):not(:has(img,video,slideshow-component)) .section-content-wrapper{--padding-block-start:56px!important;--padding-block-end:56px!important;--padding-inline-start:20px!important;--padding-inline-end:20px!important}
  #MainContent>.featured-blog-posts .section-resource-list{--padding-block-start:48px!important;--padding-block-end:48px!important}
 }
+@font-face{font-family:KameraMenu;src:url('./KameraBASIC2-Skelet3.otf') format('opentype');font-weight:100 900;font-display:swap}
+header-menu a,header-menu a *,header-drawer :is(a,summary),header-drawer :is(a,summary) *{font-family:KameraMenu,'Arial Narrow',sans-serif!important}
+.static-language-switch{font-family:KameraMenu,'Arial Narrow',sans-serif;font-size:10px;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:40px;padding:0 6px;border:0;background:transparent;color:inherit;cursor:pointer}
+.static-language-switch:focus-visible{outline:1px solid currentColor;outline-offset:-5px}
+.static-page-results{max-height:58svh;overflow:auto;padding:20px 24px;gap:0;text-align:left}
+.static-search-result{padding:16px 0;border-bottom:1px solid rgb(128 128 128 / .2)}
+.static-search-result strong{display:block;font:inherit;font-weight:500;margin-bottom:6px}
+.static-search-result small{display:block;opacity:.65;font-size:11px;line-height:1.6}
+.static-search-result p{font-size:12px;line-height:1.7;margin-top:8px;opacity:.8}
+.static-search-count{font-size:11px;opacity:.65;margin-bottom:10px}
+#search-modal .predictive-search__footer{display:none!important}
+@media(max-width:749px){.static-language-switch{position:absolute;inset-inline-end:90px;top:0;width:32px!important;min-width:32px!important;height:44px!important;padding:0;z-index:3}}

@@ -12,3 +12,5 @@ A later user request adds Asket-inspired whitespace and light editorial areas, w
 https://www.asket.com/en-eu
 
 The theme's assets and original photographs are served from Kamera Praha's public CDN. Separate static HTML documents preserve the original navigation and story destinations.
+
+Czech/English switching persists between pages. KameraMenu uses the existing Kamera typeface for desktop, dropdown and drawer links. Paměť Prahy follows Leica in each menu. Search indexes 38 pages, projects and journal articles from Kamera Praha and Paměť Prahy, with station aliases and translated excerpts.
