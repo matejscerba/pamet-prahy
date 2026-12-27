@@ -1,0 +1,13 @@
+/* Broad editorial sections with a slim frame; the opening hero stays full width. */
+:root{--kamera-content-edge:24px}
+#MainContent>.shopify-section:not(.hero-wrapper:first-child){width:calc(100% - var(--kamera-content-edge)*2);max-width:none;margin-inline:var(--kamera-content-edge);overflow-x:clip}
+#MainContent>.shopify-section:not(.hero-wrapper:first-child)>.section{max-width:100%}
+#MainContent>.hero-wrapper:not(:first-child) .hero__container{width:100%;max-width:100%}
+#MainContent>.featured-blog-posts .section-resource-list{padding-inline:0!important}
+#MainContent>.shopify-section:not(.hero-wrapper:first-child) .force-full-width{width:100%;max-width:100%;margin-inline:0;--gutter-slide-width:0px}
+#MainContent.umprum-article article{width:calc(100% - var(--kamera-content-edge)*2);max-width:none;margin-inline:auto}
+.kamera-boutique-page>.boutique-section{width:calc(100% - var(--kamera-content-edge)*2);margin-inline:var(--kamera-content-edge)}
+.kamera-boutique-page>.boutique-grid{padding-inline:0}
+#MainContent>.club-benefits{padding-inline:0!important}
+.club-benefits-grid{max-width:none}
+@media(max-width:749px){:root{--kamera-content-edge:8px}.kamera-boutique-page>.boutique-section{padding-inline:0}.kamera-boutique-page .boutique-copy{padding-inline:8px}.club-benefits-grid{max-width:none}}
