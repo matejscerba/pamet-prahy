@@ -22,3 +22,24 @@
 .umprum-gallery-close{right:18px;top:12px}.umprum-gallery-prev{left:16px;top:calc(50% - 22px)}.umprum-gallery-next{right:16px;top:calc(50% - 22px)}
 .umprum-gallery-count{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:12px;color:#ccc;margin:0}
 @media(max-width:749px){.umprum-article article{width:calc(100% - 40px)}.umprum-intro{padding:28px 0 36px;gap:24px}.umprum-article h1,.umprum-article h2,.umprum-lead{font-size:23px!important}.umprum-grid{gap:18px;margin:18px 0}.umprum-grid>.umprum-photo:last-child:nth-child(odd){width:100%;grid-column:auto}.umprum-copy{padding:34px 0;gap:18px}.umprum-end{padding:32px 0 44px}.umprum-gallery{padding:64px 14px 80px}.umprum-gallery-prev,.umprum-gallery-next{top:auto;bottom:12px}.umprum-gallery-count{bottom:29px}}
+
+/* A quieter article rhythm: smaller text with generous white space. */
+#MainContent.umprum-article .umprum-intro{padding:80px 48px 88px;gap:64px}
+#MainContent.umprum-article h1{font-size:22px!important;line-height:1.35!important;letter-spacing:-.3px!important;max-width:380px}
+#MainContent.umprum-article h2{font-size:18px!important;line-height:1.45!important;letter-spacing:0!important;max-width:340px}
+#MainContent.umprum-article .umprum-lead{font-size:18px!important;line-height:1.6!important;letter-spacing:0!important;max-width:500px}
+#MainContent.umprum-article .umprum-meta{font-size:11px;line-height:1.7;margin-bottom:24px}
+#MainContent.umprum-article .umprum-copy{padding:88px 48px;gap:64px;align-items:start}
+#MainContent.umprum-article .umprum-copy p{font-size:13px;line-height:1.85;max-width:480px}
+#MainContent.umprum-article .umprum-grid{gap:24px;margin-block:24px}
+#MainContent.umprum-article .umprum-end{padding:72px 48px 88px;font-size:12px}
+@media(max-width:749px){
+ #MainContent.umprum-article .umprum-intro{padding:56px 20px 64px;gap:36px}
+ #MainContent.umprum-article h1{font-size:20px!important}
+ #MainContent.umprum-article h2{font-size:17px!important}
+ #MainContent.umprum-article .umprum-lead{font-size:16px!important;line-height:1.65!important}
+ #MainContent.umprum-article .umprum-copy{padding:64px 20px;gap:28px}
+ #MainContent.umprum-article .umprum-copy p{font-size:12.5px;line-height:1.85}
+ #MainContent.umprum-article .umprum-grid{gap:16px;margin-block:16px}
+ #MainContent.umprum-article .umprum-end{padding:56px 20px 72px}
+}
