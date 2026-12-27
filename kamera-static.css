@@ -138,3 +138,8 @@ html.kamera-subpage-enter.kamera-subpage-ready #MainContent>.hero-wrapper:first-
 @media(prefers-reduced-motion:reduce){html.kamera-subpage-enter #MainContent,html.kamera-subpage-enter #MainContent>* ,html.kamera-subpage-enter .hero__media-grid,html.kamera-subpage-enter .hero__content-wrapper{opacity:1!important;animation:none!important;transform:none!important}}
 html.kamera-subpage-enter.kamera-subpage-ready #MainContent:not(:has(>.hero-wrapper:first-child)) h1{animation:kamera-subpage-title .8s cubic-bezier(.22,1,.36,1) .25s both}
 @media(prefers-reduced-motion:reduce){html.kamera-subpage-enter.kamera-subpage-ready #MainContent h1{animation:none!important}}
+
+/* Let the main headline lead the supporting lines and action. */
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent>.hero-wrapper:first-child .hero__content-wrapper{animation:none}
+html.kamera-subpage-enter.kamera-subpage-ready .kamera-hero-layer{animation:kamera-subpage-title .75s cubic-bezier(.22,1,.36,1) var(--kamera-layer-delay,.45s) both}
+@media(prefers-reduced-motion:reduce){html.kamera-subpage-enter.kamera-subpage-ready .kamera-hero-layer{animation:none!important}}

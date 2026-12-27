@@ -99,6 +99,12 @@
 (()=>{
  const root=document.documentElement;if(!root.classList.contains('kamera-subpage-enter'))return;
  const main=document.querySelector('#MainContent');if(!main){root.classList.add('kamera-subpage-ready');return;}
+ const hero=main.querySelector(':scope>.hero-wrapper:first-child .hero__content-wrapper');
+ if(hero){
+  const candidates=[...hero.querySelectorAll('.text-block,a.button,a.link,.icon-block')];
+  const layers=candidates.filter(el=>!candidates.some(parent=>parent!==el&&parent.contains(el)));
+  (layers.length?layers:[...hero.children].filter(el=>!['STYLE','SCRIPT'].includes(el.tagName))).forEach((el,i)=>{el.classList.add('kamera-hero-layer');el.style.setProperty('--kamera-layer-delay',(.45+i*.24)+'s')});
+ }
  const img=main.querySelector('img');
  const ready=img?(img.decode?img.decode().catch(()=>{}):Promise.resolve()):Promise.resolve();
  Promise.race([ready,new Promise(resolve=>setTimeout(resolve,3000))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('kamera-subpage-ready'))));
