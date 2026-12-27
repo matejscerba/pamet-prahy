@@ -122,3 +122,6 @@ header-actions:not(:has(*)){display:none!important}
 .featured-blog-posts-card__content{min-height:74.6px;box-sizing:border-box}
 .featured-blog-posts-card__content :is(h4,h5){min-height:2.6em}
 .featured-blog-posts slideshow-slide{max-height:none!important;height:auto!important;align-self:stretch}
+
+/* Keep offscreen journal cards painted during touch scrolling (including Safari). */
+.featured-blog-posts slideshow-slide,.featured-blog-posts .resource-list__item,.featured-blog-posts-card{content-visibility:visible!important;contain:none!important}
