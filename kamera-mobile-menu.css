@@ -73,3 +73,4 @@
 @keyframes kamera-menu-right-in{from{transform:translateX(100%);clip-path:none}to{transform:translateX(0);clip-path:none}}
 @keyframes kamera-menu-right-out{from{transform:translateX(0);clip-path:none}to{transform:translateX(100%);clip-path:none}}
 @keyframes kamera-menu-right-item{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:749px){.kamera-mobile-panel>.kamera-mobile-close{top:4px}}
