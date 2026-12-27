@@ -84,3 +84,7 @@ html:has(#analog-view:not([hidden]) .archive-landing-shell), body:has(#analog-vi
  .artist-card h2 { font-size:11px; }
 }
 @media(max-width:420px) { .artists-grid { grid-template-columns:1fr; gap:36px; } }
+
+.analog-motion .archive-simple [data-archive-reveal]{opacity:1;transform:translateY(16px);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.analog-motion .archive-simple [data-archive-reveal].archive-is-visible{transform:none}
+@media(prefers-reduced-motion:reduce){.analog-motion .archive-simple [data-archive-reveal]{transform:none;transition:none}}

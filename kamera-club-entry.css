@@ -76,3 +76,8 @@ html.club-entry-complete .club-title-enter{animation:club-title-arrive .8s ease 
 html:not(.club-menu-ready) header-component.club-header-enter{opacity:1!important;transform:translateY(-100%)!important;transition:none!important}
 @keyframes club-header-drop{from{transform:translateY(-100%)}to{transform:translateY(0)}}
 html.club-entry-complete.club-menu-ready header-component.club-header-enter{opacity:1;transition:none!important}
+
+/* Solid benefit cards: a short rise, no opacity animation. */
+.club-benefit-pending{opacity:1;transform:translateY(16px);transition:transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--club-benefit-delay,0ms)}
+.club-benefit-pending.club-benefit-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.club-benefit-pending{transform:none;transition:none}}

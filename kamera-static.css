@@ -111,3 +111,9 @@ header-actions:not(:has(*)){display:none!important}
  header-menu .mega-menu__link{font-family:KameraMenu,sans-serif!important;font-size:12.5939px!important;font-weight:400!important;line-height:1.45!important;letter-spacing:0!important;padding-block:3.5px!important}
  header-menu .mega-menu__link span{font:inherit!important;letter-spacing:inherit!important}
 }
+
+/* Content panels rise gently without fading. */
+#MainContent{animation:none}
+#MainContent>.kamera-reveal-pending{opacity:1;transform:translateY(16px);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+#MainContent>.kamera-reveal-pending.kamera-reveal-visible{transform:none}
+@media(prefers-reduced-motion:reduce){#MainContent>.kamera-reveal-pending{transform:none;transition:none}}
