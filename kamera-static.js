@@ -94,3 +94,12 @@
  window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
  window.addEventListener('pageshow',event=>{if(event.persisted)main.querySelectorAll('.kamera-reveal-pending').forEach(section=>section.classList.add('kamera-reveal-visible'));});
 })();
+
+// Start the subpage entrance once its first photograph is ready.
+(()=>{
+ const root=document.documentElement;if(!root.classList.contains('kamera-subpage-enter'))return;
+ const main=document.querySelector('#MainContent');if(!main){root.classList.add('kamera-subpage-ready');return;}
+ const img=main.querySelector('img');
+ const ready=img?(img.decode?img.decode().catch(()=>{}):Promise.resolve()):Promise.resolve();
+ Promise.race([ready,new Promise(resolve=>setTimeout(resolve,3000))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('kamera-subpage-ready'))));
+})();

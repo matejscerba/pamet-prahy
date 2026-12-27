@@ -125,3 +125,16 @@ header-actions:not(:has(*)){display:none!important}
 
 /* Keep offscreen journal cards painted during touch scrolling (including Safari). */
 .featured-blog-posts slideshow-slide,.featured-blog-posts .resource-list__item,.featured-blog-posts-card{content-visibility:visible!important;contain:none!important}
+
+/* Subpages: photograph first, then the overlaid title and remaining content. */
+html.kamera-subpage-enter:not(.kamera-subpage-ready) #MainContent{opacity:0}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent{animation:kamera-subpage-page .65s ease both}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent>.hero-wrapper:first-child .hero__media-grid{animation:kamera-subpage-image .8s ease both}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent>.hero-wrapper:first-child .hero__content-wrapper{animation:kamera-subpage-title .8s cubic-bezier(.22,1,.36,1) .45s both}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent>.hero-wrapper:first-child~*{animation:kamera-subpage-page .8s ease .7s both}
+@keyframes kamera-subpage-page{from{opacity:0}to{opacity:1}}
+@keyframes kamera-subpage-image{from{opacity:0}to{opacity:1}}
+@keyframes kamera-subpage-title{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.kamera-subpage-enter #MainContent,html.kamera-subpage-enter #MainContent>* ,html.kamera-subpage-enter .hero__media-grid,html.kamera-subpage-enter .hero__content-wrapper{opacity:1!important;animation:none!important;transform:none!important}}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent:not(:has(>.hero-wrapper:first-child)) h1{animation:kamera-subpage-title .8s cubic-bezier(.22,1,.36,1) .25s both}
+@media(prefers-reduced-motion:reduce){html.kamera-subpage-enter.kamera-subpage-ready #MainContent h1{animation:none!important}}
