@@ -60,3 +60,16 @@
 @keyframes kamera-menu-side-out{from{transform:translateX(0);clip-path:none}to{transform:translateX(-100%);clip-path:none}}
 @keyframes kamera-menu-side-item{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.kamera-page-shell{transition:none!important}.kamera-mobile-panel{animation:none!important}}
+
+/* The right-hand drawer pushes the page left. */
+@media(max-width:749px){
+ body.kamera-menu-pushed .kamera-page-shell{transform:translateX(-50vw)}
+ .kamera-mobile-panel{inset:0 0 0 auto;animation-name:kamera-menu-right-in}
+ .kamera-mobile-menu.is-closing .kamera-mobile-panel{animation-name:kamera-menu-right-out}
+ .kamera-mobile-panel>.kamera-mobile-close{left:auto;right:2px}
+ .kamera-mobile-list-enter li{animation-name:kamera-menu-right-item}
+ .kamera-mobile-menu.is-closing .kamera-mobile-list{transform:translateX(6px)}
+}
+@keyframes kamera-menu-right-in{from{transform:translateX(100%);clip-path:none}to{transform:translateX(0);clip-path:none}}
+@keyframes kamera-menu-right-out{from{transform:translateX(0);clip-path:none}to{transform:translateX(100%);clip-path:none}}
+@keyframes kamera-menu-right-item{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}

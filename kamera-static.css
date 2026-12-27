@@ -143,3 +143,15 @@ html.kamera-subpage-enter.kamera-subpage-ready #MainContent:not(:has(>.hero-wrap
 html.kamera-subpage-enter.kamera-subpage-ready #MainContent>.hero-wrapper:first-child .hero__content-wrapper{animation:none}
 html.kamera-subpage-enter.kamera-subpage-ready .kamera-hero-layer{animation:kamera-subpage-title .75s cubic-bezier(.22,1,.36,1) var(--kamera-layer-delay,.45s) both}
 @media(prefers-reduced-motion:reduce){html.kamera-subpage-enter.kamera-subpage-ready .kamera-hero-layer{animation:none!important}}
+
+/* Mobile controls share one row: search and language left, MENU right. */
+@media(max-width:749px){
+ .header__row--top .header__drawer{position:absolute;inset:0 0 auto auto;width:64px;height:44px;z-index:3;justify-content:flex-end}
+ .header__icon--menu{justify-content:flex-end!important;padding-inline:12px!important}
+ .header__column--right>search-button{position:absolute;inset:0 auto auto 2px;transform:none;width:44px;height:44px;z-index:3}
+ .static-language-switch{inset:0 auto auto 48px!important;height:44px!important;width:32px!important;min-width:32px!important;font-size:12px;line-height:1;align-items:center;justify-content:center;transform:none}
+}
+@media(max-width:749px){
+ .header__row--top .header__columns{min-height:44px}
+ .header__column--right>search-button{grid-area:auto!important;top:0!important;bottom:auto!important;align-self:start!important;justify-self:start!important}
+}
