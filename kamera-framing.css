@@ -11,3 +11,12 @@
 #MainContent>.club-benefits{padding-inline:0!important}
 .club-benefits-grid{max-width:none}
 @media(max-width:749px){:root{--kamera-content-edge:8px}.kamera-boutique-page>.boutique-section{padding-inline:0}.kamera-boutique-page .boutique-copy{padding-inline:8px}.club-benefits-grid{max-width:none}}
+
+/* Match the narrow side frame with one consistent gap between panels. */
+:root{--kamera-panel-gap:var(--kamera-content-edge)}
+#MainContent>.shopify-section+.shopify-section{margin-block-start:var(--kamera-panel-gap)}
+#MainContent>.featured-blog-posts .section-resource-list{padding-block:0!important}
+#MainContent>.shopify-section:has([data-testid="ui-test-section"]):not(:has(img,video,a,button,.text-block,p,h1,h2,h3)){display:none}
+#shopify-section-template--31677788520778__divider_hPXYrC,#shopify-section-template--31677788520778__divider_qbrwmT{display:none}
+.kamera-boutique-page>.boutique-section:has(>.boutique-photo),.kamera-boutique-page>.boutique-photo{margin-top:var(--kamera-panel-gap)}
+.umprum-grid{gap:var(--kamera-panel-gap);margin-block:var(--kamera-panel-gap)}
