@@ -76,3 +76,9 @@ html.club-entry-complete .club-title-enter{animation:club-title-arrive .8s ease 
 html:not(.club-menu-ready) header-component.club-header-enter{opacity:1!important;transform:translateY(-100%)!important;transition:none!important}
 @keyframes club-header-drop{from{transform:translateY(-100%)}to{transform:translateY(0)}}
 html.club-entry-complete.club-menu-ready header-component.club-header-enter{opacity:1;transition:none!important}
+
+/* Club introduction uses the same small description type as Leica. */
+.club-logo-hero{min-height:0;padding-top:calc(41svh - var(--header-height,52px) - 32.59px);padding-bottom:64px}
+.club-hero-lockup{position:relative;left:auto;top:auto;transform:none;width:calc(100% - 40px);margin:0 auto;padding:0;gap:22px}
+.club-community-title{font:400 14px/1.6 Novatica,sans-serif!important;max-width:620px;width:100%;text-wrap:pretty}
+@media(max-width:749px){.club-logo-hero{min-height:0;padding-top:calc(41svh - var(--header-height,44px) - 32.59px);padding-bottom:48px}.club-hero-lockup{gap:20px}.club-community-title{font-size:14px!important;max-width:360px}}
