@@ -85,3 +85,7 @@
  .kamera-mobile-list-enter li{animation:none!important}
  .kamera-mobile-menu.is-closing .kamera-mobile-list{opacity:1;transform:none;transition:none}
 }
+
+/* Focus must not scroll an offscreen drawer past its final position. */
+.kamera-mobile-menu{overflow:clip;scroll-behavior:auto}
+@media(max-width:749px){.kamera-mobile-panel{width:50%}}

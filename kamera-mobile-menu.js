@@ -1,7 +1,7 @@
 (()=>{
  const trigger=document.querySelector('.header__icon--menu'),source=document.querySelector('.menu-drawer__navigation>.menu-drawer__menu');if(!trigger||!source)return;
  const mobile=matchMedia('(max-width:749px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const dialog=document.createElement('dialog');dialog.id='kamera-mobile-menu';dialog.className='kamera-mobile-menu';dialog.dataset.i18nIgnore='';
+ const dialog=document.createElement('dialog');dialog.id='kamera-mobile-menu';dialog.className='kamera-mobile-menu';dialog.dataset.i18nIgnore='';dialog.tabIndex=-1;dialog.setAttribute('autofocus','');
  dialog.innerHTML='<div class="kamera-mobile-panel"><button class="kamera-mobile-back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><button class="kamera-mobile-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><nav class="kamera-mobile-navigation"><ul class="kamera-mobile-list"></ul></nav></div>';
  document.body.append(dialog);
  const shell=document.createElement('div');shell.className='kamera-page-shell';document.body.insertBefore(shell,document.body.firstChild);
@@ -26,7 +26,7 @@
   });
   
  }
- function show(){if(dialog.open)return;clearTimeout(closeTimer);const en=english();dialog.setAttribute('aria-label',en?'Menu':'Nabídka');nav.setAttribute('aria-label',en?'Main navigation':'Hlavní navigace');close.setAttribute('aria-label',en?'Close menu':'Zavřít nabídku');back.setAttribute('aria-label',en?'Main menu':'Hlavní nabídka');render();previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.classList.remove('is-closing');dialog.showModal();dialog.querySelector('.kamera-mobile-panel').getBoundingClientRect();document.body.classList.add('kamera-menu-pushed');trigger.setAttribute('aria-expanded','true');focusTimer=setTimeout(()=>list.querySelector('a,button')?.focus({preventScroll:true}),reduced.matches?0:470)}
+ function show(){if(dialog.open)return;clearTimeout(closeTimer);const en=english();dialog.setAttribute('aria-label',en?'Menu':'Nabídka');nav.setAttribute('aria-label',en?'Main navigation':'Hlavní navigace');close.setAttribute('aria-label',en?'Close menu':'Zavřít nabídku');back.setAttribute('aria-label',en?'Main menu':'Hlavní nabídka');render();previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.classList.remove('is-closing');dialog.showModal();dialog.focus({preventScroll:true});dialog.scrollLeft=0;dialog.querySelector('.kamera-mobile-panel').getBoundingClientRect();document.body.classList.add('kamera-menu-pushed');trigger.setAttribute('aria-expanded','true')}
  function hide(immediate=false){if(!dialog.open)return;document.body.classList.remove('kamera-menu-pushed');clearTimeout(focusTimer);clearTimeout(closeTimer);const finish=()=>{dialog.close();dialog.classList.remove('is-closing');document.body.style.overflow=previousOverflow;trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true})};if(immediate||reduced.matches){finish();return}dialog.classList.add('is-closing');closeTimer=setTimeout(finish,450)}
  trigger.setAttribute('aria-controls',dialog.id);trigger.setAttribute('aria-expanded','false');
  trigger.addEventListener('click',event=>{if(!mobile.matches)return;event.preventDefault();event.stopImmediatePropagation();show()},{capture:true});
