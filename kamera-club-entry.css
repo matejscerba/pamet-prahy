@@ -93,3 +93,6 @@ html.club-entry-complete.club-menu-ready header-component.club-header-enter{opac
 .club-benefits-title-enter{opacity:0;transform:translateY(12px)}
 html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive .65s ease 1.4s both}
 @media(prefers-reduced-motion:reduce){.club-benefits-title-enter{opacity:1;transform:none}html.club-entry-complete .club-benefits-title-enter{animation:none}}
+
+/* Show only the horse in the Club subpage logo artwork. */
+.club-page-logo,.club-entry-logo{height:29.65px!important;object-fit:cover;object-position:center top}
