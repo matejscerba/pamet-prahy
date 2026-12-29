@@ -84,7 +84,12 @@ html.club-entry-complete.club-menu-ready header-component.club-header-enter{opac
 @media(max-width:749px){.club-logo-hero{min-height:0;padding-top:calc(41svh - var(--header-height,44px) - 32.59px);padding-bottom:48px}.club-hero-lockup{gap:20px}.club-community-title{font-size:14px!important;max-width:360px}}
 
 /* A generous pause after the Club introduction on phones. */
-@media(max-width:749px){.club-logo-hero{padding-bottom:160px}}
+@media(max-width:749px){.club-logo-hero{padding-bottom:136px}}
 
 .club-benefits-title{font:400 14px/1.6 Novatica,sans-serif!important;color:#fff;text-align:center;text-transform:none!important;letter-spacing:0!important;margin:0 auto 32px!important;max-width:1180px}
 @media(max-width:749px){.club-benefits-title{margin-bottom:28px!important}}
+
+/* Description, then benefits heading, then tiles. */
+.club-benefits-title-enter{opacity:0;transform:translateY(12px)}
+html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive .65s ease 1.4s both}
+@media(prefers-reduced-motion:reduce){.club-benefits-title-enter{opacity:1;transform:none}html.club-entry-complete .club-benefits-title-enter{animation:none}}
