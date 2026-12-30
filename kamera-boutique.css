@@ -31,3 +31,19 @@
  .boutique-facts{margin-top:57px!important;margin-bottom:40px!important}
  .boutique-facts>div{grid-template-columns:1fr 2fr}
 }
+
+/* Match the smaller editorial typography used in the journal article. */
+#MainContent.kamera-boutique-page{font-size:13px;line-height:1.85}
+#MainContent.kamera-boutique-page h1{font-size:22px;line-height:1.35;letter-spacing:-.3px}
+#MainContent.kamera-boutique-page h2{font-size:18px;line-height:1.45}
+#MainContent.kamera-boutique-page .boutique-introduction{font-size:18px;line-height:1.6;max-width:500px}
+#MainContent.kamera-boutique-page .boutique-eyebrow{font-size:11px;line-height:1.7}
+#MainContent.kamera-boutique-page .boutique-services p{font-size:13px;line-height:1.85;max-width:480px}
+#MainContent.kamera-boutique-page .boutique-directions{font-size:12px}
+@media(max-width:749px){
+ #MainContent.kamera-boutique-page{font-size:12.5px}
+ #MainContent.kamera-boutique-page h1{font-size:20px}
+ #MainContent.kamera-boutique-page h2{font-size:17px}
+ #MainContent.kamera-boutique-page .boutique-introduction{font-size:16px;line-height:1.65}
+ #MainContent.kamera-boutique-page .boutique-services p{font-size:12.5px}
+}
