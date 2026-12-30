@@ -11,3 +11,8 @@
 #MainContent[data-template="index"]>.shopify-section:has([data-testid="ui-test-section"]):not(:has(img,video,a,button,.text-block,p,h1,h2,h3)){display:none}
 #shopify-section-template--31677788520778__divider_hPXYrC,#shopify-section-template--31677788520778__divider_qbrwmT{display:none}
 @media(max-width:749px){:root{--kamera-content-edge:8px}}
+
+/* Match Leica's initial carousel breathing room without narrowing its viewport. */
+#MainContent[data-template="index"]>.featured-blog-posts .force-full-width{--gutter-slide-width:40px}
+#MainContent[data-template="index"]>.featured-blog-posts slideshow-slides{padding-inline:40px!important;scroll-padding-inline:40px}
+@media(max-width:749px){#MainContent[data-template="index"]>.featured-blog-posts .force-full-width{--gutter-slide-width:16px}#MainContent[data-template="index"]>.featured-blog-posts slideshow-slides{padding-inline:16px!important;scroll-padding-inline:16px}}
