@@ -22,3 +22,7 @@ html.kamera-intro-revealing :is(#header-group,body>footer){visibility:visible;an
 
 /* Keep the completed reveal from restarting the shared page entrance. */
 html.kamera-intro-complete #MainContent{animation:none}
+
+#kamera-intro .kamera-intro-photograph{margin-bottom:0}
+#kamera-intro .kamera-intro-caption{font:400 10px/1.6 Novatica,sans-serif;color:#666;text-align:center;max-width:310px;margin:-24px 20px 0;padding:0}
+@media(max-width:749px){#kamera-intro .kamera-intro-caption{max-width:270px;margin-top:-20px}}

@@ -6,7 +6,7 @@
   <head>
 <style>html.kamera-intro-pending,html.kamera-intro-pending body{background:#fff!important}html.kamera-intro-pending:not(.kamera-intro-revealing) :is(#header-group,#MainContent,body>footer){visibility:hidden}#kamera-intro{display:none}html.kamera-intro-pending #kamera-intro{display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;background:#fff}</style>
 <script>(()=>{let internal=false;try{const from=new URL(document.referrer);internal=from.origin===location.origin&&/\/kamera-praha(?:[-.]|$)/.test(from.pathname);}catch{}const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';if(!internal||reload){document.documentElement.classList.add('kamera-intro-pending');window.kameraIntroFailsafe=setTimeout(()=>{if(window.finishKameraIntro)window.finishKameraIntro();else document.documentElement.classList.remove('kamera-intro-pending','kamera-intro-revealing');},8000);}})();</script>
-<link rel="stylesheet" href="./kamera-intro.css?v=4"/><script src="./kamera-intro.js?v=4" defer></script>
+<link rel="stylesheet" href="./kamera-intro.css?v=5"/><script src="./kamera-intro.js?v=4" defer></script>
 <link
         rel="icon"
         type="image/png"
@@ -1391,7 +1391,7 @@
 <link rel="stylesheet" href="./kamera-framing.css?v=4">
 <link rel="stylesheet" href="./kamera-footer.css?v=1"></head>
 
-  <body class="page-width-normal card-hover-effect-none"><div id="kamera-intro" role="status" aria-label="Načítání Kamera Praha"><div class="kamera-intro-mark"><div class="kamera-intro-photograph"><img src="https://kamerapraha.cz/cdn/shop/files/dsd.png?v=1792240871&amp;width=1000" alt="Pohled z okna v Le Gras — Joseph Nicéphora Niépce" width="3496" height="3442" fetchpriority="high"/></div><img class="kamera-intro-logo" src="./kamera-logo.svg?v=2" alt="Kamera" width="112" height="19" fetchpriority="high"/><div class="kamera-intro-line" role="progressbar" aria-label="Načítání Kamera Praha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="kamera-intro-fill"></span></div></div></div>
+  <body class="page-width-normal card-hover-effect-none"><div id="kamera-intro" role="status" aria-label="Načítání Kamera Praha"><div class="kamera-intro-mark"><div class="kamera-intro-photograph"><img src="https://kamerapraha.cz/cdn/shop/files/dsd.png?v=1792240871&amp;width=1000" alt="Pohled z okna v Le Gras — Joseph Nicéphora Niépce" width="3496" height="3442" fetchpriority="high"/></div><p class="kamera-intro-caption">Pohled z okna v Le Gras — Joseph Nicéphore Niépce. Nejstarší dochovaná fotografie pořízená fotoaparátem.</p><img class="kamera-intro-logo" src="./kamera-logo.svg?v=2" alt="Kamera" width="112" height="19" fetchpriority="high"/><div class="kamera-intro-line" role="progressbar" aria-label="Načítání Kamera Praha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="kamera-intro-fill"></span></div></div></div>
     <a
   class="skip-to-content-link button-secondary"
   href="#MainContent"
@@ -4212,6 +4212,6 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius:
 
 
   
-<aside class="kamera-image-attribution">Pohled z okna v Le Gras — Joseph Nicéphore Niépce. Nejstarší dochovaná fotografie pořízená fotoaparátem.</aside>
+
 </body>
 </html>
