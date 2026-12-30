@@ -20,3 +20,10 @@ html[lang="en"] #kamera-site-footer .kf-en{display:inline}
 
 body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:48px}
 @media(max-width:749px){body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:32px}}
+
+/* Match the phone drawer's order and parent-child navigation. */
+#kamera-site-footer .kf-main{grid-template-columns:1.75fr .65fr 1.3fr .65fr 1fr 1fr;gap:28px}
+#kamera-site-footer h2.kf-primary{color:#111!important}
+#kamera-site-footer .kf-primary a{font-size:12px}
+@media(max-width:1000px) and (min-width:750px){#kamera-site-footer .kf-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}#kamera-site-footer .kf-intro{grid-column:1/-1}}
+@media(max-width:749px){#kamera-site-footer .kf-main{grid-template-columns:1fr 1fr;gap:32px 24px}#kamera-site-footer .kf-intro{grid-column:1/-1}}
