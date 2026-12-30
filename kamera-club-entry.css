@@ -97,15 +97,15 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
 /* Show only the horse in the Club subpage logo artwork. */
 .club-page-logo,.club-entry-logo{height:29.65px!important;object-fit:cover;object-position:center top}
 
-/* On phones, the opening header blends into the black Club page. */
-@media(max-width:749px){
+/* The opening header blends into the black Club page on every screen. */
+@media all{
  html.club-header-at-top header-component,html.club-header-at-top header-component .header__row,html.club-header-at-top header-component .header__underlay{background:#0d0d0d!important;color:#fff!important;--color-foreground:255 255 255;--color-background:13 13 13}
  html.club-header-at-top header-component :is(.header__icon,.static-language-switch,.header__icon--menu){color:#fff!important}
  html.club-header-at-top .header-logo__image-container:not(.header-logo__image-container--inverse) .header-logo__image{filter:brightness(0) invert(1)}
 }
 
 /* Match the landing page's white header reveal when scrolling starts. */
-@media(max-width:749px){
+@media all{
  header-component{background:#0d0d0d!important}
  html.club-header-at-top header-component .header__row--top,header-component .header__row--top{background:transparent!important}
  html.club-header-at-top header-component .header__underlay-closed,header-component .header__underlay-closed{background:#fff!important;height:var(--header-height,52px)!important;transition:height .2s cubic-bezier(.33,1,.68,1)!important}
@@ -113,7 +113,7 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
  header-component :is(.header__row,.header__icon,.static-language-switch){transition:color .2s cubic-bezier(.33,1,.68,1)}
  header-component .header-logo__image{transition:filter .2s cubic-bezier(.33,1,.68,1)}
 }
-@media(max-width:749px) and (prefers-reduced-motion:reduce){header-component .header__underlay-closed,header-component :is(.header__row,.header__icon,.static-language-switch,.header-logo__image){transition:none!important}}
+@media(prefers-reduced-motion:reduce){header-component .header__underlay-closed,header-component :is(.header__row,.header__icon,.static-language-switch,.header-logo__image){transition:none!important}}
 
 .club-benefits-grid .club-artists-title{color:#fff!important}
 
@@ -127,3 +127,6 @@ footer a,footer .footer-utilities__text,#MainContent>.shopify-section:not(.club-
 
 .club-benefits-grid .text-block,.club-benefits-grid .text-block p{font-size:13.65px!important}
 .club-benefits-grid .card__inner>div.text-block,.club-benefits-grid .card__inner>div.text-block :is(p,h2,h3){font-size:14.95px!important}
+
+html.club-header-at-top header-component .menu-list__link{color:#fff!important}
+header-component .menu-list__link{transition:color .2s cubic-bezier(.33,1,.68,1)}
