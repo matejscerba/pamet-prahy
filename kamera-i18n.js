@@ -17,3 +17,5 @@ Object.assign(window.kameraTranslations,{"Kamera Club Essentials:":{"cs":"Kamera
 Object.assign(window.kameraTranslations,{"Ilford XP2 400 Super za 195 Kč":{"cs":"Ilford XP2 400 Super za 195 Kč","en":"Ilford XP2 400 Super for 195 Kč"}});
 
 Object.assign(window.kameraTranslations,{"Analogová udržitelnost":{"cs":"Analogová udržitelnost","en":"Analog sustainability"}});
+
+Object.assign(window.kameraTranslations,{"Kamera Club Praha je tvořený komunitou fotografů a milovníků analogové fotografie, kterým umožňuje fotit na film dostupněji, ekologičtěji a kvalitněji. Zároveň podporuje fotografické umělce a projekty.":{"cs":"Kamera Club Praha je tvořený komunitou fotografů a milovníků analogové fotografie, kterým umožňuje fotit na film dostupněji, ekologičtěji a kvalitněji. Zároveň podporuje fotografické umělce a projekty.","en":"Kamera Club Praha brings together a community of photographers and analog photography enthusiasts. It helps its members shoot film more affordably, sustainably and to a higher standard, while supporting photographic artists and projects."}});
