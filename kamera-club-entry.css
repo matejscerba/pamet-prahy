@@ -103,3 +103,14 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
  html.club-header-at-top header-component :is(.header__icon,.static-language-switch,.header__icon--menu){color:#fff!important}
  html.club-header-at-top .header-logo__image-container:not(.header-logo__image-container--inverse) .header-logo__image{filter:brightness(0) invert(1)}
 }
+
+/* Match the landing page's white header reveal when scrolling starts. */
+@media(max-width:749px){
+ header-component{background:#0d0d0d!important}
+ html.club-header-at-top header-component .header__row--top,header-component .header__row--top{background:transparent!important}
+ html.club-header-at-top header-component .header__underlay-closed,header-component .header__underlay-closed{background:#fff!important;height:var(--header-height,52px)!important;transition:height .2s cubic-bezier(.33,1,.68,1)!important}
+ html.club-header-at-top header-component .header__underlay-closed{height:0!important}
+ header-component :is(.header__row,.header__icon,.static-language-switch){transition:color .2s cubic-bezier(.33,1,.68,1)}
+ header-component .header-logo__image{transition:filter .2s cubic-bezier(.33,1,.68,1)}
+}
+@media(max-width:749px) and (prefers-reduced-motion:reduce){header-component .header__underlay-closed,header-component :is(.header__row,.header__icon,.static-language-switch,.header-logo__image){transition:none!important}}
