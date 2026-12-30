@@ -1,5 +1,6 @@
 (()=>{
  const root=document.documentElement,overlay=document.querySelector('#club-entry');if(!overlay)return;
+ const phoneHeader=matchMedia('(max-width:749px)');const syncHeaderColor=()=>root.classList.toggle('club-header-at-top',phoneHeader.matches&&window.scrollY<=8);syncHeaderColor();window.addEventListener('scroll',syncHeaderColor,{passive:true});phoneHeader.addEventListener('change',syncHeaderColor);
  const pageLogo=document.querySelector('.club-page-logo'),entryLogo=overlay.querySelector('.club-entry-logo');
  function alignLogo(){if(!entryLogo)return;entryLogo.style.left='50%';entryLogo.style.top=(innerHeight/2)+'px';entryLogo.style.width='81px'}
  alignLogo();window.addEventListener('resize',alignLogo);

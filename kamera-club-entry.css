@@ -96,3 +96,10 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
 
 /* Show only the horse in the Club subpage logo artwork. */
 .club-page-logo,.club-entry-logo{height:29.65px!important;object-fit:cover;object-position:center top}
+
+/* On phones, the opening header blends into the black Club page. */
+@media(max-width:749px){
+ html.club-header-at-top header-component,html.club-header-at-top header-component .header__row,html.club-header-at-top header-component .header__underlay{background:#0d0d0d!important;color:#fff!important;--color-foreground:255 255 255;--color-background:13 13 13}
+ html.club-header-at-top header-component :is(.header__icon,.static-language-switch,.header__icon--menu){color:#fff!important}
+ html.club-header-at-top .header-logo__image-container:not(.header-logo__image-container--inverse) .header-logo__image{filter:brightness(0) invert(1)}
+}
