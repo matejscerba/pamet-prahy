@@ -8,7 +8,7 @@
  const originals=new WeakMap(),originalAttrs=new WeakMap();let renderSearch=()=>{};
  const keepTogether=s=>String(s)
   .replace(/(?<![\p{L}\p{N}_])((?:a|i|k|o|s|u|v|z|ke|ku|ve|ze|se|si|na|do|od|po|za|pro|při|bez|nad|pod|před|přes|an|the|of|to|in|on|at|by|for|from|with|as|and|or)|(?:např|tj|tzn|tzv|Ing|Mgr|Bc|Dr|prof|doc|Mr|Mrs|Ms|e\.g|i\.e)\.)[ \t]+(?=\S)/giu,'$1\u00a0')
-  .replace(/(\d)[ \t]+(?=(?:Kč|CZK|EUR|USD|GBP|€|%|mm|cm|km|kg|ml|min)\b)/gu,'$1\u00a0');
+  .replace(/(\d)[ \t]+(?=(?:Kč|CZK|EUR|USD|GBP|€|%|mm|cm|km|kg|ml|min)(?![\p{L}\p{N}]))/gu,'$1\u00a0');
  const translateValue=s=>dictionary[key(s)]?.[language]||s;
  const searchTools=document.querySelector('.header__column--right search-button');
  const toggle=document.createElement('button');toggle.type='button';toggle.className='static-language-switch';toggle.dataset.i18nIgnore='';
