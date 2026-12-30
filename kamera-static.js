@@ -6,7 +6,9 @@
  const storageKey='journal-language-prague';let language='cs';
  try{const saved=localStorage.getItem(storageKey);if(saved==='cs'||saved==='en')language=saved;}catch{}
  const originals=new WeakMap(),originalAttrs=new WeakMap();let renderSearch=()=>{};
- const keepTogether=s=>s.replace(/(?<![\p{L}\p{N}_])(a|i|k|o|s|u|v|z|an|the)[ \t]+(?=\S)/giu,'$1\u00a0');
+ const keepTogether=s=>String(s)
+  .replace(/(?<![\p{L}\p{N}_])((?:a|i|k|o|s|u|v|z|ke|ku|ve|ze|se|si|na|do|od|po|za|pro|při|bez|nad|pod|před|přes|an|the|of|to|in|on|at|by|for|from|with|as|and|or)|(?:např|tj|tzn|tzv|Ing|Mgr|Bc|Dr|prof|doc|Mr|Mrs|Ms|e\.g|i\.e)\.)[ \t]+(?=\S)/giu,'$1\u00a0')
+  .replace(/(\d)[ \t]+(?=(?:Kč|CZK|EUR|USD|GBP|€|%|mm|cm|km|kg|ml|min)\b)/gu,'$1\u00a0');
  const translateValue=s=>dictionary[key(s)]?.[language]||s;
  const searchTools=document.querySelector('.header__column--right search-button');
  const toggle=document.createElement('button');toggle.type='button';toggle.className='static-language-switch';toggle.dataset.i18nIgnore='';
@@ -21,7 +23,7 @@
     if(!parent||parent.closest('script,style,svg,.static-page-results,[data-i18n-ignore]'))continue;
     if(!originals.has(node))originals.set(node,node.nodeValue);
     const original=originals.get(node),entry=dictionary[key(original)];
-    if(entry){const prefix=original.match(/^\s*/)[0],suffix=original.match(/\s*$/)[0];const value=prefix+keepTogether(entry[language])+suffix;if(node.nodeValue!==value)node.nodeValue=value;}
+    const prefix=original.match(/^\s*/)[0],suffix=original.match(/\s*$/)[0];const value=entry?prefix+keepTogether(entry[language])+suffix:keepTogether(original);if(node.nodeValue!==value)node.nodeValue=value;
    }
    root.querySelectorAll('[aria-label],[placeholder],[alt]').forEach(el=>{
     if(el.closest('[data-i18n-ignore],.static-page-results'))return;
