@@ -114,3 +114,5 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
  header-component .header-logo__image{transition:filter .2s cubic-bezier(.33,1,.68,1)}
 }
 @media(max-width:749px) and (prefers-reduced-motion:reduce){header-component .header__underlay-closed,header-component :is(.header__row,.header__icon,.static-language-switch,.header-logo__image){transition:none!important}}
+
+.club-benefits-grid .club-artists-title{color:#fff!important}
