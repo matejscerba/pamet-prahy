@@ -124,3 +124,6 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
 .club-benefits-grid .text-block :is(h2,h3,p){font-size:13px!important;line-height:1.55!important;color:#fff!important}
 #MainContent>.shopify-section, #MainContent>.shopify-section>.section-background, #MainContent>.shopify-section>.section, footer, footer .section-background, footer .section, footer .footer-utilities{background:#0d0d0d!important;color:#fff!important}
 footer a,footer .footer-utilities__text,#MainContent>.shopify-section:not(.club-benefits) a{color:#fff!important}
+
+.club-benefits-grid .text-block,.club-benefits-grid .text-block p{font-size:13.65px!important}
+.club-benefits-grid .card__inner>div.text-block,.club-benefits-grid .card__inner>div.text-block :is(p,h2,h3){font-size:14.95px!important}
