@@ -15,3 +15,5 @@ Object.assign(window.kameraTranslations,{"Podpora umělců fotících na film": 
 Object.assign(window.kameraTranslations,{"Kamera Club Essentials:":{"cs":"Kamera Club Essentials:","en":"Kamera Club Essentials:"}});
 
 Object.assign(window.kameraTranslations,{"Ilford XP2 400 Super za 195 Kč":{"cs":"Ilford XP2 400 Super za 195 Kč","en":"Ilford XP2 400 Super for 195 Kč"}});
+
+Object.assign(window.kameraTranslations,{"Analogová udržitelnost":{"cs":"Analogová udržitelnost","en":"Analog sustainability"}});

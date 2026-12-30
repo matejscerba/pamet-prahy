@@ -17,3 +17,6 @@
 html[lang="en"] #kamera-site-footer .kf-cs{display:none}
 html[lang="en"] #kamera-site-footer .kf-en{display:inline}
 @media(max-width:749px){#kamera-site-footer .kf-main{grid-template-columns:1fr 1fr;gap:36px 24px;padding:40px 20px 48px}#kamera-site-footer .kf-intro{grid-column:1/-1;max-width:100%}#kamera-site-footer .kf-brand{font-size:15px;margin-bottom:14px}#kamera-site-footer h2{margin-bottom:16px}#kamera-site-footer ul{gap:10px}#kamera-site-footer .kf-bottom{grid-template-columns:1fr 1fr;gap:12px;padding:20px}#kamera-site-footer .kf-bottom>span:nth-child(2){grid-column:1/-1;grid-row:2}#kamera-site-footer .kf-bottom>span:last-child{text-align:right}}
+
+body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:48px}
+@media(max-width:749px){body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:32px}}
