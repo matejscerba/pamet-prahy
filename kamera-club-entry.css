@@ -116,3 +116,11 @@ html.club-entry-complete .club-benefits-title-enter{animation:club-title-arrive 
 @media(max-width:749px) and (prefers-reduced-motion:reduce){header-component .header__underlay-closed,header-component :is(.header__row,.header__icon,.static-language-switch,.header-logo__image){transition:none!important}}
 
 .club-benefits-grid .club-artists-title{color:#fff!important}
+
+/* Physical benefit cards and continuous dark Club canvas. */
+.club-benefits-grid>.card{border:0!important;background:#222!important;box-shadow:0 6px 18px rgba(0,0,0,.32),0 1px 3px rgba(0,0,0,.5)}
+#shopify-section-template--31677789143370__carousel_zCWKhY .club-benefits-grid :is(.card__content,.card__inner){background:#222!important}
+.club-benefits-grid .text-block{background:#222!important;color:#fff!important;font-size:13px!important;line-height:1.55!important}
+.club-benefits-grid .text-block :is(h2,h3,p){font-size:13px!important;line-height:1.55!important;color:#fff!important}
+#MainContent>.shopify-section, #MainContent>.shopify-section>.section-background, #MainContent>.shopify-section>.section, footer, footer .section-background, footer .section, footer .footer-utilities{background:#0d0d0d!important;color:#fff!important}
+footer a,footer .footer-utilities__text,#MainContent>.shopify-section:not(.club-benefits) a{color:#fff!important}

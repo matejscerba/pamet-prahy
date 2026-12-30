@@ -11,3 +11,5 @@ Object.assign(window.kameraTranslations,{"Výhody pro členy Kamera klubu:":{"cs
 Object.assign(window.kameraTranslations,{"Kamera Club Essentials":{"cs":"Kamera Club Essentials","en":"Kamera Club Essentials"}});
 
 Object.assign(window.kameraTranslations,{"Podpora umělců fotících na film": {"cs": "Podpora umělců fotících na film", "en": "Supporting artists who shoot on film"}, "Jednorázový členský příspěvek je celý použitý na podporu umělců v programu Kamera Artists.": {"cs": "Jednorázový členský příspěvek je celý použitý na podporu umělců v programu Kamera Artists.", "en": "The one-time membership contribution is used entirely to support artists in the Kamera Artists program."}});
+
+Object.assign(window.kameraTranslations,{"Kamera Club Essentials:":{"cs":"Kamera Club Essentials:","en":"Kamera Club Essentials:"}});
