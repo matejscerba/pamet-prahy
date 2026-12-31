@@ -1,0 +1,29 @@
+.malatek-article{background:#fff;color:#111;font-family:Novatica,sans-serif}
+.malatek-article>article{width:calc(100% - 96px);max-width:1040px;margin:0 auto}
+.malatek-breadcrumb{padding:24px 0;font-size:11px;color:#777}.malatek-breadcrumb a,.malatek-end a{color:inherit;text-decoration:none}
+.malatek-intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:72px 48px 80px}
+#MainContent.malatek-article h1{font:400 22px/1.35 Novatica,sans-serif;letter-spacing:-.3px;margin:0;max-width:380px;text-transform:none}
+.malatek-meta{font-size:11px;line-height:1.7;color:#777;margin:0 0 24px}.malatek-lead{font-size:18px;line-height:1.6;margin:0 0 28px}
+.malatek-photo{margin:0;min-width:0}.malatek-photo>a{display:block;cursor:zoom-in}.malatek-photo img{display:block;width:100%;height:auto;object-fit:contain;background:#f6f5f2}
+.malatek-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.malatek-wide{width:100%;margin:24px 0}
+.malatek-copy{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:80px 48px;align-items:start}
+#MainContent.malatek-article h2{font:400 18px/1.45 Novatica,sans-serif;letter-spacing:0;text-transform:none;margin:0;max-width:340px}
+.malatek-copy p{font-size:13px;line-height:1.85;max-width:480px;margin:0}
+.malatek-link-button{appearance:none;display:inline-block;background:transparent;border:0;border-bottom:1px solid currentColor;padding:0 0 4px;margin-top:22px;font:inherit;color:inherit;cursor:pointer}
+.malatek-originals{margin-top:24px;border-top:1px solid #ddd}.malatek-save{background:#f3f3f0;padding:32px 40px;font-size:12px;line-height:1.6}
+.malatek-save-heading{display:flex;justify-content:space-between;gap:20px;margin-bottom:24px}.malatek-save-heading p{margin:0}.malatek-save-heading span{color:#777}
+.malatek-save-choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.malatek-save-choices button,.malatek-primary{appearance:none;font:inherit;line-height:1.5;padding:10px 14px;border:1px solid #aaa;border-radius:0;background:transparent;color:#111;cursor:pointer}
+.malatek-save-choices button[aria-pressed=true]{background:#deded9;border-color:#111}.malatek-primary{background:#111;color:#fff;border-color:#111;min-width:240px;padding:14px 18px}.malatek-save button:disabled{opacity:.45;cursor:default}
+.malatek-save progress{display:block;width:100%;margin:22px 0;accent-color:#111}.malatek-save progress[hidden]{display:none}
+#malatek-save-status{min-height:20px;margin:18px 0 0}.malatek-save-note{color:#666;max-width:650px;margin:14px 0 0}
+.malatek-end{padding:72px 48px 88px;font-size:12px}
+.malatek-gallery{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;box-sizing:border-box;margin:0;padding:76px 72px 60px;border:0;background:#0d0d0d;color:#fff;overflow:hidden;font:400 12px/1.5 Novatica,sans-serif}
+.malatek-gallery::backdrop{background:#0d0d0d}.malatek-gallery[open]{display:flex;align-items:center;justify-content:center}
+.malatek-gallery figure{width:100%;height:100%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.malatek-gallery figure img{display:block;max-width:100%;max-height:calc(100% - 30px);width:auto;height:auto;object-fit:contain}
+.malatek-gallery-toolbar{position:absolute;inset:16px 20px auto;display:flex;align-items:center;gap:24px}.malatek-gallery-toolbar a{margin-left:auto;color:inherit;text-decoration:none;border-bottom:1px solid #777}
+.malatek-gallery button{appearance:none;color:#fff;background:none;border:0;cursor:pointer;font:300 28px/1 Novatica,sans-serif;padding:0;min-width:44px;min-height:44px}
+.malatek-gallery-arrow{position:absolute;top:calc(50% - 22px)}#malatek-gallery-prev{left:12px}#malatek-gallery-next{right:12px}
+.malatek-article a:focus-visible,.malatek-article button:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+@media(max-width:749px){.malatek-article>article{width:calc(100% - 40px)}.malatek-intro{grid-template-columns:1fr;gap:32px;padding:48px 20px 56px}#MainContent.malatek-article h1{font-size:20px}.malatek-lead{font-size:16px;line-height:1.65}.malatek-meta{margin-bottom:20px}.malatek-grid{grid-template-columns:1fr;gap:16px;margin:16px 0}.malatek-copy{grid-template-columns:1fr;gap:24px;padding:56px 20px}#MainContent.malatek-article h2{font-size:17px}.malatek-copy p{font-size:12.5px}.malatek-save{padding:24px 20px}.malatek-save-heading{flex-direction:column;gap:6px}.malatek-primary{width:100%}.malatek-end{padding:48px 20px 64px}.malatek-gallery{padding:76px 14px 72px}.malatek-gallery-toolbar{inset:10px 10px auto;gap:10px;font-size:11px}.malatek-gallery-arrow{top:auto;bottom:10px}}
