@@ -29,3 +29,12 @@ html.lab-page header-component .header-logo__image{transition:filter .2s cubic-b
 
 #shopify-section-template--31677789045066__media_with_content_XkgWF4 picture{display:contents}
 .lab-benefit-link{font:400 14px/1.5 Novatica,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Overlay the header on the hero, then reveal white as the page scrolls. */
+html.lab-page header-component{background:transparent!important}
+html.lab-page #MainContent[data-template="page.laborator"]{margin-top:calc(-1 * var(--header-height,52px))}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .media-with-content__content,#shopify-section-template--31677789045066__media_with_content_XkgWF4 .group-block-content{--horizontal-alignment:center!important;align-items:center!important;text-align:center!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .text-block{width:100%!important;text-align:center!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .text-block p{text-align:center!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .lab-club-mark{margin-inline:auto}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .link{align-self:center}
