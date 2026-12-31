@@ -1,0 +1,31 @@
+/* Laboratory: a stable page with the shared reverse-color header. */
+html.lab-page header-component{background:#0d0d0d!important}
+html.lab-page header-component .header__row--top{background:transparent!important}
+html.lab-page header-component .header__underlay-closed{background:#fff!important;height:var(--header-height,52px)!important;transition:height .2s cubic-bezier(.33,1,.68,1)!important}
+html.lab-header-at-top header-component .header__underlay-closed{height:0!important}
+html.lab-header-at-top header-component,html.lab-header-at-top header-component .header__row{color:#fff!important;--color-foreground:255 255 255}
+html.lab-header-at-top header-component :is(.header__icon,.static-language-switch,.menu-list__link){color:#fff!important}
+html.lab-header-at-top .header-logo__image-container:not(.header-logo__image-container--inverse) .header-logo__image{filter:brightness(0) invert(1)}
+html.lab-page header-component :is(.header__row,.header__icon,.static-language-switch,.menu-list__link){transition:color .2s cubic-bezier(.33,1,.68,1)}
+html.lab-page header-component .header-logo__image{transition:filter .2s cubic-bezier(.33,1,.68,1)}
+#MainContent[data-template="page.laborator"],#MainContent[data-template="page.laborator"]>.shopify-section,#MainContent[data-template="page.laborator"] :is(.hero__media-grid,.hero__content-wrapper,.kamera-hero-layer){opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+#MainContent[data-template="page.laborator"]>.hero-wrapper:first-child h2{font-size:21px!important;line-height:1.35!important}
+#MainContent[data-template="page.laborator"]>.hero-wrapper:first-child .hero__content-wrapper p{font-size:14.5px!important;line-height:1.6!important}
+#shopify-section-template--31677789045066__section_QkPgeq,#shopify-section-template--31677789045066__section_QkPgeq>.section-background,#shopify-section-template--31677789045066__section_QkPgeq>.section{background:#0d0d0d!important;color:#fff!important;--color-foreground:#fff}
+#shopify-section-template--31677789045066__section_QkPgeq :is(h3,p,.text-block,.details__header,.details-content){color:#fff!important;--color:#fff}
+#shopify-section-template--31677789045066__section_QkPgeq details{border-bottom:1px solid #444;padding:0;animation:none!important;transition:none!important}
+#shopify-section-template--31677789045066__section_QkPgeq summary{display:flex!important;position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;height:auto!important;padding:18px 0!important;font-size:14px;line-height:1.5;cursor:pointer}
+#shopify-section-template--31677789045066__section_QkPgeq details[open]>.details-content{display:block!important;position:static!important;height:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;padding:0 0 24px;animation:none!important;transition:none!important}
+#shopify-section-template--31677789045066__section_QkPgeq details:not([open])>.details-content{display:none!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .media-with-content__content{padding:80px 48px!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .media-with-content__content>.group-block-content{gap:40px!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .group-block-content:has(>.icon-block){gap:28px!important}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .spacer-block{display:none}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 .lab-club-mark{display:block;width:64px!important;height:23.43px!important;object-fit:cover;object-position:center top;filter:brightness(0) invert(1)}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 rte-formatter p{margin:0;line-height:1.65}
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 rte-formatter p+p{margin-top:12px}
+@media(max-width:749px){#MainContent[data-template="page.laborator"]>.hero-wrapper:first-child h2{font-size:20px!important}#MainContent[data-template="page.laborator"]>.hero-wrapper:first-child .hero__content-wrapper p{font-size:14px!important}#shopify-section-template--31677789045066__media_with_content_XkgWF4 .media-with-content__content{padding:64px 24px!important}}
+@media(prefers-reduced-motion:reduce){html.lab-page header-component .header__underlay-closed,html.lab-page header-component :is(.header__row,.header__icon,.static-language-switch,.header-logo__image,.menu-list__link){transition:none!important}}
+
+#shopify-section-template--31677789045066__media_with_content_XkgWF4 picture{display:contents}
+.lab-benefit-link{font:400 14px/1.5 Novatica,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px}
