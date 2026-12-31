@@ -1,0 +1,12 @@
+
+/* Article entrances run once when a post opens; scrolling stays natural. */
+@keyframes kamera-article-page-in{from{opacity:0}to{opacity:1}}
+@keyframes kamera-article-title-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kamera-article-photo-in{from{opacity:0}to{opacity:1}}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent.kamera-article-entry{animation:kamera-article-page-in .9s ease both!important}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent.kamera-article-entry h1{animation:kamera-article-title-in 1.15s cubic-bezier(.22,1,.36,1) .15s both!important}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent.kamera-article-entry :is(.malatek-lead,.umprum-lead){animation:kamera-article-title-in 1.15s cubic-bezier(.22,1,.36,1) .35s both!important}
+html.kamera-subpage-enter.kamera-subpage-ready #MainContent.kamera-article-entry :is(.malatek-wide:first-of-type img,.umprum-wide:first-of-type img,.blog-post-featured-image__image){animation:kamera-article-photo-in 1.2s ease .5s both!important}
+@media(prefers-reduced-motion:reduce){
+html.kamera-subpage-enter #MainContent.kamera-article-entry,html.kamera-subpage-enter #MainContent.kamera-article-entry :is(h1,.malatek-lead,.umprum-lead,.malatek-wide:first-of-type img,.umprum-wide:first-of-type img,.blog-post-featured-image__image){animation:none!important;opacity:1!important;transform:none!important}
+}
