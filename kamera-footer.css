@@ -41,3 +41,7 @@ body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:48p
 #kamera-site-footer .kf-bottom>span:last-child{text-align:right}
 @media(min-width:750px) and (max-width:1000px){#kamera-site-footer .kf-intro{grid-column:auto}}
 @media(max-width:749px){#kamera-site-footer .kf-main{grid-template-columns:1fr;gap:36px;padding:40px 20px 48px}#kamera-site-footer .kf-intro{grid-column:auto}#kamera-site-footer .kf-description{min-height:0;max-width:310px}#kamera-site-footer .kf-bottom>span:last-child{grid-column:auto;grid-row:auto}}
+
+/* Compact mark and bold Novatica introductions. */
+#kamera-site-footer .kf-brand img{width:64px}
+#kamera-site-footer .kf-description{font-family:Novatica,sans-serif;font-weight:700}
