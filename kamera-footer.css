@@ -27,3 +27,17 @@ body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:48p
 #kamera-site-footer .kf-primary a{font-size:12px}
 @media(max-width:1000px) and (min-width:750px){#kamera-site-footer .kf-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}#kamera-site-footer .kf-intro{grid-column:1/-1}}
 @media(max-width:749px){#kamera-site-footer .kf-main{grid-template-columns:1fr 1fr;gap:32px 24px}#kamera-site-footer .kf-intro{grid-column:1/-1}}
+
+/* Editorial introductions before each navigation group. */
+#kamera-site-footer{background:#0d0d0d!important;color:#fff!important;border-top-color:#333}
+#kamera-site-footer a,#kamera-site-footer h2,#kamera-site-footer h2.kf-primary{color:#fff!important}
+#kamera-site-footer a:focus-visible{outline-color:#fff}
+#kamera-site-footer .kf-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 56px}
+#kamera-site-footer .kf-brand{margin-bottom:22px}
+#kamera-site-footer .kf-brand img{display:block;width:112px;height:auto;filter:brightness(0) invert(1)}
+#kamera-site-footer .kf-description{font-size:13px;line-height:1.65;max-width:290px;margin-bottom:20px;min-height:44px}
+#kamera-site-footer h2{margin-bottom:14px}
+#kamera-site-footer .kf-bottom{grid-template-columns:1fr 1fr;border-top-color:#333}
+#kamera-site-footer .kf-bottom>span:last-child{text-align:right}
+@media(min-width:750px) and (max-width:1000px){#kamera-site-footer .kf-intro{grid-column:auto}}
+@media(max-width:749px){#kamera-site-footer .kf-main{grid-template-columns:1fr;gap:36px;padding:40px 20px 48px}#kamera-site-footer .kf-intro{grid-column:auto}#kamera-site-footer .kf-description{min-height:0;max-width:310px}#kamera-site-footer .kf-bottom>span:last-child{grid-column:auto;grid-row:auto}}
