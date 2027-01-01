@@ -47,3 +47,7 @@ body:has(#MainContent[data-template="index"]) #kamera-site-footer{margin-top:48p
 #kamera-site-footer .kf-description{font-family:Novatica,sans-serif;font-weight:700}
 
 @media(max-width:749px){#kamera-site-footer .kf-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}#kamera-site-footer .kf-intro{grid-column:1/-1}#kamera-site-footer nav{min-width:0}#kamera-site-footer .kf-description{font-size:12px;line-height:1.6;overflow-wrap:break-word}}
+
+/* Give the compact brand mark more breathing room. */
+#kamera-site-footer .kf-brand{margin-top:16px;margin-bottom:32px}
+#kamera-site-footer .kf-brand img{width:73.6px}
