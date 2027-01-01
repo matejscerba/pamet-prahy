@@ -167,3 +167,6 @@ html.kamera-subpage-enter.kamera-subpage-ready .kamera-hero-layer{animation:kame
  .header__column--right>search-button{height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important}
  .static-language-switch{height:52px!important;display:flex!important;align-items:center!important;line-height:1;transform:translateY(-1px)}
 }
+
+/* Roomier desktop hover-menu links. */
+@media(min-width:750px){header-menu .mega-menu__link{padding-block:9px!important}}
